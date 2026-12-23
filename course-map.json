@@ -1,0 +1,121 @@
+{
+  "courseTitle": "Data Network Design and Evaluation",
+  "courseCode": "CPIT-375",
+  "courseSlug": "cpit375-final-exam-guide",
+  "description": "Focused final-exam theory study site for CPIT-375 covering Chapters 7, 8, and 9, including live interactive calculators/simulations for Monitoring Overhead Scaling and WFQ Bandwidth Allocation.",
+  "chapters": [
+    {
+      "id": "ch-07",
+      "number": "7",
+      "file": "chapter-07.html",
+      "title": "Network Management Architecture",
+      "summary": "NM layers and hierarchy, measurable device scopes, SNMP vs. CMIP/CMOT, monitoring/instrumentation/configuration mechanisms, Monitoring Traffic Overhead & Scaling calculations (Exercise 1), FCAPS, path/topology models, checks and balances, MIB selection, and external interactions.",
+      "sources": [
+        { "extract": "_extracted/ch07_slides_summary.md", "range": "Slides 1-44", "role": "professor-slides" },
+        { "extract": "_extracted/exercises_and_labs_theory.md", "range": "Exercise 1 & Lab 07/Ch5 overlap", "role": "old-exam" }
+      ],
+      "terms": [
+        "Network Management (NM)",
+        "Business/Service/Network/Element/Network-Element Management",
+        "Element Management System (EMS)",
+        "end-to-end, per-link/per-network, per-element characteristics",
+        "SNMP",
+        "SNMPv3",
+        "get, get-next, set, trap",
+        "MIB",
+        "Manager and Agent",
+        "CMIP/CMOT",
+        "Polling vs. Event Notification",
+        "Trend Analysis",
+        "Troubleshooting",
+        "Monitoring Overhead",
+        "Instrumentation",
+        "Configuration Mechanisms",
+        "FCAPS",
+        "In-band vs. Out-of-band (POTS)",
+        "Centralized, Distributed, Hierarchical Management",
+        "Scaling NM Traffic (2%-5% target, 10% limit, Rec 1 & Rec 2)",
+        "Checks and Balances",
+        "MIB Selection",
+        "Management Domain"
+      ],
+      "built": true,
+      "studyMinutes": 46,
+      "alreadyTaughtSummary": "Taught NM definition & 5 analysis areas, 5-layer NM hierarchy (Business to Network-Element), 2 core functions (Information Transport & Element Management), and 3 device scopes (End-to-End, Per-Link/Per-Network, Per-Element). Covered SNMP (Managers, Agents, MIBs, get/get-next/set/trap, 8 if* interface counters, SNMPv3 authentication) vs. CMIP/CMOT; Monitoring (polling vs. traps, 4-element pipeline, 100 ms Ping ICMP alarm, Trend Analysis, 4-stage Troubleshooting), Instrumentation (ping/traceroute/tcpdump/telnet/FTP/console, dependability via separation & replication), and Configuration mechanisms. Covered Exercise 1 Monitoring Overhead (100-device slide trace: 3,200 params, 1.74 Mb/session, 348 kb/s, 30.08/30.2 Gb/day traffic vs. 442 MB/day raw storage; fresh 50-device & 200-device checks) and LAN/WAN Scaling (2%-5% target, 10% limit, Rec 1 & Rec 2). Covered FCAPS, In-band vs. Out-of-band (POTS), Centralized/Distributed/Hierarchical models, Checks & Balances, MIB selection, Management Domain, and high-level Addressing/Routing & Performance trade-offs. Examples used: hospital/campus layers, 100/50/200-device subnets, 100 ms Ping spikes, branch-office LAN/WAN monitors."
+    },
+    {
+      "id": "ch-08",
+      "number": "8",
+      "file": "chapter-08.html",
+      "title": "Performance Architecture",
+      "summary": "Capacity/delay/RMA performance goals, IP QoS architectures (IntServ with RSVP vs. DiffServ AF/EF/Best Effort and hybrid Access/Distribution/Core placement), prioritization, scheduling, queuing (FIFO, CBQ, WFQ/CBWFQ bandwidth allocation for Exercise 2, RED, WRED), Enterprise SLAs, and Policies (COPS, LDAP).",
+      "sources": [
+        { "extract": "_extracted/ch08_slides_summary.md", "range": "Slides 1-22", "role": "professor-slides" },
+        { "extract": "_extracted/exercises_and_labs_theory.md", "range": "Exercise 2 & Lab 08 theory", "role": "old-exam" }
+      ],
+      "terms": [
+        "Performance (Capacity, Delay, RMA)",
+        "Quality of Service (QoS)",
+        "IntServ",
+        "RSVP",
+        "Guaranteed Service (GS)",
+        "Controlled Load",
+        "DiffServ",
+        "Type of Service (ToS) byte",
+        "Best Effort, Assured Forwarding (AF), Expedited Forwarding (EF)",
+        "Access/Distribution/Core hybrid QoS",
+        "Prioritization",
+        "Scheduling",
+        "Queuing",
+        "FIFO",
+        "CBQ",
+        "WFQ and CBWFQ",
+        "RED and WRED",
+        "Service-Level Agreement (SLA)",
+        "Basic/Silver/Gold/Platinum SLA tiers",
+        "Policies",
+        "COPS and LDAP"
+      ],
+      "built": true,
+      "studyMinutes": 35,
+      "alreadyTaughtSummary": "Taught Performance definition (capacity, delay, RMA), goal refinement (requirements specs, flow specs, flow maps), and 4 mechanisms (QoS, Prioritization/Scheduling/Queuing, SLAs, Policies). Covered IntServ (RSVP, GS vs. Controlled Load, per-flow state limit) vs. DiffServ (IPv4 ToS byte, Best Effort, AF, EF) and hybrid Access/Distribution/Core translation. Covered Prioritization, Scheduling (WFQ, CBQ), and 5 Queuing mechanisms (FIFO, CBQ, Flow-based WFQ without ACLs vs. CBWFQ with ACLs/bandwidth-as-weight/queue limits, RED, WRED). Covered Exercise 2 WFQ proportional bandwidth allocation (100 Mb/s 4:3:1 all-active & video-idle traces, 60 Mb/s 3:2:1 quick ref, 120/80/90/40 Mb/s checks) with interactive WFQ simulator. Covered SLAs (Capacity, Delay, RMA metrics; Basic/Silver/Gold/Platinum tiers) and Policies (policy database, COPS, LDAP). Examples used: corporate call center, regional airline, retail checkout, logistics dispatch, university media studio, broadcast studio, electronic trading desk."
+    },
+    {
+      "id": "ch-09",
+      "number": "9",
+      "file": "chapter-09.html",
+      "title": "Security Architecture",
+      "summary": "CIA triad (Integrity, Confidentiality, Availability), security planning and threat analysis worksheets (assets, threats, viruses vs. worms), policies and procedures, physical security and awareness, IPSec (ESP Transport vs. Tunnel), SNMPv3 security, packet filtering and ACLs, symmetric/asymmetric encryption (DES, RSA) and SSL/TLS, NAT/Static NAT, firewalls, embedded onion security zones, and internal/external relationships.",
+      "sources": [
+        { "extract": "_extracted/ch09_slides_summary.md", "range": "Slides 1-37", "role": "professor-slides" },
+        { "extract": "_extracted/exercises_and_labs_theory.md", "range": "Lab 09 theory & Ch5 overlap", "role": "helper-notes" }
+      ],
+      "terms": [
+        "Integrity, Confidentiality, Availability (CIA)",
+        "Threat Analysis",
+        "Assets and Threats",
+        "Virus vs. Worm",
+        "Threat Analysis Worksheet (Effect/Likelihood A-D)",
+        "Security Policies and Procedures",
+        "Physical Security",
+        "Security Awareness",
+        "IPSec",
+        "ESP",
+        "Transport Mode vs. Tunnel Mode",
+        "SNMPv3 Security (integrity, timeliness, MIB views RO/RW)",
+        "Packet Filtering and Standard ACLs",
+        "Symmetric (Private-Key, DES) vs. Asymmetric (Public-Key, RSA)",
+        "SSL/TLS",
+        "Encryption Performance Degradation (15%-85%+)",
+        "Network Perimeter Security",
+        "NAT and Static NAT",
+        "Firewalls (up to 30% degradation)",
+        "Embedded Security Zones (Onion Model)",
+        "Internal vs. External Relationships"
+      ],
+      "built": true,
+      "studyMinutes": 44,
+      "alreadyTaughtSummary": "Taught Network Security definition, CIA Triad (two-part Integrity, Confidentiality, Availability), Security & Privacy Plan design questions and periodic review, Threat Analysis (7 Asset categories, 7 Threat categories, Virus vs. Worm distinction, Slide 11 Effect/Likelihood A-D Worksheet). Covered Security Policies & Procedures (privacy, authentication, violations; user access, admin certification, system config), 5 mechanism evaluation criteria, Physical Security (access-controlled rooms, redundant power, off-site archival, alarms, fire/water/structural defenses), Security Awareness, and Lab 09 port shutdown/SSH hardening. Covered Protocol & Application Security: IPSec (ESP Transport vs. Tunnel Mode), SNMPv3 (integrity, timeliness via snmpEngineID/Boots/Time, RO/RW MIB views), Packet Filtering (Slide 27 rules + interactive simulator) and Lab 09 Standard ACLs. Covered Encryption/Decryption (block ciphers, Clear Text/Ciphertext, DES symmetric vs. RSA asymmetric, SSL/TLS session-layer placement & slide TSL note, 15%-85%+ degradation), Network Perimeter Security (NAT & Lab 09 Static NAT, Firewalls up to 30% degradation), Access/Distribution/Core progression & Embedded Onion Security Zones (Levels 1-3), and Internal (NAT vs. Encryption) vs. External (Security vs. Performance) relationships."
+    }
+  ]
+}

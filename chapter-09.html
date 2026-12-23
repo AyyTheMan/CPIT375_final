@@ -1,0 +1,1721 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chapter 9: Security Architecture | Data Network Design and Evaluation</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+  <style>
+    .ws-table th,
+    .ws-table td {
+      text-align: center;
+      padding: 0.45rem 0.55rem;
+      font-size: 0.83rem;
+    }
+    .ws-table th:first-child,
+    .ws-table td:first-child {
+      text-align: left;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .ws-highlight {
+      background: var(--amber-bg);
+      color: var(--amber);
+      font-weight: 700;
+    }
+    .ws-legend {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.7rem;
+      margin-top: 0.85rem;
+    }
+    .ws-legend-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.8rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .ws-legend-card strong {
+      color: var(--text);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+    .pf-head-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+    .pf-controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 0.7rem;
+      margin-bottom: 0.85rem;
+    }
+    .pf-field {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .pf-field label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-soft);
+    }
+    .pf-select {
+      width: 100%;
+      padding: 0.42rem 0.55rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-code);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.85rem;
+    }
+    .pf-select:focus {
+      outline: none;
+      border-color: var(--amber);
+    }
+    .pf-canvas-wrap {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: #18191c;
+      margin-bottom: 0.85rem;
+    }
+    .pf-status-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.68rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      margin-bottom: 0.85rem;
+      font-size: 0.86rem;
+    }
+    .pf-status-row.is-permit {
+      border-color: rgba(134, 179, 146, 0.45);
+      background: var(--sage-bg);
+    }
+    .pf-status-row.is-deny {
+      border-color: rgba(229, 131, 110, 0.45);
+      background: var(--coral-bg);
+    }
+    .pf-verdict-text {
+      font-weight: 650;
+      color: var(--text);
+    }
+    .pf-counters {
+      display: flex;
+      gap: 0.8rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .pf-badge {
+      display: inline-block;
+      padding: 0.14rem 0.52rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+    .pf-badge-pass {
+      background: var(--sage-bg);
+      color: var(--sage);
+      border: 1px solid rgba(134, 179, 146, 0.4);
+    }
+    .pf-badge-block {
+      background: var(--coral-bg);
+      color: var(--coral);
+      border: 1px solid rgba(229, 131, 110, 0.45);
+    }
+    .pf-badge-neutral {
+      background: var(--surface-elev);
+      color: var(--text-soft);
+      border: 1px solid var(--border);
+    }
+    .pf-rule-row-block {
+      background: rgba(229, 131, 110, 0.08);
+    }
+    .pf-rule-row-pass {
+      background: rgba(134, 179, 146, 0.07);
+    }
+  </style>
+</head>
+<body data-course-slug="cpit375-final-exam-guide" data-chapter-id="ch-09">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-pill">CPIT-375</span>
+        <span>Data Network Design and Evaluation</span>
+      </a>
+      <div class="topbar-actions">
+        <a class="btn" href="index.html">All Chapters</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="chapter-wrap">
+    <header class="chapter-header">
+      <div class="chapter-eyebrow">
+        <span class="tag tag-cobalt">Chapter 9</span>
+        <span class="tag">~44 min study</span>
+      </div>
+      <h1>Security Architecture</h1>
+      <p class="chapter-overview">Protect networks and their services from unauthorized access, modification, destruction, or disclosure. This chapter covers Integrity, Confidentiality, and Availability, threat analysis worksheets, security policies, physical safeguards and awareness, protocol and packet-filtering controls, encryption and session security, perimeter firewalls, embedded security zones, and architectural trade-offs.</p>
+    </header>
+
+    <div class="topic-tabbar-wrap">
+      <div id="topic-tabbar" class="topic-tabbar" role="tablist" aria-label="Chapter topics and checkpoint"></div>
+      <div class="tab-hint">
+        <span id="tab-progress-text">Topic 1</span>
+        <span>Tip: use Left / Right arrow keys to switch tabs</span>
+      </div>
+    </div>
+
+    <!-- ==================== TOPIC 1 ==================== -->
+    <section id="topic-1" class="topic-section" data-tab-label="1. CIA &amp; Threats">
+      <div class="topic-head">
+        <h2>1. Network Security, CIA Triad, and Threat Analysis</h2>
+      </div>
+      <p class="topic-summary">Network security protects systems, services, and data across three classic goals, guided by structured threat analysis worksheets rather than ad-hoc tools.</p>
+
+      <div class="block-a-prose">
+        <h3>Network Security and the CIA Triad</h3>
+        <p><strong>Network security</strong> is the practice of protecting networks and their services from unauthorized access, modification, destruction, or disclosure. Without a deliberate security architecture, even a fast, well-managed network from Chapters 7 and 8 cannot be trusted with sensitive records or essential daily operations.</p>
+        <p>Security planning rests on three classic considerations known together as <strong>Confidentiality, Integrity, and Availability (CIA)</strong>. First, <strong>Integrity</strong> has two equally essential parts: preventing modifications by unauthorized people or processes, and preventing unauthorized modifications by authorized people or processes. For example: stopping an outsider from tampering with a university registrar's grade database, and also stopping an authorized clerk from changing a finalized transcript without formal approval.</p>
+        <p>Second, <strong>Confidentiality</strong> prevents the unauthorized disclosure of message contents so only intended recipients can read sensitive traffic. Third, <strong>Availability</strong> ensures reliable, timely access to data, computers, and network resources by authorized personnel so systems remain up and running when needed. Examples include keeping payroll transfers unreadable to eavesdroppers (Confidentiality) and keeping a pharmacy clinic's prescription server responsive during daytime rush hours (Availability).</p>
+      </div>
+
+      <figure class="block-b-figure">
+        <div class="block-b-head">
+          <h3 class="block-b-title">The Three Classic Security Considerations (CIA Triad)</h3>
+        </div>
+        <div class="block-b-canvas">
+          <div class="anatomy-scroll">
+            <div class="anatomy-grid">
+              <div class="anatomy-col" data-accent="amber">
+                <div class="anatomy-token">Integrity</div>
+                <div class="anatomy-stem"></div>
+                <div class="anatomy-card">
+                  <strong>Two-Part Modification Protection</strong>
+                  <span>Blocks edits by unauthorized people or processes AND blocks unauthorized edits by authorized people or processes.</span>
+                </div>
+              </div>
+              <div class="anatomy-col" data-accent="cobalt">
+                <div class="anatomy-token">Confidentiality</div>
+                <div class="anatomy-stem"></div>
+                <div class="anatomy-card">
+                  <strong>No Unauthorized Disclosure</strong>
+                  <span>Prevents outsiders or unapproved insiders from reading the contents of messages and stored records.</span>
+                </div>
+              </div>
+              <div class="anatomy-col" data-accent="sage">
+                <div class="anatomy-token">Availability</div>
+                <div class="anatomy-stem"></div>
+                <div class="anatomy-card">
+                  <strong>Reliable, Timely Access</strong>
+                  <span>Ensures data, computers, and network resources stay reachable and operational whenever authorized staff need them.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+
+      <div class="block-a-prose">
+        <h3>Developing a Security Plan and Conducting Threat Analysis</h3>
+        <p>When building a security and privacy plan, designers must avoid adding security tools simply because they seem novel or technically interesting. Instead, every proposed control must answer two core design questions: (1) What are we trying to solve, add, or differentiate? (2) Are these mechanisms sufficient for this network? Because threats evolve, the plan must be reviewed and updated periodically (yearly or more often depending on risk), and differing group requirements naturally lead to multiple security levels organized into security perimeters or zones.</p>
+        <p>A <strong>threat analysis</strong> systematically identifies which network components need protection, which threats target them, and how likely each threat is. System components to protect fall into seven <strong>asset categories</strong>: user hardware (workstations and personal computers), servers, specialized devices, network devices (hubs, switches, and routers), software (<strong>Operating Systems (OS)</strong>, utilities, and client programs), services (applications and <strong>Internet Protocol (IP)</strong> services), and data (local, remote, stored, archived, databases, and data in transit).</p>
+        <p>Risks facing those assets fall into seven <strong>threat categories</strong>: unauthorized access, unauthorized disclosure, <strong>Denial of Service (DoS)</strong> (disrupting legitimate access to systems or services), theft, corruption, physical damage, and viruses and worms. Both viruses and worms self-replicate, but worms do not alter files the way viruses do. Instead, worms live in memory and typically go unnoticed until their rapid replication visibly depletes system resources. For example: a virus alters saved spreadsheet files on disk, while a worm multiplies inside server memory until the machine slows to a crawl.</p>
+        <p>During requirements analysis, designers distribute a <strong>Threat Analysis Worksheet</strong> (a grid of threats in rows against assets in columns) to users, administrators, and management. Each cell records an <code>Effect / Likelihood</code> pair using two A-to-D scales: Effect runs from <code>A</code> (Destructive) to <code>D</code> (No Impact), and Likelihood runs from <code>A</code> (Certain) to <code>D</code> (Impossible). For example: the lecture worksheet rates Unauthorized Access on User Hardware as <code>B/A</code> (Disabling and Certain), Unauthorized Access on Software or Data as <code>A/B</code> (Destructive and Likely), DoS on Data as <code>D/D</code>, and Physical Damage on User Hardware as <code>A/D</code> (Destructive yet Impossible in that organization's view).</p>
+      </div>
+
+      <figure class="block-b-figure">
+        <div class="block-b-head">
+          <h3 class="block-b-title">Threat Analysis Worksheet (Effect / Likelihood Ratings)</h3>
+        </div>
+        <div class="block-b-canvas">
+          <div class="mini-table-wrap">
+            <table class="mini-table ws-table">
+              <thead>
+                <tr>
+                  <th>Threat Category</th>
+                  <th>User Hardware</th>
+                  <th>Servers</th>
+                  <th>Network Devices</th>
+                  <th>Software</th>
+                  <th>Services</th>
+                  <th>Data</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Unauthorized Access</td>
+                  <td class="ws-highlight">B / A</td>
+                  <td>A / B</td>
+                  <td>A / C</td>
+                  <td class="ws-highlight">A / B</td>
+                  <td>B / B</td>
+                  <td class="ws-highlight">A / B</td>
+                </tr>
+                <tr>
+                  <td>Unauthorized Disclosure</td>
+                  <td>C / B</td>
+                  <td>A / C</td>
+                  <td>C / C</td>
+                  <td>C / C</td>
+                  <td>B / C</td>
+                  <td>A / B</td>
+                </tr>
+                <tr>
+                  <td>Denial of Service (DoS)</td>
+                  <td>C / B</td>
+                  <td>B / B</td>
+                  <td>B / B</td>
+                  <td>C / C</td>
+                  <td>B / B</td>
+                  <td class="ws-highlight">D / D</td>
+                </tr>
+                <tr>
+                  <td>Theft</td>
+                  <td>B / C</td>
+                  <td>A / C</td>
+                  <td>B / C</td>
+                  <td>C / C</td>
+                  <td>D / D</td>
+                  <td>A / B</td>
+                </tr>
+                <tr>
+                  <td>Corruption</td>
+                  <td>C / B</td>
+                  <td>A / C</td>
+                  <td>B / C</td>
+                  <td>A / B</td>
+                  <td>B / C</td>
+                  <td>A / B</td>
+                </tr>
+                <tr>
+                  <td>Physical Damage</td>
+                  <td class="ws-highlight">A / D</td>
+                  <td>A / D</td>
+                  <td>A / D</td>
+                  <td>D / D</td>
+                  <td>D / D</td>
+                  <td>D / D</td>
+                </tr>
+                <tr>
+                  <td>Viruses and Worms</td>
+                  <td>B / B</td>
+                  <td>A / B</td>
+                  <td>C / C</td>
+                  <td>A / B</td>
+                  <td>B / B</td>
+                  <td>B / B</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="ws-legend">
+            <div class="ws-legend-card">
+              <strong>Effect Scale (First Letter)</strong>
+              <span><code>A</code> = Destructive &bull; <code>B</code> = Disabling &bull; <code>C</code> = Disruptive &bull; <code>D</code> = No Impact</span>
+            </div>
+            <div class="ws-legend-card">
+              <strong>Likelihood Scale (Second Letter)</strong>
+              <span><code>A</code> = Certain &bull; <code>B</code> = Likely &bull; <code>C</code> = Unlikely &bull; <code>D</code> = Impossible</span>
+            </div>
+          </div>
+        </div>
+      </figure>
+
+      <div class="block-c">
+        <p class="block-c-label">Quick Reference: Core Threat and CIA Distinctions</p>
+        <div class="block-c-versus">
+          <div class="versus-pair">
+            <div class="versus-card">
+              <h4>Virus</h4>
+              <p>Self-replicates by attaching to and altering existing files on a system. Fresh example: malware that modifies accounting macro templates stored on a maritime shipping office workstation.</p>
+            </div>
+            <span class="versus-badge">VS</span>
+            <div class="versus-card">
+              <h4>Worm</h4>
+              <p>Self-replicates without altering files; lives in memory and goes unnoticed until rapid replication visibly depletes system resources. Fresh example: memory-resident code multiplying on a dispatch server until processing stalls.</p>
+            </div>
+          </div>
+          <div class="versus-pair">
+            <div class="versus-card">
+              <h4>Integrity</h4>
+              <p>Protects data from edits by unauthorized actors and from unauthorized edits by authorized actors. Fresh example: preventing a junior drafter from secretly altering an approved architectural studio blueprint.</p>
+            </div>
+            <span class="versus-badge">VS</span>
+            <div class="versus-card">
+              <h4>Confidentiality</h4>
+              <p>Prevents unauthorized disclosure of message or record contents. Fresh example: stopping a competitor from reading an architectural studio's sealed bid proposal sent over the network.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic-check" data-correct="0" data-explanation="Integrity explicitly covers both halves: stopping modifications by unauthorized people or processes, and stopping unauthorized modifications by authorized people or processes (such as an employee altering an invoice without permission).">
+          <div class="quiz-eyebrow">Topic Knowledge Check</div>
+          <p class="quiz-question">A billing specialist who holds valid login credentials to a municipal utility database changes a finalized customer refund amount without managerial approval. Which CIA security consideration has been violated?</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-option"><span class="opt-letter">A</span><span>Integrity, because an authorized user performed an unauthorized modification</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>Confidentiality, because sensitive customer data was disclosed to outsiders</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>Availability, because legitimate employees lost timely database access</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>Denial of Service, because server memory was depleted by replication</span></button>
+          </div>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TOPIC 2 ==================== -->
+    <section id="topic-2" class="topic-section" data-tab-label="2. Policies &amp; Physical">
+      <div class="topic-head">
+        <h2>2. Security Policies, Physical Security, and Awareness</h2>
+      </div>
+      <p class="topic-summary">Effective security starts with formal written policies, clear mechanism evaluation criteria, physical safeguards for hardware and media, and active user awareness.</p>
+
+      <div class="block-a-prose">
+        <h3>Security Policies, Procedures, and Evaluation Criteria</h3>
+        <p><strong>Security policies and procedures</strong> are formal statements of rules governing how people access and use systems, networks, and data. Their purpose is to minimize exposure to threats and document low-risk usage practices. Every complete policy requires three core inclusions: <strong>privacy statements</strong> (covering monitoring, logging, and access), <strong>authentication statements</strong> (covering password rules and remote access), and <strong>violation procedures</strong> (specifying actions and contacts when rules are broken).</p>
+        <p>Policies commonly cover three practical areas. <strong>User Access</strong> governs identity authentication, passwords, compliance training, accountability, and clear notices that corporate gear is not private. <strong>Administrator Skills and Certification</strong> establishes standards for both administrators and superusers. <strong>System Configuration and Management</strong> covers maintenance, virus and Trojan protection, restricting which devices may connect, login and startup notice banners, backup scope, off-site storage scope, and incident response when an attack occurs. For example: a publishing house displays a startup banner reminding editors that company laptops are monitored and personal flash drives are prohibited.</p>
+        <p>Before deploying any defense, architects weigh five evaluation criteria: (1) degree of protection provided, (2) impact on users' ability to do work, (3) expertise needed for installation and configuration, (4) cost of purchasing, implementing, and operating it, and (5) ongoing administration and maintenance effort. Across the entire architecture, network security and privacy mechanisms group into four main categories.</p>
+      </div>
+
+      <figure class="block-b-figure">
+        <div class="block-b-head">
+          <h3 class="block-b-title">Four Categories of Network Security and Privacy Mechanisms</h3>
+        </div>
+        <div class="block-b-canvas">
+          <div class="anatomy-scroll">
+            <div class="anatomy-grid">
+              <div class="anatomy-col" data-accent="amber">
+                <div class="anatomy-token">1. Physical &amp; Awareness</div>
+                <div class="anatomy-stem"></div>
+                <div class="anatomy-card">
+                  <strong>Rooms, Hardware &amp; People</strong>
+                  <span>Access-controlled rooms, redundant power, disaster defenses, alarms, and ongoing user education.</span>
+                </div>
+              </div>
+              <div class="anatomy-col" data-accent="cobalt">
+                <div class="anatomy-token">2. Protocol &amp; Application</div>
+                <div class="anatomy-stem"></div>
+                <div class="anatomy-card">
+                  <strong>Traffic &amp; Management Rules</strong>
+                  <span>Network-layer protection, secure network management, and gateway packet filtering.</span>
+                </div>
+              </div>
+              <div class="anatomy-col" data-accent="teal">
+                <div class="anatomy-token">3. Encryption / Decryption</div>
+                <div class="anatomy-stem"></div>
+                <div class="anatomy-card">
+                  <strong>Scrambling Data in Transit</strong>
+                  <span>Cipher algorithms and keys turning readable text into unreadable ciphertext across links.</span>
+                </div>
+              </div>
+              <div class="anatomy-col" data-accent="sage">
+                <div class="anatomy-token">4. Network Perimeter</div>
+                <div class="anatomy-stem"></div>
+                <div class="anatomy-card">
+                  <strong>Boundary Protection</strong>
+                  <span>Guarding external interfaces with address translation and layered boundary firewalls.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+
+      <div class="block-a-prose">
+        <h3>Physical Security, Natural Disasters, and Security Awareness</h3>
+        <p><strong>Physical security</strong> protects network and system hardware (routers, switches, hubs, servers, and specialized devices) as well as media (software compact discs, backup tapes, and peripherals) from physical access, damage, and theft. Key safeguards include card-key <strong>access-controlled rooms</strong> housing servers and shared devices, <strong>redundant or backup power</strong>, <strong>off-site storage and archival</strong> (such as backing up to a remote site over the Internet), and <strong>alarm systems</strong> that detect both fire and illegal entry.</p>
+        <p>Physical planning also defends against three <strong>natural disasters</strong>: <strong>fire</strong> (handled with fire alarms and fire-abatement equipment), <strong>water</strong> (handled with pumping and water-removal systems), and <strong>structural degradation</strong> (handled by bolting device racks securely to floors and walls so racks do not topple during tremors or impacts).</p>
+        <p>Technology alone cannot protect a network if staff bypass controls, so <strong>security awareness</strong> educates and involves users in everyday security and the consequences of policy violations. Organizations build awareness through interactive discussion sessions (where users voice practical problems and suggest alternatives) and security bulletins or newsletters explaining how staff can help. Examples include a municipal library running interactive workshops on safe password habits and distributing a quarterly security newsletter.</p>
+        <div class="note-box">
+          <strong>Note: Basic Device Hardening (Lab 09).</strong> Alongside locked equipment rooms and alarms, administrators harden individual switches and routers directly by shutting down unused physical ports (preventing unauthorized devices from plugging into open jacks) and using <strong>Secure Shell (SSH)</strong> (an encrypted remote-login protocol) for remote device administration instead of unencrypted remote access.
+        </div>
+      </div>
+
+      <figure class="block-b-figure">
+        <div class="block-b-head">
+          <h3 class="block-b-title">Areas of Physical Security Across Local and Remote Sites</h3>
+        </div>
+        <div class="block-b-canvas">
+          <svg viewBox="0 0 920 265" role="img" aria-label="Diagram of physical security areas from User Computer through Network, Router, Controlled Access Room with Servers, Redundant Power, and Alarm, to Internet, Remote Site, and Off-Site Storage">
+            <rect x="0" y="0" width="920" height="265" fill="#141517" />
+
+            <!-- Outer Controlled Access Room Boundary (drawn first) -->
+            <rect x="332" y="18" width="234" height="218" rx="10" fill="#1b1d20" stroke="#dca54c" stroke-width="2" stroke-dasharray="6 4" />
+            <text x="449" y="38" text-anchor="middle" fill="#dca54c" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">Controlled Access Room (Card Key)</text>
+
+            <!-- Outer Remote Site Boundary (drawn before nodes) -->
+            <rect x="752" y="42" width="152" height="178" rx="10" fill="#1b1d20" stroke="#74b0a8" stroke-width="1.8" stroke-dasharray="5 4" />
+            <text x="828" y="62" text-anchor="middle" fill="#74b0a8" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">Remote Site</text>
+
+            <!-- All Connector Lines Drawn BEFORE Node Boxes and Text -->
+            <line x1="138" y1="126" x2="164" y2="126" stroke="#86a4c4" stroke-width="2" />
+            <line x1="234" y1="126" x2="256" y2="126" stroke="#86a4c4" stroke-width="2" />
+            <polyline points="312,126 348,126 348,80 378,80" fill="none" stroke="#dca54c" stroke-width="2" />
+            <line x1="449" y1="106" x2="449" y2="132" stroke="#86b392" stroke-width="1.8" />
+            <line x1="449" y1="170" x2="449" y2="186" stroke="#e5836e" stroke-width="1.5" stroke-dasharray="3 3" />
+            <polyline points="520,80 552,80 552,126 586,126" fill="none" stroke="#dca54c" stroke-width="2" />
+            <line x1="642" y1="126" x2="664" y2="126" stroke="#74b0a8" stroke-width="2" />
+            <line x1="734" y1="126" x2="766" y2="126" stroke="#74b0a8" stroke-width="2" />
+
+            <!-- User Computer (App / OS / Network) -->
+            <rect x="16" y="66" width="122" height="120" rx="8" fill="#202124" stroke="#86a4c4" stroke-width="1.8" />
+            <text x="77" y="85" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">User Computer</text>
+            <rect x="28" y="95" width="98" height="22" rx="4" fill="#292a2d" stroke="#3c4043" />
+            <text x="77" y="110" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">Application</text>
+            <rect x="28" y="123" width="98" height="22" rx="4" fill="#292a2d" stroke="#3c4043" />
+            <text x="77" y="138" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">OS</text>
+            <rect x="28" y="151" width="98" height="22" rx="4" fill="#292a2d" stroke="#3c4043" />
+            <text x="77" y="166" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">Network</text>
+
+            <!-- LAN / Network 1 -->
+            <rect x="164" y="102" width="70" height="48" rx="8" fill="#202124" stroke="#3c4043" stroke-width="1.5" />
+            <text x="199" y="130" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11" font-weight="600">Network</text>
+
+            <!-- Router 1 -->
+            <rect x="256" y="102" width="56" height="48" rx="8" fill="#292a2d" stroke="#86a4c4" stroke-width="1.8" />
+            <text x="284" y="130" text-anchor="middle" fill="#86a4c4" font-family="Inter, sans-serif" font-size="11" font-weight="700">Router</text>
+
+            <!-- Servers inside Controlled Access Room -->
+            <rect x="378" y="54" width="142" height="52" rx="8" fill="#202124" stroke="#dca54c" stroke-width="1.8" />
+            <text x="449" y="76" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="12" font-weight="700">Servers &amp; Media</text>
+            <text x="449" y="94" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">Shared Hardware</text>
+
+            <!-- Redundant Power -->
+            <rect x="366" y="132" width="166" height="38" rx="7" fill="#202124" stroke="#86b392" stroke-width="1.6" />
+            <text x="449" y="155" text-anchor="middle" fill="#86b392" font-family="Inter, sans-serif" font-size="11" font-weight="700">Redundant / Backup Power</text>
+
+            <!-- Alarm Systems -->
+            <rect x="366" y="186" width="166" height="38" rx="7" fill="#202124" stroke="#e5836e" stroke-width="1.6" />
+            <text x="449" y="209" text-anchor="middle" fill="#e5836e" font-family="Inter, sans-serif" font-size="11" font-weight="700">Fire &amp; Illegal Entry Alarm</text>
+
+            <!-- Router 2 -->
+            <rect x="586" y="102" width="56" height="48" rx="8" fill="#292a2d" stroke="#dca54c" stroke-width="1.8" />
+            <text x="614" y="130" text-anchor="middle" fill="#dca54c" font-family="Inter, sans-serif" font-size="11" font-weight="700">Router</text>
+
+            <!-- Internet Cloud -->
+            <rect x="664" y="100" width="70" height="52" rx="24" fill="#202124" stroke="#74b0a8" stroke-width="1.8" />
+            <text x="699" y="130" text-anchor="middle" fill="#74b0a8" font-family="Inter, sans-serif" font-size="11" font-weight="700">Internet</text>
+
+            <!-- Off-Site Storage -->
+            <rect x="766" y="96" width="124" height="60" rx="8" fill="#202124" stroke="#74b0a8" stroke-width="1.8" />
+            <text x="828" y="122" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">Off-Site Storage</text>
+            <text x="828" y="140" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">Archival Backups</text>
+
+            <!-- Bottom caption hint inside SVG -->
+            <text x="16" y="256" fill="#8e8a82" font-family="Inter, sans-serif" font-size="10.5">Natural disaster controls inside equipment rooms: fire abatement, water removal pumps, and bolted racks.</text>
+          </svg>
+        </div>
+      </figure>
+
+      <div class="block-c">
+        <p class="block-c-label">Quick Reference: Policies, Evaluation, Physical Controls, and Awareness</p>
+        <div class="block-c-bento">
+          <div class="bento-card">
+            <h4>Policy Core Inclusions</h4>
+            <p>Must define privacy statements (logging/monitoring), authentication statements (passwords/remote access), and violation procedures/contacts.</p>
+            <div class="bento-foot">Fresh example: A publishing house handbook listing who to notify if an editor's laptop goes missing.</div>
+          </div>
+          <div class="bento-card">
+            <h4>5 Evaluation Criteria</h4>
+            <p>Judge mechanisms by protection level, impact on user work, installation expertise, purchase/operating cost, and ongoing maintenance.</p>
+            <div class="bento-foot">Fresh example: An accounting firm rejecting a tool that slows tax-season logins too heavily.</div>
+          </div>
+          <div class="bento-card">
+            <h4>Physical Room Controls</h4>
+            <p>Card-key access-controlled rooms, redundant power, fire and illegal-entry alarms, and remote off-site archival storage.</p>
+            <div class="bento-foot">Fresh example: A municipal utility locking core routers behind badge readers with backup generators.</div>
+          </div>
+          <div class="bento-card">
+            <h4>Natural Disaster Defenses</h4>
+            <p>Fire alarms with fire abatement, water pumping/removal systems, and bolting racks to floors and walls against structural degradation.</p>
+            <div class="bento-foot">Fresh example: A coastal research lab bolting server cabinets to concrete floors and installing floor pumps.</div>
+          </div>
+          <div class="bento-card">
+            <h4>Awareness &amp; Port Hardening</h4>
+            <p>Interactive user sessions and bulletins/newsletters, paired with shutting down unused ports and using SSH for remote administration.</p>
+            <div class="bento-foot">Fresh example: A museum technology team disabling lobby wall jacks and requiring SSH to manage floor switches.</div>
+          </div>
+        </div>
+
+        <div class="topic-check" data-correct="2" data-explanation="Bolting device racks to floors and walls is the specific physical safeguard taught for protecting network hardware against structural degradation during natural disasters.">
+          <div class="quiz-eyebrow">Topic Knowledge Check</div>
+          <p class="quiz-question">During a physical security audit of an equipment room, an architect recommends bolting every server and router rack securely to the floor and walls. Which natural disaster hazard does this control directly address?</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-option"><span class="opt-letter">A</span><span>Electrical surges caused by missing redundant power supplies</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>Fire damage that requires alarms and fire-abatement gear</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>Structural degradation that could topple heavy equipment racks</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>Water flooding that requires automated pumping and removal</span></button>
+          </div>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TOPIC 3 ==================== -->
+    <section id="topic-3" class="topic-section" data-tab-label="3. IPSec &amp; Filtering">
+      <div class="topic-head">
+        <h2>3. Protocol and Application Security: IPSec, SNMPv3, and Packet Filtering</h2>
+      </div>
+      <p class="topic-summary">Protocol and application mechanisms encrypt IP datagrams end to end or between gateways, secure network management messages, and enforce allow or deny rules on packets.</p>
+
+      <div class="block-a-prose">
+        <h3>Internet Protocol Security (IPSec): Transport Mode vs. Tunnel Mode</h3>
+        <p>Protocol and application security focuses on three widely used mechanisms: <strong>Internet Protocol Security (IPSec)</strong> (which secures anything carried inside an IP datagram at the network layer), <strong>Simple Network Management Protocol version 3 (SNMPv3)</strong> (which secures network management traffic only), and <strong>packet filtering</strong> (which blocks or permits traffic by IP address or port).</p>
+        <p><strong>IPSec</strong> adds network-layer authentication and encryption/decryption between devices using <strong>Encapsulating Security Payload (ESP)</strong> to encrypt packet payloads. In <strong>Transport Mode</strong> (host-to-host), IPSec encrypts only the IP payload with ESP while keeping the original IP header (for example, <code>Dest: d, Src: a</code>) readable in the clear so intermediate routers can forward the packet directly between Host <code>IPa</code> and Host <code>IPd</code>.</p>
+        <p>In <strong>Tunnel Mode</strong> (gateway-to-gateway), IPSec runs between two <strong>Virtual Private Network (VPN)</strong> gateways (<code>IPb</code> and <code>IPc</code>). The sending VPN gateway encrypts the entire original IP packet (both its original header <code>Dest: d, Src: a</code> and its payload) with ESP and wraps it inside a new outer IP packet addressed between the gateways (<code>Dest: c, Src: b</code>). The receiving VPN gateway strips the outer header, decrypts the ESP block, and delivers the original packet to <code>IPd</code>. For example: a pharmacy chain connects two offices over the Internet using VPN gateways in Tunnel Mode so internal server IP addresses remain hidden in transit.</p>
+      </div>
+
+      <figure class="block-b-figure">
+        <div class="block-b-head">
+          <h3 class="block-b-title">IPSec Packet Protection: Transport Mode vs. Tunnel Mode</h3>
+        </div>
+        <div class="block-b-canvas">
+          <svg viewBox="0 0 900 325" role="img" aria-label="Comparison of IPSec Transport Mode encrypting only the IP payload host-to-host versus IPSec Tunnel Mode encrypting the entire original IP packet inside an outer gateway-to-gateway IP header">
+            <rect x="0" y="0" width="900" height="325" fill="#141517" />
+
+            <!-- Band 1 Container: Transport Mode -->
+            <rect x="16" y="14" width="868" height="136" rx="10" fill="#1a1c1f" stroke="#303236" stroke-width="1.5" />
+            <text x="32" y="38" fill="#86a4c4" font-family="Inter, sans-serif" font-size="13" font-weight="700">Transport Mode (Host-to-Host): Encrypts IP Payload Only</text>
+
+            <!-- Connectors for Band 1 (drawn BEFORE boxes) -->
+            <line x1="126" y1="88" x2="210" y2="88" stroke="#86a4c4" stroke-width="2" />
+            <line x1="690" y1="88" x2="774" y2="88" stroke="#86a4c4" stroke-width="2" />
+
+            <!-- Host IPa -->
+            <rect x="32" y="64" width="94" height="48" rx="8" fill="#202124" stroke="#86a4c4" stroke-width="1.8" />
+            <text x="79" y="85" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">Host IPa</text>
+            <text x="79" y="101" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">Sender</text>
+
+            <!-- Transport Mode Packet -->
+            <rect x="210" y="58" width="184" height="60" rx="6" fill="#292a2d" stroke="#86a4c4" stroke-width="1.8" />
+            <text x="302" y="83" text-anchor="middle" fill="#86a4c4" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">Original IP Header</text>
+            <text x="302" y="102" text-anchor="middle" fill="#e2e0d8" font-family="monospace" font-size="11">Dest: d | Src: a (Clear)</text>
+
+            <rect x="398" y="58" width="292" height="60" rx="6" fill="rgba(220, 165, 76, 0.16)" stroke="#dca54c" stroke-width="2" />
+            <text x="544" y="83" text-anchor="middle" fill="#dca54c" font-family="Inter, sans-serif" font-size="12" font-weight="700">Encrypted with ESP</text>
+            <text x="544" y="102" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11">Original IP Payload Only</text>
+
+            <!-- Host IPd -->
+            <rect x="774" y="64" width="94" height="48" rx="8" fill="#202124" stroke="#86a4c4" stroke-width="1.8" />
+            <text x="821" y="85" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">Host IPd</text>
+            <text x="821" y="101" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">Receiver</text>
+
+            <text x="450" y="138" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10.5">Original source and destination addresses stay visible in the clear for normal routing.</text>
+
+            <!-- Band 2 Container: Tunnel Mode -->
+            <rect x="16" y="166" width="868" height="145" rx="10" fill="#1a1c1f" stroke="#303236" stroke-width="1.5" />
+            <text x="32" y="190" fill="#86b392" font-family="Inter, sans-serif" font-size="13" font-weight="700">Tunnel Mode (Gateway-to-Gateway): Encrypts Entire Original IP Packet</text>
+
+            <!-- Connectors for Band 2 (drawn BEFORE boxes) -->
+            <line x1="94" y1="242" x2="114" y2="242" stroke="#86b392" stroke-width="2" />
+            <line x1="206" y1="242" x2="226" y2="242" stroke="#86b392" stroke-width="2" />
+            <line x1="674" y1="242" x2="694" y2="242" stroke="#86b392" stroke-width="2" />
+            <line x1="786" y1="242" x2="806" y2="242" stroke="#86b392" stroke-width="2" />
+
+            <!-- Host IPa -->
+            <rect x="26" y="218" width="68" height="48" rx="7" fill="#202124" stroke="#3c4043" stroke-width="1.5" />
+            <text x="60" y="246" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11" font-weight="700">IPa</text>
+
+            <!-- VPN Gateway IPb -->
+            <rect x="114" y="214" width="92" height="56" rx="8" fill="#202124" stroke="#86b392" stroke-width="1.8" />
+            <text x="160" y="238" text-anchor="middle" fill="#86b392" font-family="Inter, sans-serif" font-size="11" font-weight="700">VPN GW</text>
+            <text x="160" y="255" text-anchor="middle" fill="#e2e0d8" font-family="monospace" font-size="11">IPb</text>
+
+            <!-- Tunnel Mode Outer Header + Encrypted Inner Packet -->
+            <rect x="226" y="210" width="166" height="64" rx="6" fill="#292a2d" stroke="#86b392" stroke-width="1.8" />
+            <text x="309" y="235" text-anchor="middle" fill="#86b392" font-family="Inter, sans-serif" font-size="11" font-weight="700">Outer IP Header</text>
+            <text x="309" y="255" text-anchor="middle" fill="#e2e0d8" font-family="monospace" font-size="10.5">Dest: c | Src: b</text>
+
+            <rect x="396" y="210" width="278" height="64" rx="6" fill="rgba(220, 165, 76, 0.16)" stroke="#dca54c" stroke-width="2" />
+            <text x="535" y="230" text-anchor="middle" fill="#dca54c" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">Encrypted with ESP (Full Packet)</text>
+            <rect x="408" y="239" width="128" height="26" rx="4" fill="#202124" stroke="#dca54c" stroke-width="1" />
+            <text x="472" y="256" text-anchor="middle" fill="#e2e0d8" font-family="monospace" font-size="9.5">Orig: Dest d, Src a</text>
+            <rect x="542" y="239" width="120" height="26" rx="4" fill="#202124" stroke="#dca54c" stroke-width="1" />
+            <text x="602" y="256" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="10">Orig IP Payload</text>
+
+            <!-- VPN Gateway IPc -->
+            <rect x="694" y="214" width="92" height="56" rx="8" fill="#202124" stroke="#86b392" stroke-width="1.8" />
+            <text x="740" y="238" text-anchor="middle" fill="#86b392" font-family="Inter, sans-serif" font-size="11" font-weight="700">VPN GW</text>
+            <text x="740" y="255" text-anchor="middle" fill="#e2e0d8" font-family="monospace" font-size="11">IPc</text>
+
+            <!-- Host IPd -->
+            <rect x="806" y="218" width="68" height="48" rx="7" fill="#202124" stroke="#3c4043" stroke-width="1.5" />
+            <text x="840" y="246" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11" font-weight="700">IPd</text>
+
+            <text x="450" y="298" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10.5">VPN Gateway IPc decapsulates the outer header, decrypts ESP, and forwards the original packet to IPd.</text>
+          </svg>
+        </div>
+      </figure>
+
+      <div class="block-a-prose">
+        <h3>SNMPv3 Security for Network Management</h3>
+        <p>Recall from Chapter 7 that <strong>Simple Network Management Protocol (SNMP)</strong> versions 1 and 2 have no built-in security. <strong>SNMPv3</strong> solves this problem specifically for network management traffic (it does not encrypt regular user applications) by adding three coordinated protections.</p>
+        <p>First, SNMPv3 performs <strong>message verification</strong> to ensure data integrity so management messages cannot be altered silently in transit. Second, it checks <strong>message timeliness</strong> to reject stale or replayed messages that exceed allowed time thresholds, using three engine parameters: <code>snmpEngineID</code>, <code>snmpEngineBoots</code>, and <code>snmpEngineTime</code>. Third, it supports customizable <strong>Management Information Base (MIB)</strong> views paired with <strong>Read-Only (RO)</strong> or <strong>Read-Write (RW)</strong> access modes for different user groups. For example: a city operations desk assigns monitoring trainees an <code>RO</code> MIB view of link counters while giving senior engineers an <code>RW</code> view to change switch settings.</p>
+
+        <h3>Packet Filtering and Standard Access Control Lists (ACLs)</h3>
+        <p><strong>Packet filtering</strong> explicitly permits or denies packets at strategic gateways by inspecting IP addresses or transport ports and services. In the lecture topology, a Packet Filtering Gateway separates two source subnets (<code>10.1.1.0</code> and <code>12.1.1.0</code>) from a destination subnet (<code>11.1.1.0</code>) using five rules: (1) Allow Source <code>10.1.0.0</code>, (2) Allow Destination <code>11.1.0.0</code>, (3) Deny Source/Destination <code>0.0.0.0</code>, (4) Allow Port <code>23</code> (Telnet passes), and (5) Deny All Other Ports, which blocks services such as <strong>File Transfer Protocol (FTP)</strong> and <strong>Hypertext Transfer Protocol (HTTP)</strong>.</p>
+        <p>Examples include a Telnet packet from <code>10.1.1.1</code> to <code>11.1.1.1</code> passing cleanly through the gateway, whereas an FTP transfer from the exact same host is blocked by the port rule and any traffic from <code>12.1.1.1</code> is rejected by the source address rule.</p>
+        <div class="note-box">
+          <strong>Note: Standard Access Control Lists (ACLs) (Lab 09).</strong> A Standard ACL filters packets based on the <strong>source IP address only</strong>. Best practice is to place a Standard ACL <strong>as close to the destination as possible</strong> so it does not unintentionally block that source from reaching other permitted networks, and every ACL concludes with a trailing <code>deny any</code> <strong>Access Control Entry (ACE)</strong> that drops any packet not matched earlier.
+        </div>
+      </div>
+
+      <div id="packet-filter-sim" class="sim-box" data-sim="custom">
+        <div class="sim-head">
+          <h3>Interactive Simulation: Packet Filtering Gateway (5-Rule Evaluation)</h3>
+          <div class="pf-head-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="pf-send-btn">Send Test Packet</button>
+            <button type="button" class="btn btn-sm is-active" id="pf-auto-btn" aria-pressed="true">Auto Stream: ON</button>
+          </div>
+        </div>
+        <div class="sim-body">
+          <div class="pf-controls-grid">
+            <div class="pf-field">
+              <label for="pf-src">Source Host</label>
+              <select id="pf-src" class="pf-select">
+                <option value="10.1.1.1" selected>10.1.1.1 (Allowed Subnet 10.1.1.0)</option>
+                <option value="12.1.1.1">12.1.1.1 (Denied Subnet 12.1.1.0)</option>
+              </select>
+            </div>
+            <div class="pf-field">
+              <label for="pf-dst">Destination Host</label>
+              <select id="pf-dst" class="pf-select">
+                <option value="11.1.1.1" selected>11.1.1.1 (Allowed Subnet 11.1.1.0)</option>
+                <option value="192.168.5.1">192.168.5.1 (Denied Subnet)</option>
+              </select>
+            </div>
+            <div class="pf-field">
+              <label for="pf-port">Service / Port</label>
+              <select id="pf-port" class="pf-select">
+                <option value="telnet" selected>Telnet (Port 23, Allowed)</option>
+                <option value="ftp">FTP (Denied Port)</option>
+                <option value="http">HTTP (Denied Port)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="pf-canvas-wrap">
+            <canvas id="pf-canvas" width="840" height="225" style="width:100%;height:auto;display:block;"></canvas>
+          </div>
+
+          <div id="pf-status-row" class="pf-status-row is-permit" aria-live="polite">
+            <span id="pf-verdict-text" class="pf-verdict-text">PERMITTED: 10.1.1.1 -&gt; 11.1.1.1 (Telnet, Port 23) passes all gateway rules.</span>
+            <div class="pf-counters">
+              <span>Permitted: <strong id="pf-count-pass" style="color:var(--sage);">0</strong></span>
+              <span>Dropped: <strong id="pf-count-drop" style="color:var(--coral);">0</strong></span>
+            </div>
+          </div>
+
+          <div class="mini-table-wrap">
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>Rule #</th>
+                  <th>Gateway Filter Rule</th>
+                  <th>Current Packet Check</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="pf-rule-tbody">
+                <tr class="pf-rule-row-pass">
+                  <td>1</td>
+                  <td><code>Allow Source 10.1.0.0</code></td>
+                  <td>Source 10.1.1.1 matches allowed prefix</td>
+                  <td><span class="pf-badge pf-badge-pass">PASS</span></td>
+                </tr>
+                <tr class="pf-rule-row-pass">
+                  <td>2</td>
+                  <td><code>Allow Destination 11.1.0.0</code></td>
+                  <td>Destination 11.1.1.1 matches allowed prefix</td>
+                  <td><span class="pf-badge pf-badge-pass">PASS</span></td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td><code>Deny Source/Destination 0.0.0.0</code></td>
+                  <td>Not triggered (both addresses permitted)</td>
+                  <td><span class="pf-badge pf-badge-neutral">NO MATCH</span></td>
+                </tr>
+                <tr class="pf-rule-row-pass">
+                  <td>4</td>
+                  <td><code>Allow Port 23 (Telnet)</code></td>
+                  <td>Telnet (Port 23) explicitly permitted</td>
+                  <td><span class="pf-badge pf-badge-pass">PASS</span></td>
+                </tr>
+                <tr>
+                  <td>5</td>
+                  <td><code>Deny All Other Ports</code></td>
+                  <td>Not triggered (Port 23 allowed above)</td>
+                  <td><span class="pf-badge pf-badge-neutral">NO MATCH</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="block-c">
+        <p class="block-c-label">Quick Reference: Protocol and Application Security Mechanisms</p>
+        <div class="block-c-table-wrap">
+          <table class="block-c-table">
+            <thead>
+              <tr>
+                <th>Mechanism</th>
+                <th>Scope</th>
+                <th>Protected Content</th>
+                <th>Key Mechanism</th>
+                <th>Fresh Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>IPSec Transport Mode</strong></td>
+                <td>Host-to-host at the network layer</td>
+                <td>IP payload only (original IP header stays in clear)</td>
+                <td>ESP encrypts payload between endpoints</td>
+                <td>Two research servers exchanging encrypted sensor logs directly on an internal backbone</td>
+              </tr>
+              <tr>
+                <td><strong>IPSec Tunnel Mode</strong></td>
+                <td>Gateway-to-gateway across VPN links</td>
+                <td>Entire original IP packet (header and payload)</td>
+                <td>ESP wraps full packet inside new outer IP header</td>
+                <td>Two regional bank gateways tunneling internal accounting traffic across a public link</td>
+              </tr>
+              <tr>
+                <td><strong>SNMPv3 Security</strong></td>
+                <td>Network management traffic only</td>
+                <td>Management queries, responses, and MIB access</td>
+                <td>Data integrity, timeliness (<code>snmpEngineID/Boots/Time</code>), <code>RO</code>/<code>RW</code> MIB views</td>
+                <td>City traffic-light monitors limited to <code>RO</code> views while admins hold <code>RW</code> rights</td>
+              </tr>
+              <tr>
+                <td><strong>Packet Filtering &amp; Standard ACLs</strong></td>
+                <td>Strategic gateways and router interfaces</td>
+                <td>Access control over allowed addresses and ports</td>
+                <td>Explicit allow/deny rules; Standard ACL checks source IP near destination with trailing <code>deny any</code> ACE</td>
+                <td>University registrar router allowing only payroll subnet IPs and dropping all other sources</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="topic-check" data-correct="1" data-explanation="IPSec Tunnel Mode runs between VPN gateways, encrypting the entire original IP packet (including its original IP header and payload) inside ESP and adding a new outer IP header addressed between the two gateways.">
+          <div class="quiz-eyebrow">Topic Knowledge Check</div>
+          <p class="quiz-question">A network architect wants to hide both the payload and the original internal source/destination IP headers of packets traveling between two branch VPN gateways across the public Internet. Which mechanism achieves this?</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-option"><span class="opt-letter">A</span><span>IPSec Transport Mode, which keeps the original IP header readable</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>IPSec Tunnel Mode, which encrypts the entire original IP packet</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>SNMPv3 Security, which adds timeliness counters to management traffic</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>Standard ACL filtering, which inspects only the source IP address</span></button>
+          </div>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TOPIC 4 ==================== -->
+    <section id="topic-4" class="topic-section" data-tab-label="4. Encryption &amp; TLS">
+      <div class="topic-head">
+        <h2>4. Encryption/Decryption and SSL/TLS</h2>
+      </div>
+      <p class="topic-summary">Encryption scrambles readable clear text into ciphertext using symmetric or asymmetric keys, while session-layer security protects Internet application traffic with measurable performance overhead.</p>
+
+      <div class="block-a-prose">
+        <h3>Encryption Fundamentals: Private-Key (Symmetric) vs. Public-Key (Asymmetric)</h3>
+        <p><strong>Encryption and decryption</strong> protect information while it travels across links by feeding readable <strong>Clear Text</strong> through a cipher algorithm (which encrypts data in blocks) together with a secret <strong>key</strong> to produce unreadable <strong>Ciphertext</strong>. Near or at the destination, a decryption device applies the matching key to restore the original Clear Text so authorized applications can use it.</p>
+        <p>The syllabus highlights two common encryption approaches. <strong>Public-key (asymmetric) encryption</strong> uses two separate keys: one public (published) key and one private key. One key encrypts the message and the other key decrypts it, meaning neither key can perform both roles; the classic example is <strong>Rivest, Shamir, and Adleman (RSA)</strong>. For example: a book distributor encrypts an invoice using a publisher's published public key so only the publisher's private key can decrypt it.</p>
+        <p>By contrast, <strong>private-key (symmetric) encryption</strong> relies on a single shared secret key held by both sender and receiver to encrypt and decrypt data. The classic example taught in the course is <strong>Data Encryption Standard (DES)</strong>. For example: two partner shipping warehouses share one pre-arranged secret key to scramble nightly manifest batches before sending them across a leased line.</p>
+      </div>
+
+      <figure class="block-b-figure">
+        <div class="block-b-head">
+          <h3 class="block-b-title">Encryption Pipeline and Symmetric vs. Asymmetric Key Comparison</h3>
+        </div>
+        <div class="block-b-canvas">
+          <svg viewBox="0 0 900 135" role="img" aria-label="Encryption pipeline from Clear Text through Encryption Device with Key to Ciphertext in transit, then Decryption Device with Key back to Clear Text" style="margin-bottom:1rem;">
+            <rect x="0" y="0" width="900" height="135" fill="#141517" />
+
+            <!-- Connectors drawn BEFORE nodes -->
+            <line x1="132" y1="68" x2="188" y2="68" stroke="#86a4c4" stroke-width="2" />
+            <polygon points="190,68 180,62 180,74" fill="#86a4c4" />
+            <line x1="346" y1="68" x2="394" y2="68" stroke="#dca54c" stroke-width="2" />
+            <polygon points="396,68 386,62 386,74" fill="#dca54c" />
+            <line x1="506" y1="68" x2="554" y2="68" stroke="#dca54c" stroke-width="2" />
+            <polygon points="556,68 546,62 546,74" fill="#dca54c" />
+            <line x1="712" y1="68" x2="766" y2="68" stroke="#86b392" stroke-width="2" />
+            <polygon points="768,68 758,62 758,74" fill="#86b392" />
+
+            <!-- Key arrows from top -->
+            <line x1="268" y1="26" x2="268" y2="42" stroke="#dca54c" stroke-width="1.8" />
+            <line x1="634" y1="26" x2="634" y2="42" stroke="#dca54c" stroke-width="1.8" />
+
+            <!-- Clear Text (Left) -->
+            <rect x="18" y="44" width="114" height="48" rx="8" fill="#202124" stroke="#86a4c4" stroke-width="1.8" />
+            <text x="75" y="65" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="12" font-weight="700">Clear Text</text>
+            <text x="75" y="82" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">Readable Input</text>
+
+            <!-- Key Pill 1 -->
+            <rect x="234" y="6" width="68" height="22" rx="11" fill="rgba(220, 165, 76, 0.16)" stroke="#dca54c" stroke-width="1.4" />
+            <text x="268" y="21" text-anchor="middle" fill="#dca54c" font-family="Inter, sans-serif" font-size="10.5" font-weight="700">Key</text>
+
+            <!-- Encryption Device -->
+            <rect x="190" y="42" width="156" height="52" rx="8" fill="#292a2d" stroke="#dca54c" stroke-width="1.8" />
+            <text x="268" y="65" text-anchor="middle" fill="#dca54c" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">Encryption Device</text>
+            <text x="268" y="83" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">Block Cipher</text>
+
+            <!-- Ciphertext -->
+            <rect x="396" y="44" width="110" height="48" rx="8" fill="rgba(229, 131, 110, 0.14)" stroke="#e5836e" stroke-width="1.8" />
+            <text x="451" y="65" text-anchor="middle" fill="#e5836e" font-family="Inter, sans-serif" font-size="12" font-weight="700">Ciphertext</text>
+            <text x="451" y="82" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">In Transit</text>
+
+            <!-- Key Pill 2 -->
+            <rect x="600" y="6" width="68" height="22" rx="11" fill="rgba(220, 165, 76, 0.16)" stroke="#dca54c" stroke-width="1.4" />
+            <text x="634" y="21" text-anchor="middle" fill="#dca54c" font-family="Inter, sans-serif" font-size="10.5" font-weight="700">Key</text>
+
+            <!-- Decryption Device -->
+            <rect x="556" y="42" width="156" height="52" rx="8" fill="#292a2d" stroke="#dca54c" stroke-width="1.8" />
+            <text x="634" y="65" text-anchor="middle" fill="#dca54c" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">Decryption Device</text>
+            <text x="634" y="83" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">Block Decipher</text>
+
+            <!-- Clear Text (Right) -->
+            <rect x="768" y="44" width="114" height="48" rx="8" fill="#202124" stroke="#86b392" stroke-width="1.8" />
+            <text x="825" y="65" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="12" font-weight="700">Clear Text</text>
+            <text x="825" y="82" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">At Destination</text>
+
+            <text x="450" y="120" text-anchor="middle" fill="#8e8a82" font-family="Inter, sans-serif" font-size="10.5">Ciphertext stays unreadable across intermediate links until decrypted near or at the destination.</text>
+          </svg>
+
+          <div class="diff-grid">
+            <div class="diff-pane is-before">
+              <h4>Private-Key (Symmetric): DES</h4>
+              <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Uses <strong>one shared secret key</strong> held by both sender and receiver. The same key encrypts clear text and decrypts ciphertext. Course example: <strong>Data Encryption Standard (DES)</strong>.</p>
+            </div>
+            <div class="diff-pane is-after">
+              <h4>Public-Key (Asymmetric): RSA</h4>
+              <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Uses <strong>two separate keys</strong> (one published public key and one private key). One key encrypts and the other decrypts; neither performs both roles. Course example: <strong>Rivest, Shamir, and Adleman (RSA)</strong>.</p>
+            </div>
+          </div>
+        </div>
+      </figure>
+
+      <div class="block-a-prose">
+        <h3>SSL/TLS Protocol Placement and Disadvantages of Encryption</h3>
+        <p><strong>Secure Sockets Layer (SSL)</strong> (written in the lecture slide as Secure Sockets Library (SSL)) and its renamed successor <strong>Transport Layer Security (TLS)</strong> are security protocols designed to protect Internet data exchanges. According to the course slides, SSL/TLS uses <strong>RSA</strong> encryption and decryption and sits directly between the application layer (supporting HTTP, FTP, and <strong>Simple Mail Transfer Protocol (SMTP)</strong>) and the transport layer, <strong>Transmission Control Protocol (TCP)</strong>, placing it at the <strong>session layer</strong>.</p>
+        <div class="note-box">
+          <strong>Note: Slide Wording vs. Standard Acronym.</strong> Lecture Slide 30 writes "Secure Sockets Library (SSL)" and uses the typo "TSL (Transport Layer Security)." In standard networking terminology, the standard spelling is Secure Sockets Layer (SSL) and Transport Layer Security (TLS), so recognize both forms on exam questions.
+        </div>
+        <p>Although encryption strongly protects confidentiality, it brings three major disadvantages. First, encrypting and decrypting traffic degrades network performance (reducing usable capacity and increasing delay) by <strong>15% to 85% or more</strong>. Second, encryption adds ongoing administration and maintenance workload. Third, dedicated encryption and decryption hardware can be expensive. For example: enabling full-link encryption on a busy regional link can cut effective throughput steeply while raising transfer delay and hardware costs.</p>
+      </div>
+
+      <figure class="block-b-figure">
+        <div class="block-b-head">
+          <h3 class="block-b-title">SSL/TLS Stack Placement and Encryption Performance Trade-Offs</h3>
+        </div>
+        <div class="block-b-canvas">
+          <svg viewBox="0 0 900 265" role="img" aria-label="Left panel showing SSL/TLS at the Session Layer between Application Layer (HTTP, FTP, SMTP) and Transport Layer (TCP); right panel showing Encryption 15% to 85% or more performance degradation plus admin and hardware costs">
+            <rect x="0" y="0" width="900" height="265" fill="#141517" />
+
+            <!-- Left Panel: Protocol Stack Cutaway -->
+            <rect x="16" y="14" width="414" height="236" rx="10" fill="#1a1c1f" stroke="#303236" stroke-width="1.5" />
+            <text x="223" y="38" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="13" font-weight="700">SSL / TLS Placement in the Protocol Stack</text>
+
+            <rect x="46" y="54" width="354" height="40" rx="6" fill="#202124" stroke="#86a4c4" stroke-width="1.6" />
+            <text x="223" y="72" text-anchor="middle" fill="#86a4c4" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">Application Layer</text>
+            <text x="223" y="88" text-anchor="middle" fill="#b8b4ac" font-family="monospace" font-size="10.5">HTTP  |  FTP  |  SMTP</text>
+
+            <rect x="46" y="102" width="354" height="46" rx="6" fill="rgba(220, 165, 76, 0.16)" stroke="#dca54c" stroke-width="2" />
+            <text x="223" y="122" text-anchor="middle" fill="#dca54c" font-family="Inter, sans-serif" font-size="12" font-weight="700">SSL / TLS (Session Layer)</text>
+            <text x="223" y="139" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="10.5">Uses RSA Encryption / Decryption</text>
+
+            <rect x="46" y="156" width="354" height="36" rx="6" fill="#202124" stroke="#74b0a8" stroke-width="1.6" />
+            <text x="223" y="179" text-anchor="middle" fill="#74b0a8" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">Transport Layer (TCP)</text>
+
+            <rect x="46" y="200" width="354" height="36" rx="6" fill="#202124" stroke="#3c4043" stroke-width="1.4" />
+            <text x="223" y="223" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">Network Layer (IP)</text>
+
+            <!-- Right Panel: Disadvantages of Encryption -->
+            <rect x="448" y="14" width="436" height="236" rx="10" fill="#1a1c1f" stroke="#303236" stroke-width="1.5" />
+            <text x="666" y="38" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="13" font-weight="700">Disadvantages of Encryption / Decryption</text>
+
+            <!-- Performance Impact Bar -->
+            <text x="472" y="68" fill="#e5836e" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">1. Network Performance Degradation (Capacity &amp; Delay)</text>
+            <rect x="472" y="80" width="388" height="26" rx="6" fill="#202124" stroke="#3c4043" stroke-width="1.4" />
+            <!-- 15% to 85%+ shaded zone: 472 + 58 = 530, width = 300 -->
+            <rect x="530" y="82" width="300" height="22" rx="4" fill="rgba(229, 131, 110, 0.35)" stroke="#e5836e" stroke-width="1.5" />
+            <text x="680" y="97" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11" font-weight="700">15% to 85% or more</text>
+            <text x="474" y="121" fill="#8e8a82" font-family="monospace" font-size="9.5">0%</text>
+            <text x="530" y="121" fill="#e5836e" font-family="monospace" font-size="9.5">15%</text>
+            <text x="806" y="121" fill="#e5836e" font-family="monospace" font-size="9.5">85%+</text>
+            <text x="840" y="121" fill="#8e8a82" font-family="monospace" font-size="9.5">100%</text>
+
+            <!-- Cost Cards 2 & 3 -->
+            <rect x="472" y="138" width="388" height="44" rx="7" fill="#202124" stroke="#dca54c" stroke-width="1.4" />
+            <text x="486" y="157" fill="#dca54c" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">2. Ongoing Administration &amp; Maintenance</text>
+            <text x="486" y="173" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10.5">Keys, policies, and encryption devices require continuous care.</text>
+
+            <rect x="472" y="192" width="388" height="44" rx="7" fill="#202124" stroke="#86a4c4" stroke-width="1.4" />
+            <text x="486" y="211" fill="#86a4c4" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">3. Expensive Dedicated Hardware</text>
+            <text x="486" y="227" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10.5">Hardware encryptors and decryptors raise capital and operating cost.</text>
+          </svg>
+        </div>
+      </figure>
+
+      <div class="block-c">
+        <p class="block-c-label">Quick Reference: Encryption Pairs</p>
+        <div class="block-c-versus">
+          <div class="versus-pair">
+            <div class="versus-card">
+              <h4>Private-Key / Symmetric (DES)</h4>
+              <p>One shared secret key handles both encryption and decryption between sender and receiver. Fresh example: a pharmacy warehouse and clinic sharing one secret DES key for nightly restock files.</p>
+            </div>
+            <span class="versus-badge">VS</span>
+            <div class="versus-card">
+              <h4>Public-Key / Asymmetric (RSA)</h4>
+              <p>Two separate keys (public and private) where one encrypts and the other decrypts; neither does both. Fresh example: clients encrypting web orders via RSA under SSL/TLS using a merchant's public key.</p>
+            </div>
+          </div>
+          <div class="versus-pair">
+            <div class="versus-card">
+              <h4>Clear Text</h4>
+              <p>Readable message content before encryption or after decryption at the destination. Fresh example: a municipal tax return visible inside an auditor's desktop application.</p>
+            </div>
+            <span class="versus-badge">VS</span>
+            <div class="versus-card">
+              <h4>Ciphertext</h4>
+              <p>Scrambled, unreadable output produced by applying a block cipher and key for transit across links. Fresh example: the unreadable byte blocks crossing an untrusted carrier link during transmission.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic-check" data-correct="3" data-explanation="The lecture slides teach that encryption/decryption degrades network performance (capacity and delay) by 15% to 85% or more, in addition to requiring ongoing administration and potentially expensive hardware.">
+          <div class="quiz-eyebrow">Topic Knowledge Check</div>
+          <p class="quiz-question">An engineering manager proposes encrypting every single flow across a constrained remote link without upgrading link speed. According to the course materials, how much network performance degradation can encryption/decryption cause?</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-option"><span class="opt-letter">A</span><span>Between 2% and 5% of total link capacity</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>Strictly capped at 10% of available bandwidth</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>Typically between 1% and 12% of packet delay</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>Between 15% and 85% or more of performance</span></button>
+          </div>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TOPIC 5 ==================== -->
+    <section id="topic-5" class="topic-section" data-tab-label="5. Perimeter &amp; Zones">
+      <div class="topic-head">
+        <h2>5. Perimeter Security, Embedded Zones, and Architectural Relationships</h2>
+      </div>
+      <p class="topic-summary">Perimeter defenses guard external boundaries, embedded security zones protect core infrastructure like onion layers, and security choices create internal and external trade-offs.</p>
+
+      <div class="block-a-prose">
+        <h3>Network Perimeter Security, NAT, and Firewalls</h3>
+        <p><strong>Network perimeter security</strong> protects the external interfaces where an internal organization network meets an external network such as the Internet. The most common perimeter technique is <strong>Network Address Translation (NAT)</strong>, which translates between internal private IP addresses and external public IP addresses so internal addressing details remain hidden outside the boundary.</p>
+        <p>In Lab 09, <strong>Static NAT</strong> establishes a constant one-to-one mapping between a specific private inside local IP address and a dedicated public global IP address. For example: a university maps its public admissions web server from one internal private address to a fixed public IP address so applicants on the Internet can reach it consistently.</p>
+        <p><strong>Firewalls</strong> are combinations of one or more security mechanisms (such as packet filters, NAT, or access controls) placed at strategic network boundaries, such as an external firewall sitting between an external network and an internal network. Firewalls deliver strong boundary control, but they introduce a clear performance trade-off: they can degrade network performance by <strong>up to 30%</strong>.</p>
+      </div>
+
+      <div class="block-a-prose">
+        <h3>Applying Security Across Access, Distribution, and Core (Embedded Zones)</h3>
+        <p>Building on Chapter 8's three-tier Access, Distribution, and Core hierarchy, security strength increases as traffic moves inward toward critical core infrastructure. Architects raise security moving inward in two main ways: (1) <strong>enhancing each mechanism</strong> at deeper layers (for example, deploying a Level 1 Firewall at Access, a stronger Level 2 Firewall at Distribution, and a Level 3 Firewall at Core), or (2) <strong>adding distinct mechanisms</strong> at deeper layers (such as Intrusion Detection and Firewalls at Access, Encryption at Distribution, and Packet Filters at Core).</p>
+        <p>Stacking defenses across tiers forms <strong>embedded security zones</strong> arranged like the layers of an <strong>onion</strong>. The outermost ring is <strong>Security Level 1 (Lowest)</strong> protecting user devices and the Access layer; inside it sits <strong>Security Level 2 (Medium)</strong> protecting the Distribution layer; and at the center sits <strong>Security Level 3 (Highest)</strong> protecting the Core layer. For example: a regional bank places branch teller workstations in Level 1, regional aggregation routers in Level 2, and its central clearing core in Level 3.</p>
+      </div>
+
+      <figure class="block-b-figure">
+        <div class="block-b-head">
+          <h3 class="block-b-title">Tiered Security Progression and Embedded Onion Security Zones</h3>
+        </div>
+        <div class="block-b-canvas">
+          <svg viewBox="0 0 920 315" role="img" aria-label="Left panel comparing Enhancing Mechanisms vs Adding Mechanisms across Access, Distribution, and Core; right panel showing concentric Embedded Security Zones Level 1 Lowest, Level 2 Medium, and Level 3 Highest Core">
+            <rect x="0" y="0" width="920" height="315" fill="#141517" />
+
+            <!-- Left Panel: Two Ways to Increase Security Inward -->
+            <rect x="16" y="14" width="448" height="286" rx="10" fill="#1a1c1f" stroke="#303236" stroke-width="1.5" />
+            <text x="240" y="38" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="13" font-weight="700">Increasing Security Inward (Access -&gt; Core)</text>
+
+            <!-- Strategy 1: Enhancing Mechanisms -->
+            <text x="34" y="64" fill="#86a4c4" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">Strategy 1: Enhancing Each Mechanism</text>
+            <!-- Connectors first -->
+            <line x1="158" y1="100" x2="178" y2="100" stroke="#86a4c4" stroke-width="2" />
+            <line x1="302" y1="100" x2="322" y2="100" stroke="#86a4c4" stroke-width="2" />
+
+            <rect x="34" y="76" width="124" height="48" rx="7" fill="#202124" stroke="#86a4c4" stroke-width="1.5" />
+            <text x="96" y="97" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">Access Layer</text>
+            <text x="96" y="114" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11" font-weight="700">Level 1 Firewall</text>
+
+            <rect x="178" y="76" width="124" height="48" rx="7" fill="#202124" stroke="#dca54c" stroke-width="1.6" />
+            <text x="240" y="97" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">Distribution Layer</text>
+            <text x="240" y="114" text-anchor="middle" fill="#dca54c" font-family="Inter, sans-serif" font-size="11" font-weight="700">Level 2 Firewall</text>
+
+            <rect x="322" y="76" width="124" height="48" rx="7" fill="#202124" stroke="#86b392" stroke-width="1.8" />
+            <text x="384" y="97" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">Core Layer</text>
+            <text x="384" y="114" text-anchor="middle" fill="#86b392" font-family="Inter, sans-serif" font-size="11" font-weight="700">Level 3 Firewall</text>
+
+            <!-- Strategy 2: Adding Mechanisms -->
+            <text x="34" y="160" fill="#74b0a8" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">Strategy 2: Adding Distinct Mechanisms</text>
+            <!-- Connectors first -->
+            <line x1="158" y1="202" x2="178" y2="202" stroke="#74b0a8" stroke-width="2" />
+            <line x1="302" y1="202" x2="322" y2="202" stroke="#74b0a8" stroke-width="2" />
+
+            <rect x="34" y="172" width="124" height="60" rx="7" fill="#202124" stroke="#86a4c4" stroke-width="1.5" />
+            <text x="96" y="191" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">Access Layer</text>
+            <text x="96" y="207" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="10.5" font-weight="700">Intrusion Det.</text>
+            <text x="96" y="222" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="10.5" font-weight="700">&amp; Firewalls</text>
+
+            <rect x="178" y="172" width="124" height="60" rx="7" fill="#202124" stroke="#dca54c" stroke-width="1.6" />
+            <text x="240" y="191" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">Distribution Layer</text>
+            <text x="240" y="213" text-anchor="middle" fill="#dca54c" font-family="Inter, sans-serif" font-size="11" font-weight="700">+ Encryption</text>
+
+            <rect x="322" y="172" width="124" height="60" rx="7" fill="#202124" stroke="#86b392" stroke-width="1.8" />
+            <text x="384" y="191" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">Core Layer</text>
+            <text x="384" y="213" text-anchor="middle" fill="#86b392" font-family="Inter, sans-serif" font-size="11" font-weight="700">+ Packet Filters</text>
+
+            <rect x="34" y="250" width="412" height="34" rx="6" fill="rgba(229, 131, 110, 0.12)" stroke="#e5836e" stroke-width="1.2" />
+            <text x="240" y="271" text-anchor="middle" fill="#e5836e" font-family="Inter, sans-serif" font-size="11" font-weight="600">Firewall Performance Trade-Off: up to 30% degradation</text>
+
+            <!-- Right Panel: Embedded Onion Security Zones -->
+            <rect x="480" y="14" width="424" height="286" rx="10" fill="#1a1c1f" stroke="#303236" stroke-width="1.5" />
+            <text x="692" y="38" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="13" font-weight="700">Embedded Security Zones (Onion Model)</text>
+
+            <!-- Concentric Zone Rects Drawn Largest to Smallest BEFORE Text -->
+            <rect x="504" y="54" width="376" height="228" rx="16" fill="#202124" stroke="#86a4c4" stroke-width="2" />
+            <rect x="546" y="102" width="292" height="158" rx="14" fill="#26282c" stroke="#dca54c" stroke-width="2" />
+            <rect x="592" y="154" width="200" height="84" rx="12" fill="rgba(134, 179, 146, 0.16)" stroke="#86b392" stroke-width="2.2" />
+
+            <!-- Zone Labels -->
+            <text x="692" y="76" text-anchor="middle" fill="#86a4c4" font-family="Inter, sans-serif" font-size="12" font-weight="700">Security Level 1 (Lowest)</text>
+            <text x="692" y="92" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10.5">User Devices &amp; Access Layer</text>
+
+            <text x="692" y="124" text-anchor="middle" fill="#dca54c" font-family="Inter, sans-serif" font-size="12" font-weight="700">Security Level 2 (Medium)</text>
+            <text x="692" y="140" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10.5">Distribution Layer</text>
+
+            <text x="692" y="190" text-anchor="middle" fill="#86b392" font-family="Inter, sans-serif" font-size="12.5" font-weight="700">Security Level 3 (Highest)</text>
+            <text x="692" y="210" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11">Core Layer</text>
+          </svg>
+        </div>
+      </figure>
+
+      <div class="block-a-prose">
+        <h3>Internal and External Security Relationships</h3>
+        <p>Designing a security architecture requires balancing two sets of interactions. <strong>Internal relationships</strong> are trade-offs and conflicts among security mechanisms themselves. For example: <strong>NAT</strong> must read and rewrite IP address fields when translating packets between private and public domains, whereas <strong>encryption</strong> hides packet fields so other mechanisms cannot inspect or rewrite them.</p>
+        <p><strong>External relationships</strong> are trade-offs between security architecture and other component architectures in the network. The headline example is <strong>Security vs. Performance</strong>: adding mechanisms such as firewalls (up to 30% impact) and encryption (15% to 85% or more impact) directly reduces end-to-end bandwidth and increases end-to-end transfer time. Security also interacts with <strong>Network Management</strong> (Chapter 7: securing polling and traps via SNMPv3 without blocking visibility) and <strong>Addressing and Routing</strong> (coordinating NAT mappings and IPSec tunnel paths).</p>
+      </div>
+
+      <figure class="block-b-figure">
+        <div class="block-b-head">
+          <h3 class="block-b-title">Internal vs. External Security Relationships</h3>
+        </div>
+        <div class="block-b-canvas">
+          <div class="diff-grid">
+            <div class="diff-pane is-before">
+              <h4>Internal Relationships (Security vs. Security)</h4>
+              <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Conflicts among security controls themselves. Key slide example: <strong>NAT</strong> modifies IP address fields across private/public boundaries, while <strong>encryption</strong> conceals packet fields so downstream security mechanisms cannot read or alter them.</p>
+            </div>
+            <div class="diff-pane is-after">
+              <h4>External Relationships (Security vs. Other Architectures)</h4>
+              <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Trade-offs with other architectures. Key slide example: <strong>Security vs. Performance</strong> reduces end-to-end bandwidth and increases end-to-end transfer time; also ties into <strong>Network Management</strong> (SNMPv3) and <strong>Addressing/Routing</strong> (NAT and VPN paths).</p>
+            </div>
+          </div>
+        </div>
+      </figure>
+
+      <div class="block-c">
+        <p class="block-c-label">Quick Reference: Embedded Security Zones Spectrum</p>
+        <div class="block-c-spectrum">
+          <div class="spectrum-item">
+            <div class="spectrum-top">
+              <h4>Security Level 1: User Devices &amp; Access Layer</h4>
+              <span class="spectrum-rank">Lowest (Outer Ring)</span>
+            </div>
+            <div class="spectrum-bar-bg">
+              <div class="spectrum-bar-fill" style="width:33%"></div>
+            </div>
+            <p>Outermost zone facing workstations and user connections using entry firewalls or intrusion detection. Fresh example: university student lab workstations and hallway access switches.</p>
+          </div>
+          <div class="spectrum-item">
+            <div class="spectrum-top">
+              <h4>Security Level 2: Distribution Layer</h4>
+              <span class="spectrum-rank">Medium (Middle Ring)</span>
+            </div>
+            <div class="spectrum-bar-bg">
+              <div class="spectrum-bar-fill" style="width:66%"></div>
+            </div>
+            <p>Intermediate zone aggregating subnets with stronger firewalls or added encryption. Fresh example: department-level aggregation switches separating faculty offices from campus labs.</p>
+          </div>
+          <div class="spectrum-item">
+            <div class="spectrum-top">
+              <h4>Security Level 3: Core Layer</h4>
+              <span class="spectrum-rank">Highest (Innermost Ring)</span>
+            </div>
+            <div class="spectrum-bar-bg">
+              <div class="spectrum-bar-fill" style="width:100%"></div>
+            </div>
+            <p>Most tightly protected inner core using top-level firewalls and packet filters. Fresh example: central financial settlement servers and backbone routing core inside a regional bank.</p>
+          </div>
+        </div>
+
+        <div class="topic-check" data-correct="0" data-explanation="Internal relationships describe conflicts among security mechanisms themselves, such as NAT needing readable IP address fields to translate between private and public domains while encryption hides packet fields from inspection.">
+          <div class="quiz-eyebrow">Topic Knowledge Check</div>
+          <p class="quiz-question">When an architect combines NAT and packet encryption at a network boundary, NAT cannot read encrypted packet fields to rewrite addresses cleanly. What type of architectural relationship does this conflict illustrate?</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-option"><span class="opt-letter">A</span><span>An internal relationship between two security mechanisms</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>An external relationship between security and capacity</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>A physical security hazard caused by natural disasters</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>A threat analysis rating of Destructive and Impossible</span></button>
+          </div>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHECKPOINT ==================== -->
+    <section id="chapter-checkpoint" class="checkpoint" data-tab-label="Checkpoint">
+      <div class="checkpoint-head">
+        <div>
+          <h2>Chapter Checkpoint &amp; Mock Exam</h2>
+          <p>Use Practice Mode for instant explanations (with Retry on any question), or switch to Mock Exam Mode to test yourself under exam conditions and get scored at the end.</p>
+        </div>
+        <div class="mode-switch" role="group" aria-label="Checkpoint mode">
+          <button type="button" class="mode-btn is-active" data-mode="practice" aria-pressed="true">Practice Mode</button>
+          <button type="button" class="mode-btn" data-mode="mock" aria-pressed="false">Mock Exam</button>
+        </div>
+      </div>
+      <div class="checkpoint-body"></div>
+      <script type="application/json" class="checkpoint-data">
+{
+  "questions": [
+    {
+      "scenario": "A payroll clerk who has legitimate access to the employee compensation system quietly raises a coworker's overtime hours without supervisory authorization.",
+      "question": "Which security consideration from the CIA triad specifically addresses this situation?",
+      "options": [
+        "Availability, because payroll servers must stay online during business hours",
+        "Integrity, because it blocks unauthorized edits even by authorized users",
+        "Confidentiality, because salary data must never be disclosed externally",
+        "Physical security, because employee workstations require badge-locked rooms"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "Integrity has two explicit parts in Chapter 9: preventing modifications by unauthorized people or processes AND preventing unauthorized modifications by authorized people or processes.",
+      "sourceNote": "Source: Chapter 9 Lecture Slides (Slide 3)"
+    },
+    {
+      "question": "How does a worm differ from a virus according to the threat categories in Chapter 9?",
+      "options": [
+        "A worm cannot self-replicate and must be copied manually by users",
+        "A worm alters stored document files while staying inactive in memory",
+        "A worm only targets physical cables and never affects running servers",
+        "A worm lives in memory without altering files until resource depletion"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "Both viruses and worms self-replicate, but worms do not alter files like viruses. Instead, worms live in memory and typically go unnoticed until rapid replication visibly depletes system resources.",
+      "sourceNote": "Source: Chapter 9 Lecture Slides (Slide 9)"
+    },
+    {
+      "scenario": "During requirements analysis, a security team enters the rating A/D for Physical Damage on User Hardware in their Threat Analysis Worksheet.",
+      "question": "How should the team interpret the cell rating A/D using the worksheet scales?",
+      "options": [
+        "Destructive effect with an Impossible likelihood of occurring",
+        "Disabling effect with a Certain likelihood of occurring",
+        "No Impact effect with a Destructive likelihood of occurring",
+        "Disruptive effect with an Unlikely chance of occurring"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "In the Threat Analysis Worksheet (Effect / Likelihood), the first letter A means Destructive effect and the second letter D means Impossible likelihood.",
+      "sourceNote": "Source: Chapter 9 Lecture Slides (Slides 10-11)"
+    },
+    {
+      "question": "Which three core elements must be included inside formal security policies and procedures?",
+      "options": [
+        "NAT tables, IPSec tunnel headers, and firewall degradation budgets",
+        "Asset inventories, virus signatures, and off-site backup tape labels",
+        "Privacy statements, authentication statements, and violation procedures",
+        "Cipher block lengths, RSA public keys, and SNMPv3 timeliness timers"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "Formal security policies and procedures require three core inclusions: privacy statements (monitoring/logging/access), authentication statements (passwords/remote access), and violation procedures and contacts.",
+      "sourceNote": "Source: Chapter 9 Lecture Slides (Slide 12)"
+    },
+    {
+      "scenario": "Host IPa communicates with Host IPd through two VPN gateways (IPb and IPc) configured in IPSec Tunnel Mode.",
+      "question": "What does the packet look like while crossing the link between VPN gateway IPb and VPN gateway IPc?",
+      "options": [
+        "Original IP header Dest d, Src a in clear followed by encrypted ESP payload",
+        "Outer IP header Dest c, Src b wrapping an ESP-encrypted original IP packet",
+        "Unencrypted IP payload wrapped inside two plain-text management headers",
+        "Only the original IP header encrypted while the user payload stays clear"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "In IPSec Tunnel Mode (gateway-to-gateway), the entire original IP packet (header Dest: d, Src: a plus payload) is encrypted with ESP and wrapped inside a new outer IP header addressed between the gateways (Dest: c, Src: b).",
+      "sourceNote": "Source: Chapter 9 Lecture Slides (Slides 24-25)"
+    },
+    {
+      "question": "Which combination of capabilities does SNMPv3 add specifically to secure network management?",
+      "options": [
+        "Data integrity, timeliness via engine counters, and RO/RW MIB views",
+        "Static NAT mappings, bolted equipment racks, and port 23 filtering",
+        "Full user-data encryption across HTTP, FTP, and SMTP sessions",
+        "Automatic worm removal in memory and external firewall load balancing"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "SNMPv3 secures network management traffic only by providing message verification (data integrity), timeliness checks (snmpEngineID, snmpEngineBoots, snmpEngineTime), and per-group MIB views with RO or RW access.",
+      "sourceNote": "Source: Chapter 9 Lecture Slides (Slides 22 & 26)"
+    },
+    {
+      "scenario": "A Packet Filtering Gateway uses the lecture rules: Allow Source 10.1.0.0, Allow Destination 11.1.0.0, Deny Source/Destination 0.0.0.0, Allow Port 23, and Deny All Other Ports.",
+      "question": "What happens to an FTP transfer from 10.1.1.1 to 11.1.1.1, and where should a Standard ACL normally be placed?",
+      "options": [
+        "FTP passes because the IPs match; place Standard ACLs near the source",
+        "FTP passes on Port 23; place Standard ACLs at the external Internet core",
+        "FTP is denied by the port rule; place Standard ACLs near the destination",
+        "FTP is denied by source IP; place Standard ACLs only on client laptops"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "Even though 10.1.1.1 and 11.1.1.1 are allowed subnets, only Port 23 (Telnet) is permitted so FTP is blocked by Deny All Other Ports. Per Lab 09, Standard ACLs filter by source IP only and are placed as close to the destination as possible.",
+      "sourceNote": "Source: Chapter 9 Lecture Slides (Slide 27) & Lab 09 Security Theory"
+    },
+    {
+      "question": "Which pairing accurately matches an encryption type, its course algorithm example, and SSL/TLS placement?",
+      "options": [
+        "Symmetric RSA with two keys; SSL/TLS sits below IP at the physical layer",
+        "Asymmetric DES with one shared key; SSL/TLS sits above HTTP applications",
+        "Symmetric DES with two separate keys; SSL/TLS replaces TCP transport",
+        "Asymmetric RSA with two separate keys; SSL/TLS sits between apps and TCP"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "RSA is public-key (asymmetric) encryption using two separate keys, DES is private-key (symmetric) with one shared key, and SSL/TLS uses RSA while sitting at the session layer between Application protocols (HTTP, FTP, SMTP) and Transport (TCP).",
+      "sourceNote": "Source: Chapter 9 Lecture Slides (Slides 29-30)"
+    },
+    {
+      "question": "Which performance degradation figures do the Chapter 9 slides give for encryption/decryption and for firewalls?",
+      "options": [
+        "Encryption degrades performance up to 10%; firewalls degrade up to 5%",
+        "Encryption degrades 15% to 85% or more; firewalls degrade up to 30%",
+        "Encryption degrades up to 30%; firewalls degrade 15% to 85% or more",
+        "Both encryption and firewalls cause less than 2% bandwidth degradation"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "Chapter 9 states that encryption/decryption degrades network performance (capacity and delay) by 15% to 85% or more, whereas firewalls cause network performance degradation of up to 30%.",
+      "sourceNote": "Source: Chapter 9 Lecture Slides (Slides 31 & 33)"
+    },
+    {
+      "scenario": "An organization maps its public-facing web server from an internal private IP address to one fixed global IP address while also applying layered security from Access to Core.",
+      "question": "Which perimeter technique provides that fixed mapping, and which embedded zone carries the highest security level?",
+      "options": [
+        "Packet filtering provides the mapping; Security Level 1 Access is highest",
+        "SNMPv3 provides the mapping; Security Level 2 Distribution is highest",
+        "Static NAT provides the mapping; Security Level 3 Core is highest",
+        "IPSec Transport provides the mapping; User Devices outer ring is highest"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "Static NAT creates a constant one-to-one mapping between a private inside local IP and a public global IP for Internet-reachable servers, and in the embedded onion security model, innermost Security Level 3 (Core) carries the highest protection.",
+      "sourceNote": "Source: Chapter 9 Lecture Slides (Slides 32 & 35) & Lab 09 Security Theory"
+    }
+  ]
+}
+      </script>
+    </section>
+
+    <div id="pane-pager" class="pane-pager" aria-label="Topic navigation">
+      <button id="pane-prev" class="btn" type="button">&larr; Previous Topic</button>
+      <button id="pane-next" class="btn btn-primary" type="button">Next Topic &rarr;</button>
+    </div>
+
+    <nav class="chapter-footer-nav" aria-label="Chapter navigation">
+      <div><a class="btn" href="chapter-08.html">&larr; Chapter 8</a></div>
+      <div>
+        <button id="mark-complete-btn" class="btn" type="button">Mark Chapter Complete</button>
+      </div>
+      <div><a class="btn btn-primary" href="index.html">Back to All Chapters &rarr;</a></div>
+    </nav>
+  </main>
+
+  <script src="assets/app.js"></script>
+  <script>
+    (function () {
+      const simRoot = document.getElementById("packet-filter-sim");
+      const canvas = document.getElementById("pf-canvas");
+      if (!simRoot || !canvas) return;
+
+      const ctx = canvas.getContext("2d");
+      const srcSelect = document.getElementById("pf-src");
+      const dstSelect = document.getElementById("pf-dst");
+      const portSelect = document.getElementById("pf-port");
+      const sendBtn = document.getElementById("pf-send-btn");
+      const autoBtn = document.getElementById("pf-auto-btn");
+      const statusRow = document.getElementById("pf-status-row");
+      const verdictText = document.getElementById("pf-verdict-text");
+      const countPassEl = document.getElementById("pf-count-pass");
+      const countDropEl = document.getElementById("pf-count-drop");
+      const ruleTbody = document.getElementById("pf-rule-tbody");
+
+      const PORT_META = {
+        telnet: { label: "Telnet (Port 23)", short: "Telnet:23", allowed: true },
+        ftp: { label: "FTP", short: "FTP", allowed: false },
+        http: { label: "HTTP", short: "HTTP", allowed: false }
+      };
+
+      let autoStream = true;
+      let passCount = 0;
+      let dropCount = 0;
+      let packets = [];
+      let flashes = [];
+      let spawnTimer = 0.65;
+      let lastTime = performance.now();
+
+      function evaluateCurrentPacket() {
+        const src = srcSelect.value;
+        const dst = dstSelect.value;
+        const portKey = portSelect.value;
+        const port = PORT_META[portKey];
+
+        const srcOk = src.startsWith("10.1.");
+        const dstOk = dst.startsWith("11.1.");
+        const addrDenied = !srcOk || !dstOk;
+        const portOk = port.allowed;
+        const permitted = srcOk && dstOk && portOk;
+
+        let reason = "";
+        if (!srcOk) {
+          reason = "Blocked by Rule 3 (Deny Source/Destination 0.0.0.0): source " + src + " is outside 10.1.0.0.";
+        } else if (!dstOk) {
+          reason = "Blocked by Rule 3 (Deny Source/Destination 0.0.0.0): destination " + dst + " is outside 11.1.0.0.";
+        } else if (!portOk) {
+          reason = "Blocked by Rule 5 (Deny All Other Ports): " + port.label + " is not Port 23 (Telnet).";
+        } else {
+          reason = "All address and port rules satisfied; forwarded cleanly to " + dst + ".";
+        }
+
+        const rules = [
+          {
+            num: 1,
+            rule: "Allow Source 10.1.0.0",
+            detail: srcOk ? ("Source " + src + " matches 10.1.0.0") : ("Source " + src + " does not match 10.1.0.0"),
+            state: srcOk ? "pass" : "neutral",
+            badge: srcOk ? "PASS" : "NO MATCH"
+          },
+          {
+            num: 2,
+            rule: "Allow Destination 11.1.0.0",
+            detail: dstOk ? ("Destination " + dst + " matches 11.1.0.0") : ("Destination " + dst + " does not match 11.1.0.0"),
+            state: dstOk ? "pass" : "neutral",
+            badge: dstOk ? "PASS" : "NO MATCH"
+          },
+          {
+            num: 3,
+            rule: "Deny Source/Destination 0.0.0.0",
+            detail: addrDenied ? "Triggered: unpermitted source or destination IP" : "Not triggered (both addresses permitted)",
+            state: addrDenied ? "block" : "neutral",
+            badge: addrDenied ? "BLOCK" : "NO MATCH"
+          },
+          {
+            num: 4,
+            rule: "Allow Port 23 (Telnet)",
+            detail: portOk ? "Telnet (Port 23) explicitly permitted" : (port.label + " does not match Port 23"),
+            state: portOk ? "pass" : "neutral",
+            badge: portOk ? "PASS" : "NO MATCH"
+          },
+          {
+            num: 5,
+            rule: "Deny All Other Ports",
+            detail: portOk ? "Not triggered (Port 23 allowed above)" : ("Triggered: " + port.label + " blocked at gateway"),
+            state: portOk ? "neutral" : "block",
+            badge: portOk ? "NO MATCH" : "BLOCK"
+          }
+        ];
+
+        return { src, dst, portKey, port, srcOk, dstOk, portOk, permitted, reason, rules };
+      }
+
+      function renderRuleTable(evalRes) {
+        statusRow.className = "pf-status-row " + (evalRes.permitted ? "is-permit" : "is-deny");
+        verdictText.textContent = (evalRes.permitted ? "PERMITTED: " : "DENIED & DROPPED: ") +
+          evalRes.src + " -> " + evalRes.dst + " (" + evalRes.port.label + "). " + evalRes.reason;
+
+        ruleTbody.innerHTML = evalRes.rules.map(function (r) {
+          const rowCls = r.state === "block" ? "pf-rule-row-block" : (r.state === "pass" ? "pf-rule-row-pass" : "");
+          const badgeCls = r.state === "block" ? "pf-badge-block" : (r.state === "pass" ? "pf-badge-pass" : "pf-badge-neutral");
+          return '<tr class="' + rowCls + '">' +
+            "<td>" + r.num + "</td>" +
+            "<td><code>" + r.rule + "</code></td>" +
+            "<td>" + r.detail + "</td>" +
+            '<td><span class="pf-badge ' + badgeCls + '">' + r.badge + "</span></td>" +
+            "</tr>";
+        }).join("");
+      }
+
+      function spawnPacket() {
+        const ev = evaluateCurrentPacket();
+        packets.push({
+          srcOk: ev.srcOk,
+          dstOk: ev.dstOk,
+          permitted: ev.permitted,
+          label: ev.port.short,
+          phase: "in",
+          t: 0,
+          counted: false
+        });
+      }
+
+      function onControlChange() {
+        const ev = evaluateCurrentPacket();
+        renderRuleTable(ev);
+        spawnPacket();
+      }
+
+      srcSelect.addEventListener("change", onControlChange);
+      dstSelect.addEventListener("change", onControlChange);
+      portSelect.addEventListener("change", onControlChange);
+
+      sendBtn.addEventListener("click", function () {
+        spawnPacket();
+      });
+
+      autoBtn.addEventListener("click", function () {
+        autoStream = !autoStream;
+        autoBtn.textContent = autoStream ? "Auto Stream: ON" : "Auto Stream: OFF";
+        autoBtn.classList.toggle("is-active", autoStream);
+        autoBtn.setAttribute("aria-pressed", autoStream ? "true" : "false");
+        if (autoStream) spawnTimer = 0.2;
+      });
+
+      function drawRoundRect(x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+      }
+
+      function renderFrame(now) {
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+
+        if (canvas.offsetParent !== null) {
+          const ev = evaluateCurrentPacket();
+          const W = canvas.width;
+          const H = canvas.height;
+
+          if (autoStream) {
+            spawnTimer -= dt;
+            if (spawnTimer <= 0) {
+              spawnPacket();
+              spawnTimer = 1.45;
+            }
+          }
+
+          // Coordinates
+          const srcX = 24;
+          const srcW = 196;
+          const srcTopY = 58;
+          const srcBotY = 166;
+          const gwX = 336;
+          const gwY = 42;
+          const gwW = 168;
+          const gwH = 140;
+          const gwMidY = gwY + gwH / 2;
+          const dstX = 620;
+          const dstW = 196;
+          const dstTopY = 58;
+          const dstBotY = 166;
+
+          // Update packets
+          for (let i = packets.length - 1; i >= 0; i--) {
+            const p = packets[i];
+            if (p.phase === "in") {
+              p.t += dt * 1.15;
+              if (p.t >= 1) {
+                if (!p.counted) {
+                  p.counted = true;
+                  if (p.permitted) {
+                    passCount += 1;
+                    countPassEl.textContent = String(passCount);
+                    p.phase = "out";
+                    p.t = 0;
+                    flashes.push({ x: gwX + gwW / 2, y: gwMidY, ok: true, age: 0 });
+                  } else {
+                    dropCount += 1;
+                    countDropEl.textContent = String(dropCount);
+                    flashes.push({ x: gwX + gwW / 2, y: gwMidY, ok: false, age: 0 });
+                    packets.splice(i, 1);
+                  }
+                }
+              }
+            } else if (p.phase === "out") {
+              p.t += dt * 1.15;
+              if (p.t >= 1) {
+                packets.splice(i, 1);
+              }
+            }
+          }
+
+          for (let i = flashes.length - 1; i >= 0; i--) {
+            flashes[i].age += dt;
+            if (flashes[i].age >= 0.75) flashes.splice(i, 1);
+          }
+
+          // Background
+          ctx.fillStyle = "#18191c";
+          ctx.fillRect(0, 0, W, H);
+
+          // Draw links first
+          function drawCurve(x1, y1, x2, y2, active, color) {
+            ctx.save();
+            ctx.strokeStyle = active ? color : "#303236";
+            ctx.lineWidth = active ? 2.5 : 1.5;
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.bezierCurveTo((x1 + x2) / 2, y1, (x1 + x2) / 2, y2, x2, y2);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          drawCurve(srcX + srcW, srcTopY, gwX, gwMidY, ev.srcOk, "#86a4c4");
+          drawCurve(srcX + srcW, srcBotY, gwX, gwMidY, !ev.srcOk, "#e5836e");
+          drawCurve(gwX + gwW, gwMidY, dstX, dstTopY, ev.dstOk && ev.permitted, "#86b392");
+          drawCurve(gwX + gwW, gwMidY, dstX, dstBotY, !ev.dstOk && ev.permitted, "#e5836e");
+
+          // Draw Source Subnets
+          function drawNode(x, cy, w, h, title, sub, active, strokeColor) {
+            ctx.save();
+            ctx.globalAlpha = active ? 1 : 0.48;
+            drawRoundRect(x, cy - h / 2, w, h, 8);
+            ctx.fillStyle = "#202124";
+            ctx.fill();
+            ctx.strokeStyle = active ? strokeColor : "#3c4043";
+            ctx.lineWidth = active ? 2 : 1.3;
+            ctx.stroke();
+
+            ctx.fillStyle = active ? "#e2e0d8" : "#b8b4ac";
+            ctx.font = "bold 12px Inter, sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText(title, x + w / 2, cy - 5);
+
+            ctx.fillStyle = active ? strokeColor : "#8e8a82";
+            ctx.font = "11px monospace";
+            ctx.fillText(sub, x + w / 2, cy + 14);
+            ctx.restore();
+          }
+
+          drawNode(srcX, srcTopY, srcW, 58, "Network 10.1.1.0", "Host: 10.1.1.1", ev.srcOk, "#86a4c4");
+          drawNode(srcX, srcBotY, srcW, 58, "Network 12.1.1.0", "Host: 12.1.1.1", !ev.srcOk, "#e5836e");
+          drawNode(dstX, dstTopY, dstW, 58, "Network 11.1.1.0", "Host: 11.1.1.1", ev.dstOk, "#86b392");
+          drawNode(dstX, dstBotY, dstW, 58, "Other Network", "Host: 192.168.5.1", !ev.dstOk, "#e5836e");
+
+          // Draw Packet Filtering Gateway
+          const gwColor = ev.permitted ? "#86b392" : "#e5836e";
+          drawRoundRect(gwX, gwY, gwW, gwH, 10);
+          ctx.fillStyle = "#202124";
+          ctx.fill();
+          ctx.strokeStyle = gwColor;
+          ctx.lineWidth = 2.2;
+          ctx.stroke();
+
+          ctx.fillStyle = "#e2e0d8";
+          ctx.font = "bold 12.5px Inter, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("Packet Filtering", gwX + gwW / 2, gwY + 34);
+          ctx.fillText("Gateway", gwX + gwW / 2, gwY + 52);
+
+          // Live Verdict Pill inside Gateway
+          drawRoundRect(gwX + 20, gwY + 70, gwW - 40, 26, 13);
+          ctx.fillStyle = ev.permitted ? "rgba(134, 179, 146, 0.18)" : "rgba(229, 131, 110, 0.18)";
+          ctx.fill();
+          ctx.strokeStyle = gwColor;
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+
+          ctx.fillStyle = gwColor;
+          ctx.font = "bold 11px monospace";
+          ctx.fillText(ev.permitted ? "PERMITTED" : "DENIED", gwX + gwW / 2, gwY + 87);
+
+          ctx.fillStyle = "#b8b4ac";
+          ctx.font = "10.5px Inter, sans-serif";
+          ctx.fillText("Checks IP & Port", gwX + gwW / 2, gwY + 120);
+
+          // Draw animated packets
+          packets.forEach(function (p) {
+            const t = p.t;
+            const inv = 1 - t;
+            let x1, y1, x2, y2;
+            if (p.phase === "in") {
+              x1 = srcX + srcW;
+              y1 = p.srcOk ? srcTopY : srcBotY;
+              x2 = gwX;
+              y2 = gwMidY;
+            } else {
+              x1 = gwX + gwW;
+              y1 = gwMidY;
+              x2 = dstX;
+              y2 = p.dstOk ? dstTopY : dstBotY;
+            }
+            const cx = (x1 + x2) / 2;
+            const px = inv * inv * inv * x1 + 3 * inv * inv * t * cx + 3 * inv * t * t * cx + t * t * t * x2;
+            const py = inv * inv * inv * y1 + 3 * inv * inv * t * y1 + 3 * inv * t * t * y2 + t * t * t * y2;
+
+            const pColor = p.phase === "out" ? "#86b392" : (p.permitted ? "#dca54c" : "#e5836e");
+            drawRoundRect(px - 32, py - 11, 64, 22, 6);
+            ctx.fillStyle = pColor;
+            ctx.fill();
+            ctx.fillStyle = "#141517";
+            ctx.font = "bold 10px monospace";
+            ctx.textAlign = "center";
+            ctx.fillText(p.label, px, py + 3.5);
+          });
+
+          // Draw drop / permit pulse flashes at gateway
+          flashes.forEach(function (f) {
+            const alpha = Math.max(0, 1 - f.age / 0.75);
+            const r = 18 + f.age * 48;
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.strokeStyle = f.ok ? "#86b392" : "#e5836e";
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, r, 0, Math.PI * 2);
+            ctx.stroke();
+            if (!f.ok) {
+              ctx.fillStyle = "#e5836e";
+              ctx.font = "bold 11px monospace";
+              ctx.textAlign = "center";
+              ctx.fillText("DROPPED", f.x, gwY - 10 - f.age * 14);
+            }
+            ctx.restore();
+          });
+        }
+
+        requestAnimationFrame(renderFrame);
+      }
+
+      renderRuleTable(evaluateCurrentPacket());
+      spawnPacket();
+      requestAnimationFrame(renderFrame);
+    })();
+  </script>
+</body>
+</html>

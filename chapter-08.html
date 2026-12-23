@@ -1,0 +1,1399 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chapter 8: Performance Architecture | Data Network Design and Evaluation</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+  <style>
+    .wfq-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+    .wfq-top-bar {
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) auto;
+      gap: 0.75rem;
+      align-items: center;
+    }
+    @media (max-width: 720px) {
+      .wfq-top-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+    .wfq-class-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.65rem;
+    }
+    .wfq-class-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.78rem;
+      font-size: 0.82rem;
+      transition: opacity 0.15s ease, border-color 0.15s ease;
+    }
+    .wfq-class-card.is-idle {
+      opacity: 0.58;
+      border-style: dashed;
+    }
+    .wfq-class-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.4rem;
+    }
+    .wfq-class-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-weight: 650;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .wfq-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      display: inline-block;
+      flex: none;
+    }
+    .wfq-weight-badge {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .wfq-class-card input[type="range"] {
+      width: 100%;
+    }
+    .wfq-formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.6rem;
+    }
+    .wfq-formula-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0.55rem 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+    .wfq-formula-card.is-idle {
+      opacity: 0.62;
+    }
+    .wfq-formula-title {
+      font-family: var(--font-sans);
+      font-weight: 650;
+      font-size: 0.82rem;
+      margin-bottom: 0.2rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+    .wfq-formula-math {
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    .wfq-formula-result {
+      color: var(--text);
+      font-weight: 700;
+      margin-top: 0.15rem;
+    }
+  </style>
+</head>
+<body data-course-slug="cpit375-final-exam-guide" data-chapter-id="ch-08">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-pill">CPIT-375</span>
+        <span>Data Network Design and Evaluation</span>
+      </a>
+      <div class="topbar-actions">
+        <a class="btn" href="index.html">All Chapters</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="chapter-wrap">
+    <header class="chapter-header">
+      <div class="chapter-eyebrow">
+        <span class="tag tag-cobalt">Chapter 8</span>
+        <span class="tag">~35 min study</span>
+      </div>
+      <h1>Performance Architecture</h1>
+      <p class="chapter-overview">Explore how networks achieve capacity, delay, and reliability targets using Integrated Services and Differentiated Services Quality of Service architectures, prioritization, scheduling, and queuing mechanisms (including full Exam Exercise 2 Weighted Fair Queuing bandwidth allocation math), Enterprise Service-Level Agreements, and network policies.</p>
+    </header>
+
+    <div class="topic-tabbar-wrap">
+      <div id="topic-tabbar" class="topic-tabbar" role="tablist" aria-label="Chapter topics and checkpoint"></div>
+      <div class="tab-hint">
+        <span id="tab-progress-text">Topic 1</span>
+        <span>Tip: use Left / Right arrow keys to switch tabs</span>
+      </div>
+    </div>
+
+    <!-- ==================== TOPIC 1 ==================== -->
+    <section id="topic-1" class="topic-section" data-tab-label="1. Goals &amp; QoS">
+      <div class="topic-head">
+        <h2>1. Performance Goals and IP QoS Architectures</h2>
+      </div>
+      <p class="topic-summary">Performance architecture translates capacity, delay, and reliability, maintainability, and availability targets into concrete traffic-handling models, pairing per-flow Integrated Services at the network edge with class-aggregated Differentiated Services across the core.</p>
+
+      <div class="block-a-prose">
+        <h3>Defining Performance and Setting Goals</h3>
+        <p>In network design, <strong>performance</strong> is the set of levels achieved for three core metric groups: <strong>capacity</strong> (how much data can move per second), <strong>delay</strong> (how long packets take to travel), and <strong>RMA (Reliability, Maintainability, and Availability)</strong> (how dependably and consistently the network stays up and easy to repair). A <strong>performance architecture</strong> describes how the planned network will meet the performance requirements of users, applications, devices, and existing networks.</p>
+        <p>The first step in building a performance architecture is determining clear performance goals. This work begins during requirements analysis and is refined during architecture using three key inputs: <strong>requirements specifications</strong>, <strong>flow specifications</strong>, and <strong>flow maps</strong>.</p>
+        <p>Networks typically pursue one of three broad performance goals: improving overall network performance, improving performance for selected users, applications, or devices, or merging multiple traffic types onto one shared infrastructure. For example: migrating office voice calls onto an existing corporate data network requires strict delay control so conversations stay clear during heavy file transfers.</p>
+        <p>To reach these goals, this chapter develops four complementary performance mechanisms: <strong>Quality of Service (QoS)</strong>, <strong>Prioritization, Scheduling, and Queuing</strong>, <strong>Service-Level Agreements (SLAs)</strong>, and <strong>Policies</strong>.</p>
+
+        <h3>Quality of Service (QoS): IntServ vs. DiffServ</h3>
+        <p><strong>Quality of Service (QoS)</strong> means determining, setting, and acting upon priority levels for network traffic flows. Rather than treating every packet identically when links grow busy, QoS lets routers and switches protect time-sensitive or mission-critical streams. Two standard Internet Protocol (IP) QoS architectures exist: <strong>Integrated Services (IntServ / IS)</strong> and <strong>Differentiated Services (DiffServ / DS)</strong>.</p>
+        <p><strong>Integrated Services (IntServ)</strong> implements QoS without altering the IP protocol itself. It relies on <strong>Resource Reservation Protocol (RSVP)</strong>, a signaling protocol that reserves resources along the full end-to-end path before and during a flow. IntServ provides two service types: <strong>Guaranteed Service (GS)</strong>, which guarantees required capacity and delay, and <strong>Controlled Load</strong>, which delivers behavior equivalent to best-effort service under lightly loaded conditions.</p>
+        <p>Because IntServ allocates resources per individual flow (or small group of flows), every router along the end-to-end path must implement IntServ and track per-flow path state. Maintaining thousands of individual reservations quickly saturates large networks, so IntServ is mainly used in <strong>Local Area Networks (LANs)</strong> or small-to-medium networks.</p>
+        <p><strong>Differentiated Services (DiffServ)</strong> solves that scaling problem by separating traffic into aggregated classes instead of tracking individual flows. Routers mark IPv4 packets inside the <strong>Type of Service (ToS)</strong> byte, and each network device forwards packets per hop based on their class mark. DiffServ defines three traffic classes: <strong>Best Effort</strong> (no special guarantees), <strong>Assured Forwarding (AF)</strong> for traffic with delay requirements such as real-time or interactive traffic, and <strong>Expedited Forwarding (EF)</strong> for traffic with both delay and capacity requirements such as multimedia. Examples include live customer-support chat marked as AF and real-time studio video feeds marked as EF.</p>
+      </div>
+
+      <figure class="block-b-figure">
+        <div class="block-b-head">
+          <h3 class="block-b-title">DiffServ Traffic Classes Marked in the IPv4 ToS Byte</h3>
+        </div>
+        <div class="block-b-canvas">
+          <div class="anatomy-scroll">
+            <div class="anatomy-grid">
+              <div class="anatomy-col" data-accent="cobalt">
+                <div class="anatomy-token">Best Effort</div>
+                <div class="anatomy-stem"></div>
+                <div class="anatomy-card">
+                  <strong>Default Class</strong>
+                  <span>Standard delivery with no special delay or capacity guarantee. Used for routine email and background downloads.</span>
+                </div>
+              </div>
+              <div class="anatomy-col" data-accent="amber">
+                <div class="anatomy-token">Assured Forwarding (AF)</div>
+                <div class="anatomy-stem"></div>
+                <div class="anatomy-card">
+                  <strong>Delay Requirements</strong>
+                  <span>Built for traffic that needs responsive, predictable timing, such as real-time or interactive applications.</span>
+                </div>
+              </div>
+              <div class="anatomy-col" data-accent="sage">
+                <div class="anatomy-token">Expedited Forwarding (EF)</div>
+                <div class="anatomy-stem"></div>
+                <div class="anatomy-card">
+                  <strong>Delay + Capacity Requirements</strong>
+                  <span>Highest-priority class for traffic needing both low delay and steady capacity, such as multimedia streams.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+
+      <figure class="block-b-figure">
+        <div class="block-b-head">
+          <h3 class="block-b-title">Side-by-Side Comparison: IntServ vs. DiffServ</h3>
+        </div>
+        <div class="block-b-canvas">
+          <div class="diff-grid">
+            <div class="diff-pane is-before">
+              <h4>Integrated Services (IntServ / IS)</h4>
+              <p style="margin:0 0 0.45rem;font-size:0.88rem;color:var(--text-muted);">Reserves end-to-end path resources for each individual flow without changing IP.</p>
+              <table class="mini-table">
+                <tbody>
+                  <tr><th>Mechanism</th><td>RSVP signaling along full path</td></tr>
+                  <tr><th>Service Types</th><td>Guaranteed Service (GS) and Controlled Load</td></tr>
+                  <tr><th>Control Scope</th><td>Every router on the end-to-end flow path</td></tr>
+                  <tr><th>Best Fit</th><td>LANs and small-to-medium networks</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="diff-pane is-after">
+              <h4>Differentiated Services (DiffServ / DS)</h4>
+              <p style="margin:0 0 0.45rem;font-size:0.88rem;color:var(--text-muted);">Aggregates traffic into service classes marked inside the IPv4 ToS byte.</p>
+              <table class="mini-table">
+                <tbody>
+                  <tr><th>Mechanism</th><td>ToS byte class marking (no per-flow RSVP)</td></tr>
+                  <tr><th>Traffic Classes</th><td>Best Effort, AF, and EF</td></tr>
+                  <tr><th>Control Scope</th><td>Per network device (each hop independently)</td></tr>
+                  <tr><th>Best Fit</th><td>Large enterprise and service-provider networks</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </figure>
+
+      <div class="block-a-prose">
+        <h3>Combining IntServ and DiffServ in Access, Distribution, and Core</h3>
+        <p>Large organizations do not have to choose exclusively between IntServ and DiffServ. Instead, architects combine both models across the three-tier <strong>Access, Distribution, and Core</strong> hierarchy so each architecture operates where it works best.</p>
+        <p>Because most individual traffic flows originate and terminate at the <strong>Access</strong> layer, the number of simultaneous flows on an access device is modest, making per-flow IntServ reservations practical there. By contrast, bulk transport happens across the <strong>Core</strong> layer, where aggregating thousands of flows into DiffServ classes keeps routers fast and scalable.</p>
+        <p>Translation between per-flow IntServ (Access) and class-aggregated DiffServ (Core) takes place at the boundary between Access and Core, typically on <strong>Distribution</strong> layer devices. For example: a corporate call center runs IntServ reservations from each agent's desk phone up to the floor distribution router, which translates those voice flows into Expedited Forwarding (EF) markings before forwarding them across the shared core backbone.</p>
+      </div>
+
+      <figure class="block-b-figure">
+        <div class="block-b-head">
+          <h3 class="block-b-title">Hybrid QoS Model Across Access, Distribution, and Core Layers</h3>
+        </div>
+        <div class="block-b-canvas">
+          <svg viewBox="0 0 880 340" role="img" aria-label="Hybrid QoS diagram showing IntServ for end-to-end individual flows at the Access and Distribution layers, translation at the Distribution boundary, and DiffServ aggregated across the Core layer">
+            <rect width="880" height="340" rx="8" fill="#141517" />
+
+            <!-- Top End-to-End IntServ Arrow -->
+            <line x1="90" y1="32" x2="790" y2="32" stroke="#dca54c" stroke-width="2.5" />
+            <polygon points="90,32 104,26 104,38" fill="#dca54c" />
+            <polygon points="790,32 776,26 776,38" fill="#dca54c" />
+            <rect x="255" y="14" width="370" height="34" rx="17" fill="#202124" stroke="#dca54c" stroke-width="1.5" />
+            <text x="440" y="36" text-anchor="middle" fill="#dca54c" font-family="Inter, sans-serif" font-size="12.5" font-weight="700">IntServ for End-to-End Individual Flows</text>
+
+            <!-- DiffServ Core Zone -->
+            <rect x="260" y="64" width="360" height="82" rx="10" fill="rgba(134, 179, 146, 0.08)" stroke="#86b392" stroke-width="1.5" stroke-dasharray="6 4" />
+            <text x="440" y="83" text-anchor="middle" fill="#86b392" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">DiffServ: Aggregated Classes Across Core</text>
+
+            <!-- Core Node -->
+            <rect x="360" y="94" width="160" height="42" rx="8" fill="#202124" stroke="#86b392" stroke-width="2" />
+            <text x="440" y="120" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="13.5" font-weight="700">Core Layer</text>
+
+            <!-- Links: Core to Distribution -->
+            <line x1="400" y1="136" x2="270" y2="196" stroke="#86b392" stroke-width="2.5" />
+            <line x1="480" y1="136" x2="610" y2="196" stroke="#86b392" stroke-width="2.5" />
+
+            <!-- Translation Boundary Line -->
+            <line x1="60" y1="168" x2="820" y2="168" stroke="#86a4c4" stroke-width="1.5" stroke-dasharray="5 5" />
+            <rect x="275" y="154" width="330" height="28" rx="6" fill="#202124" stroke="#86a4c4" stroke-width="1.5" />
+            <text x="440" y="172" text-anchor="middle" fill="#86a4c4" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">Translation Boundary: IntServ &lt;-&gt; DiffServ</text>
+
+            <!-- IntServ Access/Distribution Zone -->
+            <rect x="60" y="188" width="760" height="136" rx="10" fill="rgba(220, 165, 76, 0.06)" stroke="#dca54c" stroke-width="1.5" stroke-dasharray="6 4" />
+            <text x="440" y="314" text-anchor="middle" fill="#dca54c" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">IntServ: Per-Flow Reservations at Access &amp; Distribution</text>
+
+            <!-- Distribution Nodes -->
+            <rect x="190" y="196" width="160" height="40" rx="8" fill="#202124" stroke="#86a4c4" stroke-width="2" />
+            <text x="270" y="221" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="13" font-weight="700">Distribution 1</text>
+
+            <rect x="530" y="196" width="160" height="40" rx="8" fill="#202124" stroke="#86a4c4" stroke-width="2" />
+            <text x="610" y="221" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="13" font-weight="700">Distribution 2</text>
+
+            <!-- Links: Distribution to Access -->
+            <line x1="230" y1="236" x2="170" y2="258" stroke="#dca54c" stroke-width="2.2" />
+            <line x1="310" y1="236" x2="415" y2="258" stroke="#dca54c" stroke-width="2.2" />
+            <line x1="570" y1="236" x2="465" y2="258" stroke="#dca54c" stroke-width="2.2" />
+            <line x1="650" y1="236" x2="710" y2="258" stroke="#dca54c" stroke-width="2.2" />
+
+            <!-- Access Nodes -->
+            <rect x="95" y="258" width="150" height="38" rx="8" fill="#202124" stroke="#dca54c" stroke-width="2" />
+            <text x="170" y="282" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="12.5" font-weight="700">Access Layer A</text>
+
+            <rect x="365" y="258" width="150" height="38" rx="8" fill="#202124" stroke="#dca54c" stroke-width="2" />
+            <text x="440" y="282" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="12.5" font-weight="700">Access Layer B</text>
+
+            <rect x="635" y="258" width="150" height="38" rx="8" fill="#202124" stroke="#dca54c" stroke-width="2" />
+            <text x="710" y="282" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="12.5" font-weight="700">Access Layer C</text>
+          </svg>
+        </div>
+      </figure>
+
+      <div class="block-c">
+        <p class="block-c-label">Quick Reference: DiffServ vs. IntServ Comparison Matrix</p>
+        <div class="block-c-table-wrap">
+          <table class="block-c-table">
+            <thead>
+              <tr>
+                <th>Characteristic</th>
+                <th>Differentiated Services (DiffServ)</th>
+                <th>Integrated Services (IntServ)</th>
+                <th>Deployment Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Scalability</strong></td>
+                <td>Large enterprise or service-provider networks</td>
+                <td>Limited to small or medium enterprise networks</td>
+                <td>A national carrier backbone runs DiffServ, while a small film-editing studio LAN can run IntServ.</td>
+              </tr>
+              <tr>
+                <td><strong>Granularity of Control</strong></td>
+                <td>Traffic aggregated into broad classes</td>
+                <td>Individual flows or small groups of flows</td>
+                <td>DiffServ treats all telemetry streams as one AF class; IntServ reserves capacity for one specific video call.</td>
+              </tr>
+              <tr>
+                <td><strong>Scope of Control</strong></td>
+                <td>Per network device (each hop acts on the class mark)</td>
+                <td>All network devices along the end-to-end path of the flow</td>
+                <td>A core router reads only the ToS byte locally, whereas RSVP requires every router on the path to track state.</td>
+              </tr>
+              <tr>
+                <td><strong>Signaling / Marking</strong></td>
+                <td>Marks IPv4 packets in the Type of Service (ToS) byte</td>
+                <td>Uses RSVP signaling without altering the IP protocol</td>
+                <td>An edge switch stamps EF into the ToS byte instead of sending per-session RSVP reservation requests.</td>
+              </tr>
+              <tr>
+                <td><strong>Service Types</strong></td>
+                <td>Best Effort, Assured Forwarding (AF), Expedited Forwarding (EF)</td>
+                <td>Guaranteed Service (GS) and Controlled Load</td>
+                <td>Live auction bidding uses GS inside a small trading LAN or EF across a wide corporate backbone.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="topic-check" data-correct="2" data-explanation="IntServ handles per-flow guarantees well at the Access layer where flow counts stay small, DiffServ scales cleanly for bulk transport across the Core, and translation occurs at the Access-Core boundary (typically the Distribution layer).">
+          <div class="quiz-eyebrow">Topic Knowledge Check</div>
+          <p class="quiz-question">A regional airline wants per-flow reservations for booking agents inside each small ticket office, while combining traffic from 40 offices across a high-volume central core. Which QoS architecture matches this design?</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-option"><span class="opt-letter">A</span><span>Run IntServ end to end across every core router so no translation is needed</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>Run DiffServ at the Access layer and translate into per-flow IntServ in the Core</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>Run IntServ at the Access layer, DiffServ across the Core, and translate at Distribution</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>Disable both QoS architectures and rely solely on Best Effort across all three layers</span></button>
+          </div>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TOPIC 2 ==================== -->
+    <section id="topic-2" class="topic-section" data-tab-label="2. Queuing &amp; Scheduling">
+      <div class="topic-head">
+        <h2>2. Prioritization, Scheduling, and Queuing Mechanisms</h2>
+      </div>
+      <p class="topic-summary">When links grow congested, routers rely on prioritization, scheduling, and five distinct queuing mechanisms to store waiting packets, protect critical classes, and shed excess load smoothly.</p>
+
+      <div class="block-a-prose">
+        <h3>Prioritization and Scheduling</h3>
+        <p><strong>Prioritization</strong> is the process of deciding which user, application, device, flow, or connection receives service ahead of others, or gets a higher service level, whenever network resources are limited. Prioritization begins during requirements and flow analysis and is essential whenever a network has multitier performance requirements. For example: a retail checkout network assigns higher priority to payment-terminal authorizations than to background digital-signage updates.</p>
+        <p>Once packets are classified and placed into one or more output queues, <strong>scheduling</strong> determines the exact order in which packets leave those queues. Scheduling uses priority levels to decide which flows are processed first and most often, ensuring high-priority traffic is not stuck behind bulk transfers.</p>
+        <p>Scheduling is applied on routers and switches using network management tools or built-in device QoS features, and algorithms can be proprietary (enterprise-specific) or standards-based. Two common standard scheduling algorithms are <strong>Weighted Fair Queuing (WFQ)</strong> and <strong>Class-Based Queuing (CBQ)</strong>, which both balance fairness across queues while honoring relative priority weights.</p>
+      </div>
+
+      <figure class="block-b-figure">
+        <div class="block-b-head">
+          <h3 class="block-b-title">Traffic Flow Pipeline: Prioritization, Queuing, and Weighted Scheduling</h3>
+        </div>
+        <div class="block-b-canvas">
+          <svg viewBox="0 0 880 250" role="img" aria-label="Pipeline showing incoming traffic flows entering a prioritization classifier, splitting into three parallel output queues, merging through a weighted scheduler, and transmitting onto an output link">
+            <rect width="880" height="250" rx="8" fill="#141517" />
+
+            <!-- Incoming Traffic Flows -->
+            <rect x="22" y="34" width="136" height="42" rx="7" fill="#202124" stroke="#dca54c" stroke-width="1.8" />
+            <text x="90" y="60" text-anchor="middle" fill="#dca54c" font-family="Inter, sans-serif" font-size="12" font-weight="700">Voice Flow</text>
+
+            <rect x="22" y="104" width="136" height="42" rx="7" fill="#202124" stroke="#86a4c4" stroke-width="1.8" />
+            <text x="90" y="130" text-anchor="middle" fill="#86a4c4" font-family="Inter, sans-serif" font-size="12" font-weight="700">Interactive App</text>
+
+            <rect x="22" y="174" width="136" height="42" rx="7" fill="#202124" stroke="#86b392" stroke-width="1.8" />
+            <text x="90" y="200" text-anchor="middle" fill="#86b392" font-family="Inter, sans-serif" font-size="12" font-weight="700">Bulk Transfer</text>
+
+            <!-- Arrows to Classifier -->
+            <line x1="158" y1="55" x2="210" y2="105" stroke="#dca54c" stroke-width="2" />
+            <line x1="158" y1="125" x2="210" y2="125" stroke="#86a4c4" stroke-width="2" />
+            <line x1="158" y1="195" x2="210" y2="145" stroke="#86b392" stroke-width="2" />
+
+            <!-- Prioritization Classifier -->
+            <rect x="212" y="72" width="142" height="106" rx="8" fill="#202124" stroke="#e2e0d8" stroke-width="1.8" />
+            <text x="283" y="114" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="12.5" font-weight="700">Prioritization</text>
+            <text x="283" y="133" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="12.5" font-weight="700">Classifier</text>
+            <text x="283" y="155" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10.5">Matches flows/classes</text>
+
+            <!-- Arrows to Parallel Queues -->
+            <line x1="354" y1="98" x2="404" y2="55" stroke="#dca54c" stroke-width="2" />
+            <line x1="354" y1="125" x2="404" y2="125" stroke="#86a4c4" stroke-width="2" />
+            <line x1="354" y1="152" x2="404" y2="195" stroke="#86b392" stroke-width="2" />
+
+            <!-- Parallel Output Queues -->
+            <rect x="406" y="34" width="154" height="42" rx="7" fill="#202124" stroke="#dca54c" stroke-width="1.8" />
+            <text x="483" y="52" text-anchor="middle" fill="#dca54c" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">High-Priority Queue</text>
+            <text x="483" y="68" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">Larger weight / served first</text>
+
+            <rect x="406" y="104" width="154" height="42" rx="7" fill="#202124" stroke="#86a4c4" stroke-width="1.8" />
+            <text x="483" y="122" text-anchor="middle" fill="#86a4c4" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">Medium Queue</text>
+            <text x="483" y="138" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">Balanced share</text>
+
+            <rect x="406" y="174" width="154" height="42" rx="7" fill="#202124" stroke="#86b392" stroke-width="1.8" />
+            <text x="483" y="192" text-anchor="middle" fill="#86b392" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">Low-Priority Queue</text>
+            <text x="483" y="208" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">Remaining capacity</text>
+
+            <!-- Arrows to Scheduler -->
+            <line x1="560" y1="55" x2="608" y2="105" stroke="#dca54c" stroke-width="2" />
+            <line x1="560" y1="125" x2="608" y2="125" stroke="#86a4c4" stroke-width="2" />
+            <line x1="560" y1="195" x2="608" y2="145" stroke="#86b392" stroke-width="2" />
+
+            <!-- Weighted Scheduler -->
+            <rect x="610" y="72" width="136" height="106" rx="8" fill="#202124" stroke="#dca54c" stroke-width="2" />
+            <text x="678" y="114" text-anchor="middle" fill="#dca54c" font-family="Inter, sans-serif" font-size="12.5" font-weight="700">Weighted</text>
+            <text x="678" y="133" text-anchor="middle" fill="#dca54c" font-family="Inter, sans-serif" font-size="12.5" font-weight="700">Scheduler</text>
+            <text x="678" y="155" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10.5">WFQ / CBQ order</text>
+
+            <!-- Arrow to Output Link -->
+            <line x1="746" y1="125" x2="782" y2="125" stroke="#e2e0d8" stroke-width="2.5" />
+            <polygon points="786,125 774,119 774,131" fill="#e2e0d8" />
+
+            <!-- Output Link -->
+            <rect x="786" y="88" width="74" height="74" rx="8" fill="#292a2d" stroke="#86b392" stroke-width="2" />
+            <text x="823" y="121" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="12" font-weight="700">Output</text>
+            <text x="823" y="139" text-anchor="middle" fill="#86b392" font-family="Inter, sans-serif" font-size="12" font-weight="700">Link</text>
+          </svg>
+        </div>
+      </figure>
+
+      <div class="block-a-prose">
+        <h3>Queuing and the Five Core Queuing Mechanisms</h3>
+        <p><strong>Queuing</strong> is the act of storing IP packets inside a network device while they wait for processing and transmission. A router or switch can keep a single shared queue or maintain several queues with different objectives, such as treating every packet equally, favoring priority classes, or dropping packets proactively before buffers overflow.</p>
+        <p><strong>1. First In, First Out (FIFO)</strong> is the simplest queuing mechanism. It maintains one queue and transmits packets in the exact order they arrived at the input queue, without distinguishing urgent traffic from bulk downloads.</p>
+        <p><strong>2. Class-Based Queuing (CBQ)</strong> maintains multiple queues assigned different priority levels. Incoming packets are placed into their class's queue, and higher-priority queues are served before lower-priority queues so priority traffic gets more resources and stronger performance.</p>
+        <p><strong>3. Weighted Fair Queuing (WFQ)</strong> and <strong>Class-Based Weighted Fair Queuing (CBWFQ)</strong> combine fairness with priority weights so no active class starves while higher-weight classes earn larger bandwidth shares. Flow-based WFQ automatically sorts individual traffic streams into separate flows without requiring <strong>Access Control Lists (ACLs)</strong> (ordered matching rules). By contrast, CBWFQ uses ACLs and class rules to group traffic, uses the bandwidth assigned to each class as its weight, and sets a <strong>queue limit</strong> (maximum buffered packets per class before dropping).</p>
+        <p><strong>4. Random Early Detect (RED)</strong> proactively drops selected packets early before the queue completely fills. Early drops signal flows using <strong>Transmission Control Protocol (TCP)</strong> (a reliable transport protocol that reduces its sending rate upon packet loss) to slow down, preventing full buffer overflow. <strong>5. Weighted Random Early Detect (WRED)</strong> extends RED across multiple priority queues using distinct drop priorities, so lower-priority packets are discarded sooner than high-priority ones. Examples include dropping overnight backup TCP packets early during a midday spike while keeping order-entry queues intact.</p>
+      </div>
+
+      <div class="sim-box" data-sim="packet-queue">
+        <div class="sim-head">
+          <h3>Live Simulation: Single FIFO Output Queue Under Congestion</h3>
+        </div>
+        <div class="sim-body"></div>
+        <script type="application/json" class="sim-config">
+          {"clientLabel": "Sources", "middleLabel": "Router Output Queue", "serverLabel": "WAN Link", "bufferSize": 8, "defaultIn": 4, "defaultOut": 3, "defaultLoss": 0}
+        </script>
+      </div>
+
+      <div class="block-c">
+        <p class="block-c-label">Quick Reference: Five Queuing Mechanisms at a Glance</p>
+        <div class="block-c-bento">
+          <div class="bento-card">
+            <h4>FIFO (First In, First Out)</h4>
+            <p>Single shared queue that transmits packets in exact arrival order with zero class differentiation.</p>
+            <div class="bento-foot">Fresh example: A small office printer subnet where all print jobs share one equal line.</div>
+          </div>
+          <div class="bento-card">
+            <h4>CBQ (Class-Based Queuing)</h4>
+            <p>Multiple priority-ranked queues where higher-priority queues are processed ahead of lower-priority queues.</p>
+            <div class="bento-foot">Fresh example: Factory safety-sensor alerts placed in a top queue ahead of routine shift logs.</div>
+          </div>
+          <div class="bento-card">
+            <h4>WFQ &amp; CBWFQ</h4>
+            <p>Priority-weighted fair queuing. Flow-based WFQ auto-sorts streams without ACLs; CBWFQ uses ACLs, class rules, bandwidth-as-weight, and queue limits.</p>
+            <div class="bento-foot">Fresh example: Dispatch voice and engineering file sync sharing a WAN link proportionally without starving either stream.</div>
+          </div>
+          <div class="bento-card">
+            <h4>RED (Random Early Detect)</h4>
+            <p>Drops packets proactively before the queue completely fills so TCP flows cut their sending rate early.</p>
+            <div class="bento-foot">Fresh example: Warehouse inventory servers slowing TCP upload bursts before a router buffer overflows.</div>
+          </div>
+          <div class="bento-card">
+            <h4>WRED (Weighted RED)</h4>
+            <p>Applies RED's proactive early-drop behavior across multiple priority queues with distinct drop thresholds per class.</p>
+            <div class="bento-foot">Fresh example: A broadcast studio shedding background archive transfers early while protecting live camera feeds.</div>
+          </div>
+        </div>
+
+        <div class="topic-check" data-correct="3" data-explanation="WRED (Weighted Random Early Detect) extends RED across multiple priority queues, assigning different early-drop thresholds so lower-priority TCP flows slow down first while higher-priority queues stay protected.">
+          <div class="quiz-eyebrow">Topic Knowledge Check</div>
+          <p class="quiz-question">A network engineer wants routers to proactively drop low-priority TCP backup packets before the output buffer hits 100% capacity, while protecting higher-priority interactive queues with stricter drop thresholds. Which mechanism fits best?</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-option"><span class="opt-letter">A</span><span>First In, First Out (FIFO) single-queue forwarding</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>Flow-based Weighted Fair Queuing (WFQ) without ACLs</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>Standard Random Early Detect (RED) on one shared queue</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>Weighted Random Early Detect (WRED) across priority queues</span></button>
+          </div>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TOPIC 3 ==================== -->
+    <section id="topic-3" class="topic-section" data-tab-label="3. WFQ Allocation (Ex 2)">
+      <div class="topic-head">
+        <h2>3. WFQ Bandwidth Allocation Calculations (Exam Exercise 2)</h2>
+      </div>
+      <p class="topic-summary">Under congestion, Weighted Fair Queuing divides link capacity strictly in proportion to active class weights and automatically redistributes every bit left behind by idle classes.</p>
+
+      <div class="block-a-prose">
+        <h3>Proportional Bandwidth Allocation and Idle Redistribution</h3>
+        <p>In <strong>Weighted Fair Queuing (WFQ)</strong>, each traffic class or flow receives a relative weight <code>w_i</code>. Whenever multiple classes are active (meaning they have packets queued and waiting to transmit on a congested link), the router sums only the weights of those active classes and awards each active class its exact proportional slice of the total link bandwidth:</p>
+        <div class="code-block">
+          <div class="code-block-head"><span>WFQ Formula</span><span>Active Classes Only</span></div>
+          <pre><code>Class i Share = (w_i / Sum of Active Weights) * Total Link Bandwidth</code></pre>
+        </div>
+        <p>For example: consider a congested <strong>100 Mb/s</strong> link shared by three traffic classes: <strong>Voice</strong> (<code>w = 4</code>), <strong>Video Conferencing</strong> (<code>w = 3</code>), and <strong>File Downloads</strong> (<code>w = 1</code>). In <strong>Case A</strong>, all three classes are active, so the sum of active weights is <code>4 + 3 + 1 = 8</code>. Voice receives <code>(4 / 8) * 100 = 50.0 Mb/s</code> (50.0%), Video Conferencing receives <code>(3 / 8) * 100 = 37.5 Mb/s</code> (37.5%), and File Downloads receives <code>(1 / 8) * 100 = 12.5 Mb/s</code> (12.5%), totaling exactly <code>100.0 Mb/s</code>.</p>
+        <p>In <strong>Case B</strong>, suppose Video Conferencing becomes idle and stops sending packets while Voice and File Downloads stay busy. Because WFQ never wastes unused link capacity, the sum of active weights drops to <code>4 + 1 = 5</code>. Voice now receives <code>(4 / 5) * 100 = 80.0 Mb/s</code> (80.0%) and File Downloads receives <code>(1 / 5) * 100 = 20.0 Mb/s</code> (20.0%), cleanly redistributing Video's idle <code>37.5 Mb/s</code> in the exact <code>4 : 1</code> ratio.</p>
+
+        <div class="mini-table-wrap">
+          <table class="mini-table">
+            <thead>
+              <tr>
+                <th>Traffic Class</th>
+                <th>Weight (w_i)</th>
+                <th>Case A: All 3 Active (Sum = 8)</th>
+                <th>Case B: Video Idle (Sum = 5)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Voice</strong></td>
+                <td>4</td>
+                <td>(4 / 8) * 100 = <strong>50.0 Mb/s</strong> (50.0%)</td>
+                <td>(4 / 5) * 100 = <strong>80.0 Mb/s</strong> (80.0%)</td>
+              </tr>
+              <tr>
+                <td><strong>Video Conferencing</strong></td>
+                <td>3</td>
+                <td>(3 / 8) * 100 = <strong>37.5 Mb/s</strong> (37.5%)</td>
+                <td>IDLE: <strong>0.0 Mb/s</strong> (redistributed)</td>
+              </tr>
+              <tr>
+                <td><strong>File Downloads</strong></td>
+                <td>1</td>
+                <td>(1 / 8) * 100 = <strong>12.5 Mb/s</strong> (12.5%)</td>
+                <td>(1 / 5) * 100 = <strong>20.0 Mb/s</strong> (20.0%)</td>
+              </tr>
+              <tr>
+                <td><strong>Total Used</strong></td>
+                <td>Active Sum</td>
+                <td><strong>100.0 Mb/s</strong> (100%)</td>
+                <td><strong>100.0 Mb/s</strong> (100%)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="note-box">
+          <strong>Note: CBWFQ Bandwidth-as-Weight Rule (Lab 08).</strong> In Class-Based WFQ (CBWFQ), the bandwidth value configured for each class determines its relative weight. For example: if Class 1 is assigned bandwidth <code>400</code> and Class 2 is assigned bandwidth <code>200</code>, CBWFQ treats their weight ratio as <code>400 : 200</code> (simplifying to <code>2 : 1</code>), awarding Class 1 <code>400 / 600 = 66.7%</code> and Class 2 <code>200 / 600 = 33.3%</code> of the link under congestion.
+        </div>
+      </div>
+
+      <div id="wfq-sim" class="sim-box" data-sim="custom">
+        <div class="sim-head">
+          <h3>Interactive WFQ Bandwidth Allocation Simulator</h3>
+          <div class="wfq-presets">
+            <button type="button" class="btn btn-sm" id="wfq-preset-exam">Exam Example (4:3:1 on 100 Mb/s)</button>
+            <button type="button" class="btn btn-sm" id="wfq-preset-idle">Video Idle Case</button>
+            <button type="button" class="btn btn-sm" id="wfq-preset-cbwfq">Lab 08 CBWFQ Ratio (400:200 on 60 Mb/s)</button>
+          </div>
+        </div>
+        <div class="sim-body">
+          <div class="wfq-top-bar">
+            <label class="sim-control">
+              <div class="sim-control-row">
+                <span>Total Link Bandwidth</span>
+                <span id="wfq-bw-val">100 Mb/s</span>
+              </div>
+              <input id="wfq-bw-slider" type="range" min="10" max="1000" step="10" value="100" />
+            </label>
+            <div class="sim-stats" style="min-width:210px;">
+              <div class="sim-stat">
+                <div class="sim-stat-label">Sum of Active Weights</div>
+                <div class="sim-stat-val" id="wfq-sum-val" style="color:var(--amber);">8</div>
+              </div>
+              <div class="sim-stat">
+                <div class="sim-stat-label">Link Utilization</div>
+                <div class="sim-stat-val" id="wfq-util-val" style="color:var(--sage);">100.0 Mb/s</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="wfq-class-grid">
+            <div class="wfq-class-card" data-class-idx="0">
+              <div class="wfq-class-head">
+                <label class="wfq-class-toggle">
+                  <input type="checkbox" class="wfq-active" checked />
+                  <span class="wfq-swatch" style="background:#dca54c;"></span>
+                  <span>Class 1: Voice</span>
+                </label>
+                <span class="wfq-weight-badge">w = <strong class="wfq-w-out">4</strong></span>
+              </div>
+              <input type="range" class="wfq-w-slider" min="1" max="10" value="4" aria-label="Voice weight" />
+            </div>
+
+            <div class="wfq-class-card" data-class-idx="1">
+              <div class="wfq-class-head">
+                <label class="wfq-class-toggle">
+                  <input type="checkbox" class="wfq-active" checked />
+                  <span class="wfq-swatch" style="background:#86a4c4;"></span>
+                  <span>Class 2: Video</span>
+                </label>
+                <span class="wfq-weight-badge">w = <strong class="wfq-w-out">3</strong></span>
+              </div>
+              <input type="range" class="wfq-w-slider" min="1" max="10" value="3" aria-label="Video weight" />
+            </div>
+
+            <div class="wfq-class-card is-idle" data-class-idx="2">
+              <div class="wfq-class-head">
+                <label class="wfq-class-toggle">
+                  <input type="checkbox" class="wfq-active" />
+                  <span class="wfq-swatch" style="background:#74b0a8;"></span>
+                  <span>Class 3: Interactive App</span>
+                </label>
+                <span class="wfq-weight-badge">w = <strong class="wfq-w-out">2</strong></span>
+              </div>
+              <input type="range" class="wfq-w-slider" min="1" max="10" value="2" aria-label="Interactive App weight" />
+            </div>
+
+            <div class="wfq-class-card" data-class-idx="3">
+              <div class="wfq-class-head">
+                <label class="wfq-class-toggle">
+                  <input type="checkbox" class="wfq-active" checked />
+                  <span class="wfq-swatch" style="background:#86b392;"></span>
+                  <span>Class 4: Bulk Data</span>
+                </label>
+                <span class="wfq-weight-badge">w = <strong class="wfq-w-out">1</strong></span>
+              </div>
+              <input type="range" class="wfq-w-slider" min="1" max="10" value="1" aria-label="Bulk Data weight" />
+            </div>
+          </div>
+
+          <canvas id="wfq-canvas" class="sim-canvas" width="840" height="250" style="width:100%;height:auto;display:block;"></canvas>
+
+          <div id="wfq-formula-grid" class="wfq-formula-grid"></div>
+        </div>
+      </div>
+
+      <div class="block-c">
+        <p class="block-c-label">Quick Reference: WFQ Calculation Formulas (60 Mb/s Link Example)</p>
+        <div class="block-c-field">
+          <div class="field-card">
+            <div class="field-top">
+              <h4>1. Active Weight Sum</h4>
+              <span class="tag tag-cobalt">Step 1</span>
+            </div>
+            <pre class="field-code">W_active = Sum of w_i (active classes only)</pre>
+            <div class="field-note">60 Mb/s link with Telemetry (w=3), Dispatch Voice (w=2), Email Sync (w=1): all active gives W_active = 3 + 2 + 1 = 6.</div>
+          </div>
+          <div class="field-card">
+            <div class="field-top">
+              <h4>2. Congested Bandwidth Share</h4>
+              <span class="tag tag-amber">Step 2</span>
+            </div>
+            <pre class="field-code">Share_i = (w_i / W_active) * Total_Link_BW</pre>
+            <div class="field-note">All active on 60 Mb/s: Telemetry = (3/6) * 60 = 30 Mb/s; Dispatch Voice = (2/6) * 60 = 20 Mb/s; Email Sync = (1/6) * 60 = 10 Mb/s.</div>
+          </div>
+          <div class="field-card">
+            <div class="field-top">
+              <h4>3. Idle-Class Redistribution</h4>
+              <span class="tag tag-done">Dynamic</span>
+            </div>
+            <pre class="field-code">New_Share_i = (w_i / W_remaining) * Total_Link_BW</pre>
+            <div class="field-note">If Dispatch Voice (w=2) goes idle, W_remaining = 3 + 1 = 4. Telemetry rises to (3/4) * 60 = 45 Mb/s and Email Sync rises to (1/4) * 60 = 15 Mb/s.</div>
+          </div>
+        </div>
+
+        <div class="topic-check" data-correct="1" data-explanation="When Database Queries (w=4) goes idle, only Teleconference (w=5) and Cloud Backups (w=3) remain active. Their active weight sum is 5 + 3 = 8, so Teleconference receives (5 / 8) * 120 = 75 Mb/s.">
+          <div class="quiz-eyebrow">Topic Knowledge Check</div>
+          <p class="quiz-question">A 120 Mb/s WAN link uses WFQ for three classes: Teleconference (w = 5), Database Queries (w = 4), and Cloud Backups (w = 3). If Database Queries becomes completely idle while the other two classes remain congested, how much bandwidth does Teleconference receive?</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-option"><span class="opt-letter">A</span><span>50 Mb/s, because all three configured weights still sum to 12</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>75 Mb/s, because active weights sum to 8 and 5/8 of 120 is 75</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>60 Mb/s, because WFQ divides unused bandwidth equally among active classes</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>45 Mb/s, because the smaller active weight receives the larger leftover share</span></button>
+          </div>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TOPIC 4 ==================== -->
+    <section id="topic-4" class="topic-section" data-tab-label="4. SLAs &amp; Policies">
+      <div class="topic-head">
+        <h2>4. Service-Level Agreements (SLAs) and Network Policies</h2>
+      </div>
+      <p class="topic-summary">Service-Level Agreements formalize measurable performance commitments between providers and users, while centrally stored network policies distribute resource-allocation rules to routers and switches using dedicated policy protocols.</p>
+
+      <div class="block-a-prose">
+        <h3>Service-Level Agreements (SLAs) and Performance Elements</h3>
+        <p>A <strong>Service-Level Agreement (SLA)</strong> is a formal contract between a service provider and a user. It defines the provider's performance responsibilities and establishes accountability if the promised service levels are not met. To fulfill an SLA, the provider must continuously monitor and manage network performance (using the monitoring mechanisms from Chapter 7) to confirm users receive expected service quality.</p>
+        <p>SLAs specify measurable guarantees across three performance elements: <strong>Capacity metrics</strong> (such as minimum and peak data rates), <strong>Delay metrics</strong> (such as jitter, downstream delay, and upstream delay), and <strong>RMA metrics</strong> (reliability, maintainability, and availability targets like uptime percentages).</p>
+        <p>Enterprise service providers commonly package these guarantees into tiered plans ranging from Basic to Platinum. For example: a regional logistics company subscribes to a Gold SLA to lock in a 10 Mb/s bidirectional baseline (with bursts to 100 Mb/s) and a 100 ms maximum round-trip delay between its dispatch hub and regional warehouses.</p>
+      </div>
+
+      <figure class="block-b-figure">
+        <div class="block-b-head">
+          <h3 class="block-b-title">Enterprise SLA Service Tiers (Capacity, Delay, and Reliability)</h3>
+        </div>
+        <div class="block-b-canvas">
+          <div class="mini-table-wrap" style="margin:0;">
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>Service Tier</th>
+                  <th>Capacity Guarantee</th>
+                  <th>Delay Guarantee</th>
+                  <th>Reliability Guarantee</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Basic Service</strong></td>
+                  <td>As Available (Best Effort)</td>
+                  <td>As Available (Best Effort)</td>
+                  <td>As Available (Best Effort)</td>
+                </tr>
+                <tr>
+                  <td><strong>Silver Service</strong></td>
+                  <td>1.5 Mb/s Bidirectional</td>
+                  <td>Best Effort</td>
+                  <td>Best Effort</td>
+                </tr>
+                <tr>
+                  <td><strong>Gold Service</strong></td>
+                  <td>10 Mb/s Bidirectional (Burst to 100 Mb/s)</td>
+                  <td>Max 100 ms Round-Trip (between specified points)</td>
+                  <td>Best Effort</td>
+                </tr>
+                <tr>
+                  <td><strong>Platinum Service</strong></td>
+                  <td>100/10 Mb/s Up/Down (Burst to 1 Gb/s)</td>
+                  <td>Max 40 ms Round-Trip (between specified points)</td>
+                  <td>99.999% Uptime (User-Server)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </figure>
+
+      <div class="block-a-prose">
+        <h3>Network Policies, Policy Databases, COPS, and LDAP</h3>
+        <p><strong>Policies</strong> are formal or informal high-level statements and rules that define how network resources (and therefore performance) are allocated among users. Working in a manner similar to security or routing policies, performance policies specify <strong>what</strong> network, computing, or storage resources are available, <strong>when</strong> they are available, and <strong>to whom</strong> they are granted.</p>
+        <p>Rather than configuring every router manually by hand, administrators store and manage these rules inside a centralized <strong>network policy database</strong>. Network devices retrieve or receive policy instructions from the database so QoS markings, queues, and bandwidth allocations stay consistent across the organization.</p>
+        <p>Two protocols pass policy information between policy databases and network devices: <strong>Common Open Policy Services (COPS)</strong> and <strong>Lightweight Directory Access Protocol (LDAP)</strong>. Examples include a university media studio policy that reserves high-priority capacity for live broadcast rooms during scheduled lectures and restricts large archive transfers to overnight hours.</p>
+      </div>
+
+      <figure class="block-b-figure">
+        <div class="block-b-head">
+          <h3 class="block-b-title">Policy Distribution Architecture Using COPS and LDAP</h3>
+        </div>
+        <div class="block-b-canvas">
+          <svg viewBox="0 0 880 230" role="img" aria-label="Architecture diagram showing a central Policy Database containing what, when, and who rules communicating over COPS and LDAP with Routers and Switches, which enforce QoS and queuing for Users, Applications, and Storage">
+            <rect width="880" height="230" rx="8" fill="#141517" />
+
+            <!-- Policy Database -->
+            <rect x="28" y="42" width="210" height="146" rx="10" fill="#202124" stroke="#dca54c" stroke-width="2" />
+            <text x="133" y="72" text-anchor="middle" fill="#dca54c" font-family="Inter, sans-serif" font-size="13.5" font-weight="700">Policy Database</text>
+            <line x1="50" y1="84" x2="216" y2="84" stroke="#3c4043" stroke-width="1" />
+            <text x="133" y="106" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11.5">What: Network, compute, storage</text>
+            <text x="133" y="128" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11.5">When: Time windows &amp; schedules</text>
+            <text x="133" y="150" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11.5">Who: Users, groups, &amp; apps</text>
+            <text x="133" y="174" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10.5">Centralized rule store</text>
+
+            <!-- COPS / LDAP Arrows -->
+            <line x1="238" y1="98" x2="364" y2="98" stroke="#86a4c4" stroke-width="2.5" />
+            <polygon points="368,98 356,92 356,104" fill="#86a4c4" />
+            <line x1="242" y1="132" x2="368" y2="132" stroke="#86a4c4" stroke-width="2.5" />
+            <polygon points="238,132 250,126 250,138" fill="#86a4c4" />
+            <rect x="256" y="72" width="96" height="22" rx="11" fill="#292a2d" stroke="#86a4c4" stroke-width="1.2" />
+            <text x="304" y="87" text-anchor="middle" fill="#86a4c4" font-family="Inter, sans-serif" font-size="11" font-weight="700">COPS / LDAP</text>
+            <text x="304" y="152" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10.5">Policy exchange</text>
+
+            <!-- Network Devices -->
+            <rect x="370" y="42" width="224" height="146" rx="10" fill="#202124" stroke="#86b392" stroke-width="2" />
+            <text x="482" y="72" text-anchor="middle" fill="#86b392" font-family="Inter, sans-serif" font-size="13.5" font-weight="700">Network Devices</text>
+            <text x="482" y="92" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="11">Routers &amp; Switches</text>
+            <rect x="394" y="106" width="176" height="28" rx="6" fill="#292a2d" stroke="#3c4043" stroke-width="1" />
+            <text x="482" y="124" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11">Apply QoS Marks &amp; Priority</text>
+            <rect x="394" y="142" width="176" height="28" rx="6" fill="#292a2d" stroke="#3c4043" stroke-width="1" />
+            <text x="482" y="160" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11">Enforce Queuing &amp; WFQ</text>
+
+            <!-- Arrow to Endpoints -->
+            <line x1="594" y1="115" x2="650" y2="115" stroke="#e2e0d8" stroke-width="2.5" />
+            <polygon points="654,115 642,109 642,121" fill="#e2e0d8" />
+
+            <!-- Users, Apps & Storage -->
+            <rect x="656" y="34" width="196" height="46" rx="8" fill="#202124" stroke="#74b0a8" stroke-width="1.8" />
+            <text x="754" y="62" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="12.5" font-weight="700">Users &amp; Groups</text>
+
+            <rect x="656" y="92" width="196" height="46" rx="8" fill="#202124" stroke="#74b0a8" stroke-width="1.8" />
+            <text x="754" y="120" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="12.5" font-weight="700">Applications &amp; Compute</text>
+
+            <rect x="656" y="150" width="196" height="46" rx="8" fill="#202124" stroke="#74b0a8" stroke-width="1.8" />
+            <text x="754" y="178" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="12.5" font-weight="700">Storage Resources</text>
+          </svg>
+        </div>
+      </figure>
+
+      <div class="block-c">
+        <p class="block-c-label">Quick Reference: Enterprise SLA Guarantee Spectrum</p>
+        <div class="block-c-spectrum">
+          <div class="spectrum-item">
+            <div class="spectrum-top">
+              <h4>Basic Service</h4>
+              <span class="spectrum-rank">Lowest Guarantee (Best Effort)</span>
+            </div>
+            <div class="spectrum-bar-bg"><div class="spectrum-bar-fill" style="width:25%"></div></div>
+            <p>As Available for capacity, delay, and reliability. Suitable for lobby guest Wi-Fi where temporary slowdowns carry no business penalty.</p>
+          </div>
+          <div class="spectrum-item">
+            <div class="spectrum-top">
+              <h4>Silver Service</h4>
+              <span class="spectrum-rank">Capacity Baseline Only</span>
+            </div>
+            <div class="spectrum-bar-bg"><div class="spectrum-bar-fill" style="width:50%"></div></div>
+            <p>1.5 Mb/s bidirectional capacity with Best Effort delay and reliability. Fits a small remote parts depot uploading daily inventory reports.</p>
+          </div>
+          <div class="spectrum-item">
+            <div class="spectrum-top">
+              <h4>Gold Service</h4>
+              <span class="spectrum-rank">Capacity + Delay Guarantees</span>
+            </div>
+            <div class="spectrum-bar-bg"><div class="spectrum-bar-fill" style="width:75%"></div></div>
+            <p>10 Mb/s bidirectional (burst to 100 Mb/s) and max 100 ms round-trip delay, with Best Effort reliability. Fits multi-site corporate video meetings.</p>
+          </div>
+          <div class="spectrum-item">
+            <div class="spectrum-top">
+              <h4>Platinum Service</h4>
+              <span class="spectrum-rank">Highest Guarantee (Capacity + Delay + RMA)</span>
+            </div>
+            <div class="spectrum-bar-bg"><div class="spectrum-bar-fill" style="width:100%"></div></div>
+            <p>100/10 Mb/s up/down (burst to 1 Gb/s), max 40 ms round-trip delay, and 99.999% user-server uptime. Fits an electronic trading desk requiring near-zero downtime.</p>
+          </div>
+        </div>
+
+        <div class="topic-check" data-correct="0" data-explanation="Common Open Policy Services (COPS) and Lightweight Directory Access Protocol (LDAP) are the two protocols used to exchange policy information between a network policy database and network devices.">
+          <div class="quiz-eyebrow">Topic Knowledge Check</div>
+          <p class="quiz-question">A company stores rules specifying which departments can claim priority queues during business hours inside a central policy database. Which two protocols transfer those policy rules between the database and the routers?</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-option"><span class="opt-letter">A</span><span>Common Open Policy Services (COPS) and Lightweight Directory Access Protocol (LDAP)</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>Resource Reservation Protocol (RSVP) and Transmission Control Protocol (TCP)</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>Assured Forwarding (AF) and Expedited Forwarding (EF) inside the ToS byte</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>Random Early Detect (RED) and Weighted Random Early Detect (WRED)</span></button>
+          </div>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER CHECKPOINT ==================== -->
+    <section id="chapter-checkpoint" class="checkpoint" data-tab-label="Checkpoint">
+      <div class="checkpoint-head">
+        <div>
+          <h2>Chapter Checkpoint &amp; Mock Exam</h2>
+          <p>Use Practice Mode for instant explanations (with Retry on any question), or switch to Mock Exam Mode to test yourself under exam conditions and get scored at the end.</p>
+        </div>
+        <div class="mode-switch" role="group" aria-label="Checkpoint mode">
+          <button type="button" class="mode-btn is-active" data-mode="practice" aria-pressed="true">Practice Mode</button>
+          <button type="button" class="mode-btn" data-mode="mock" aria-pressed="false">Mock Exam</button>
+        </div>
+      </div>
+      <div class="checkpoint-body"></div>
+      <script type="application/json" class="checkpoint-data">
+{
+  "questions": [
+    {
+      "question": "What three metric groups define network performance, and which key inputs help refine performance goals during architecture?",
+      "options": [
+        "Addressing, routing, and subnetting, refined using hardware catalogs and floor maps",
+        "Capacity, delay, and RMA, refined using requirements specs, flow specs, and flow maps",
+        "Polling, trapping, and instrumentation, refined using MIB tables and interface counters",
+        "Packet drops, queue limits, and weights, refined using router logs and SLA invoices"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "Performance is defined as the set of levels for capacity, delay, and RMA (Reliability, Maintainability, and Availability). Determining performance goals starts in requirements analysis and is refined during architecture using requirements specs, flow specs, and flow maps.",
+      "sourceNote": "Source: Chapter 8 Lecture Slides (Slides 2-3)"
+    },
+    {
+      "question": "Why is Integrated Services (IntServ) with RSVP generally limited to LANs or small-to-medium enterprise networks rather than large service-provider cores?",
+      "options": [
+        "IntServ alters the core IP packet header into a format that backbone routers reject",
+        "IntServ supports only Best Effort delivery and cannot guarantee capacity or delay",
+        "Every router along the end-to-end path must track per-flow state, saturating large networks",
+        "RSVP signaling works only inside policy databases and cannot cross routed WAN links"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "IntServ reserves resources per individual flow without altering IP, which requires every router along the end-to-end path to implement IntServ and hold per-flow state. In large networks with thousands of flows, that state burden saturates routers.",
+      "sourceNote": "Source: Chapter 8 Lecture Slides (Slides 7, 10)"
+    },
+    {
+      "scenario": "A broadcast company configures Differentiated Services (DiffServ) to mark IPv4 packets in the Type of Service (ToS) byte across its enterprise backbone.",
+      "question": "How should it classify interactive live-chat traffic (delay-sensitive) and real-time HD video streams (both delay- and capacity-sensitive)?",
+      "options": [
+        "Assured Forwarding (AF) for interactive chat and Expedited Forwarding (EF) for live video",
+        "Expedited Forwarding (EF) for interactive chat and Best Effort for live video",
+        "Controlled Load for interactive chat and Guaranteed Service (GS) for live video",
+        "Best Effort for interactive chat and Assured Forwarding (AF) for live video"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "DiffServ defines Assured Forwarding (AF) for traffic with delay requirements such as interactive or real-time streams, and Expedited Forwarding (EF) for traffic with both delay and capacity requirements such as multimedia.",
+      "sourceNote": "Source: Chapter 8 Lecture Slides (Slide 8)"
+    },
+    {
+      "scenario": "An enterprise WAN router runs Weighted Fair Queuing (WFQ) on an 80 Mb/s link serving three congested traffic classes: Voice (weight = 5), Interactive Order-Entry (weight = 2), and File Transfer (weight = 1).",
+      "question": "When all three classes have packets queued simultaneously, how much link bandwidth is allocated to Interactive Order-Entry?",
+      "options": [
+        "10 Mb/s, representing one-eighth of the congested WAN link",
+        "26.7 Mb/s, representing an equal one-third split across three classes",
+        "50 Mb/s, representing five-eighths of the congested WAN link",
+        "20 Mb/s, representing two-eighths of the congested WAN link"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "The sum of active weights is 5 + 2 + 1 = 8. Interactive Order-Entry has weight 2, so its share is (2 / 8) * 80 Mb/s = 20 Mb/s (25% of the link).",
+      "sourceNote": "Source: Course Exercise 2 Focus (Ch 8 Slides 12-17, Lab 08)"
+    },
+    {
+      "scenario": "A 90 Mb/s bottleneck link uses WFQ for three classes: Live Audio (weight = 4), Video Stream (weight = 3), and Software Updates (weight = 2). During a quiet window, Video Stream stops sending completely while Live Audio and Software Updates remain congested.",
+      "question": "How much bandwidth does Software Updates receive while Video Stream is idle?",
+      "options": [
+        "20 Mb/s, because its share stays locked at 2/9 of total link capacity",
+        "30 Mb/s, because active weights sum to 6 and 2/6 of 90 Mb/s is 30 Mb/s",
+        "45 Mb/s, because idle capacity divides equally between the two active classes",
+        "60 Mb/s, because lower-weight classes absorb all leftover idle bandwidth"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "With Video Stream idle, only Live Audio (w = 4) and Software Updates (w = 2) are active, giving an active weight sum of 4 + 2 = 6. Software Updates receives (2 / 6) * 90 Mb/s = 30 Mb/s, while Live Audio receives (4 / 6) * 90 = 60 Mb/s.",
+      "sourceNote": "Source: Course Exercise 2 Focus (Ch 8 Slides 12-17, Lab 08)"
+    },
+    {
+      "scenario": "An engineer compares flow-based WFQ against Class-Based WFQ (CBWFQ) on a congested 40 Mb/s link where Class A is assigned bandwidth 600 and Class B is assigned bandwidth 200.",
+      "question": "Which statement accurately describes how CBWFQ operates compared to flow-based WFQ in this setup?",
+      "options": [
+        "CBWFQ sorts individual streams automatically without ACLs and splits the link 20 Mb/s each",
+        "Flow-based WFQ requires ACLs to assign weights and gives Class A 25% of the link",
+        "CBWFQ uses ACLs and class rules, treating 600:200 as weights to give Class A 30 Mb/s",
+        "CBWFQ removes queue limits and forces the physical link to deliver 600 Mb/s"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "Flow-based WFQ automatically sorts individual streams without ACLs, whereas CBWFQ uses ACLs and class rules, applies queue limits, and uses each class's assigned bandwidth as its relative weight. Here 600 / (600 + 200) = 75%, giving Class A 0.75 * 40 = 30 Mb/s.",
+      "sourceNote": "Source: Course Exercise 2 Focus (Ch 8 Slides 12-17, Lab 08)"
+    },
+    {
+      "question": "In a hybrid Access, Distribution, and Core QoS architecture, where does translation between per-flow IntServ and class-aggregated DiffServ typically occur?",
+      "options": [
+        "At the Access-to-Core boundary, typically on Distribution layer devices",
+        "Inside every individual user workstation NIC before traffic enters the LAN",
+        "Only inside the central Core router after all bulk flows are aggregated",
+        "Inside the network policy database before COPS messages reach routers"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "IntServ manages individual flows where they start and end at the Access layer, DiffServ scales across bulk Core transport, and translation between the two models occurs at the boundary, typically at the Distribution layer.",
+      "sourceNote": "Source: Chapter 8 Lecture Slides (Slide 9)"
+    },
+    {
+      "question": "Which queuing mechanism proactively drops selected packets before a single queue completely fills so that TCP flows reduce their sending rate early?",
+      "options": [
+        "First In, First Out (FIFO), which transmits packets strictly in arrival order",
+        "Class-Based Queuing (CBQ), which serves higher-priority queues ahead of lower ones",
+        "Weighted Fair Queuing (WFQ), which shares link capacity proportionally by weights",
+        "Random Early Detect (RED), which drops packets early to signal TCP rate reduction"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "Random Early Detect (RED) drops packets proactively before the output queue reaches full capacity, causing TCP senders to back off and preventing full buffer overflow. WRED extends this concept across multiple priority queues.",
+      "sourceNote": "Source: Chapter 8 Lecture Slides (Slide 18)"
+    },
+    {
+      "scenario": "An organization compares the four Enterprise SLA tiers (Basic, Silver, Gold, and Platinum) for a mission-critical user-to-server financial application.",
+      "question": "Which SLA tier is the only one that provides an explicit reliability guarantee (99.999% uptime) alongside a 40 ms maximum round-trip delay?",
+      "options": [
+        "Silver Service, which guarantees 1.5 Mb/s bidirectional capacity and Best Effort delay",
+        "Gold Service, which guarantees 10 Mb/s bidirectional capacity and 100 ms max delay",
+        "Platinum Service, which adds 99.999% uptime, 40 ms max delay, and bursts to 1 Gb/s",
+        "Basic Service, which supplies As Available capacity, delay, and uptime on demand"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "In the Enterprise SLA model, Basic, Silver, and Gold all leave reliability at Best Effort. Only Platinum Service guarantees 99.999% user-server uptime, 40 ms max round-trip delay, and 100/10 Mb/s up/down (bursting to 1 Gb/s).",
+      "sourceNote": "Source: Chapter 8 Lecture Slides (Slide 21)"
+    },
+    {
+      "question": "What is the role of network performance policies, and which protocols exchange them between a policy database and network devices?",
+      "options": [
+        "They reserve per-flow end-to-end router buffers, exchanged via RSVP and ToS bytes",
+        "They define what resources are available, when, and to whom, exchanged via COPS and LDAP",
+        "They poll router interface utilization every 5 minutes, exchanged via SNMP and CMIP",
+        "They discard excess packets from overflowing buffers, exchanged via RED and WRED"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "Policies are formal or informal rules stored in a policy database that specify what network, computing, or storage resources are available, when, and to whom. COPS and LDAP carry policy information between the database and network devices.",
+      "sourceNote": "Source: Chapter 8 Lecture Slides (Slide 22)"
+    }
+  ]
+}
+      </script>
+    </section>
+
+    <div id="pane-pager" class="pane-pager" aria-label="Topic navigation">
+      <button id="pane-prev" class="btn" type="button">&larr; Previous Topic</button>
+      <button id="pane-next" class="btn btn-primary" type="button">Next Topic &rarr;</button>
+    </div>
+
+    <nav class="chapter-footer-nav" aria-label="Chapter navigation">
+      <div><a class="btn" href="chapter-07.html">&larr; Chapter 7</a></div>
+      <div>
+        <button id="mark-complete-btn" class="btn" type="button">Mark Chapter Complete</button>
+      </div>
+      <div><a class="btn btn-primary" href="chapter-09.html">Next: Chapter 9 &rarr;</a></div>
+    </nav>
+  </main>
+
+  <script src="assets/app.js"></script>
+  <script>
+    (function () {
+      const simRoot = document.getElementById("wfq-sim");
+      const canvas = document.getElementById("wfq-canvas");
+      if (!simRoot || !canvas) return;
+      const ctx = canvas.getContext("2d");
+
+      const bwSlider = document.getElementById("wfq-bw-slider");
+      const bwValEl = document.getElementById("wfq-bw-val");
+      const sumValEl = document.getElementById("wfq-sum-val");
+      const utilValEl = document.getElementById("wfq-util-val");
+      const formulaGrid = document.getElementById("wfq-formula-grid");
+
+      const classes = [
+        { name: "Voice", short: "Voice", color: "#dca54c", active: true, weight: 4, acc: 0 },
+        { name: "Video", short: "Video", color: "#86a4c4", active: true, weight: 3, acc: 0 },
+        { name: "Interactive App", short: "Inter.", color: "#74b0a8", active: false, weight: 2, acc: 0 },
+        { name: "Bulk Data", short: "Bulk", color: "#86b392", active: true, weight: 1, acc: 0 }
+      ];
+
+      const cardEls = Array.from(simRoot.querySelectorAll(".wfq-class-card"));
+      let totalBw = 100;
+      let cbwfqNote = false;
+      let linkPackets = [];
+      let queuePackets = [[], [], [], []];
+      let lastTime = performance.now();
+
+      function syncControlsFromState() {
+        bwSlider.value = String(totalBw);
+        bwValEl.textContent = totalBw + " Mb/s";
+        cardEls.forEach((card, idx) => {
+          const c = classes[idx];
+          const chk = card.querySelector(".wfq-active");
+          const sl = card.querySelector(".wfq-w-slider");
+          const out = card.querySelector(".wfq-w-out");
+          chk.checked = c.active;
+          sl.value = String(c.weight);
+          out.textContent = String(c.weight);
+          card.classList.toggle("is-idle", !c.active);
+        });
+        updateMathReadout();
+      }
+
+      function getShares() {
+        const activeSum = classes.reduce((acc, c) => acc + (c.active ? c.weight : 0), 0);
+        return {
+          activeSum,
+          rows: classes.map((c) => {
+            if (!c.active || activeSum === 0) {
+              return { share: 0, pct: 0 };
+            }
+            const frac = c.weight / activeSum;
+            return { share: frac * totalBw, pct: frac * 100 };
+          })
+        };
+      }
+
+      function updateMathReadout() {
+        const { activeSum, rows } = getShares();
+        sumValEl.textContent = String(activeSum);
+        utilValEl.textContent = activeSum > 0 ? totalBw.toFixed(1) + " Mb/s" : "0.0 Mb/s (idle)";
+
+        formulaGrid.innerHTML = classes
+          .map((c, idx) => {
+            const r = rows[idx];
+            if (!c.active) {
+              return (
+                '<div class="wfq-formula-card is-idle" style="border-left-color:' + c.color + ';">' +
+                '  <div class="wfq-formula-title"><span>' + c.name + '</span><span style="color:var(--text-soft);">w = ' + c.weight + '</span></div>' +
+                '  <div class="wfq-formula-math">Queue empty (inactive)</div>' +
+                '  <div class="wfq-formula-result" style="color:var(--text-soft);">IDLE: 0 Mb/s (redistributed)</div>' +
+                '</div>'
+              );
+            }
+            const ratioHint = cbwfqNote && idx < 2 ? " [CBWFQ " + (c.weight * 100) + "]" : "";
+            return (
+              '<div class="wfq-formula-card" style="border-left-color:' + c.color + ';">' +
+              '  <div class="wfq-formula-title"><span>' + c.name + ratioHint + '</span><span style="color:' + c.color + ';">w = ' + c.weight + '</span></div>' +
+              '  <div class="wfq-formula-math">(' + c.weight + " / " + activeSum + ") * " + totalBw + " Mb/s</div>" +
+              '  <div class="wfq-formula-result" style="color:' + c.color + ';">' + r.share.toFixed(1) + " Mb/s (" + r.pct.toFixed(1) + "%)</div>" +
+              '</div>'
+            );
+          })
+          .join("");
+      }
+
+      bwSlider.addEventListener("input", () => {
+        totalBw = Number(bwSlider.value);
+        cbwfqNote = false;
+        bwValEl.textContent = totalBw + " Mb/s";
+        updateMathReadout();
+      });
+
+      cardEls.forEach((card, idx) => {
+        const chk = card.querySelector(".wfq-active");
+        const sl = card.querySelector(".wfq-w-slider");
+        const out = card.querySelector(".wfq-w-out");
+        chk.addEventListener("change", () => {
+          classes[idx].active = chk.checked;
+          cbwfqNote = false;
+          card.classList.toggle("is-idle", !chk.checked);
+          updateMathReadout();
+        });
+        sl.addEventListener("input", () => {
+          classes[idx].weight = Number(sl.value);
+          cbwfqNote = false;
+          out.textContent = String(classes[idx].weight);
+          updateMathReadout();
+        });
+      });
+
+      document.getElementById("wfq-preset-exam").addEventListener("click", () => {
+        totalBw = 100;
+        cbwfqNote = false;
+        classes[0].active = true; classes[0].weight = 4;
+        classes[1].active = true; classes[1].weight = 3;
+        classes[2].active = false; classes[2].weight = 2;
+        classes[3].active = true; classes[3].weight = 1;
+        linkPackets = [];
+        syncControlsFromState();
+      });
+
+      document.getElementById("wfq-preset-idle").addEventListener("click", () => {
+        totalBw = 100;
+        cbwfqNote = false;
+        classes[0].active = true; classes[0].weight = 4;
+        classes[1].active = false; classes[1].weight = 3;
+        classes[2].active = false; classes[2].weight = 2;
+        classes[3].active = true; classes[3].weight = 1;
+        linkPackets = [];
+        syncControlsFromState();
+      });
+
+      document.getElementById("wfq-preset-cbwfq").addEventListener("click", () => {
+        totalBw = 60;
+        cbwfqNote = true;
+        classes[0].active = true; classes[0].weight = 4;
+        classes[1].active = true; classes[1].weight = 2;
+        classes[2].active = false; classes[2].weight = 1;
+        classes[3].active = false; classes[3].weight = 1;
+        linkPackets = [];
+        syncControlsFromState();
+      });
+
+      function drawRoundedRect(x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+      }
+
+      function renderFrame(now) {
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+
+        if (canvas.offsetParent !== null) {
+          const W = canvas.width;
+          const H = canvas.height;
+          const { activeSum, rows } = getShares();
+
+          // Spawn packets proportionally to active weights
+          const totalRate = activeSum > 0 ? 7.5 : 0;
+          classes.forEach((c, idx) => {
+            if (c.active && activeSum > 0) {
+              const rate = (c.weight / activeSum) * totalRate;
+              c.acc += dt * rate;
+              while (c.acc >= 1) {
+                c.acc -= 1;
+                queuePackets[idx].push({ t: 0 });
+              }
+            } else {
+              c.acc = 0;
+            }
+          });
+
+          const qLeft = 172;
+          const qRight = 330;
+          const schedX = 415;
+          const schedW = 128;
+          const schedMidY = 92;
+          const linkStartX = schedX + schedW;
+          const linkEndX = W - 26;
+
+          // Advance queue-to-scheduler packets
+          for (let idx = 0; idx < 4; idx++) {
+            const arr = queuePackets[idx];
+            for (let i = arr.length - 1; i >= 0; i--) {
+              arr[i].t += dt * 1.9;
+              if (arr[i].t >= 1) {
+                arr.splice(i, 1);
+                linkPackets.push({ x: linkStartX + 4, color: classes[idx].color });
+              }
+            }
+          }
+
+          // Advance output-link packets
+          for (let i = linkPackets.length - 1; i >= 0; i--) {
+            linkPackets[i].x += dt * 185;
+            if (linkPackets[i].x > linkEndX) {
+              linkPackets.splice(i, 1);
+            }
+          }
+
+          // Clear canvas
+          ctx.fillStyle = "#18191c";
+          ctx.fillRect(0, 0, W, H);
+
+          const rowYs = [32, 72, 112, 152];
+
+          // Draw 4 input queues + feeder lines
+          classes.forEach((c, idx) => {
+            const y = rowYs[idx];
+            ctx.save();
+            ctx.globalAlpha = c.active ? 1 : 0.35;
+
+            // Label
+            ctx.fillStyle = c.active ? c.color : "#8e8a82";
+            ctx.font = "bold 12px Inter, sans-serif";
+            ctx.textAlign = "right";
+            ctx.fillText(c.name + " (w=" + c.weight + ")", qLeft - 12, y + 4);
+
+            // Queue box
+            drawRoundedRect(qLeft, y - 14, qRight - qLeft, 28, 6);
+            ctx.fillStyle = "#202124";
+            ctx.fill();
+            ctx.strokeStyle = c.active ? c.color : "#3c4043";
+            ctx.lineWidth = 1.5;
+            if (!c.active) ctx.setLineDash([4, 3]);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Buffered packet slots inside queue
+            const slots = 7;
+            const slotW = 16;
+            const gap = 5;
+            for (let s = 0; s < slots; s++) {
+              ctx.fillStyle = c.active ? c.color : "#292a2d";
+              ctx.globalAlpha = c.active ? 0.25 + (s / slots) * 0.65 : 0.25;
+              ctx.fillRect(qLeft + 8 + s * (slotW + gap), y - 7, slotW, 14);
+            }
+            ctx.globalAlpha = c.active ? 1 : 0.35;
+
+            // Connector from queue to scheduler
+            ctx.strokeStyle = c.active ? c.color : "#3c4043";
+            ctx.lineWidth = c.active ? 2 : 1.2;
+            ctx.beginPath();
+            ctx.moveTo(qRight, y);
+            ctx.bezierCurveTo(qRight + 45, y, schedX - 45, schedMidY, schedX, schedMidY);
+            ctx.stroke();
+
+            // Moving dots from queue to scheduler
+            queuePackets[idx].forEach((p) => {
+              const t = p.t;
+              const inv = 1 - t;
+              const px = inv * inv * inv * qRight +
+                3 * inv * inv * t * (qRight + 45) +
+                3 * inv * t * t * (schedX - 45) +
+                t * t * t * schedX;
+              const py = inv * inv * inv * y +
+                3 * inv * inv * t * y +
+                3 * inv * t * t * schedMidY +
+                t * t * t * schedMidY;
+              ctx.fillStyle = c.color;
+              ctx.beginPath();
+              ctx.arc(px, py, 5.5, 0, Math.PI * 2);
+              ctx.fill();
+            });
+
+            ctx.restore();
+          });
+
+          // Draw WFQ Scheduler box
+          drawRoundedRect(schedX, schedMidY - 40, schedW, 80, 10);
+          ctx.fillStyle = "#202124";
+          ctx.fill();
+          ctx.strokeStyle = "#dca54c";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.fillStyle = "#dca54c";
+          ctx.font = "bold 13px Inter, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("WFQ", schedX + schedW / 2, schedMidY - 8);
+          ctx.fillText("Scheduler", schedX + schedW / 2, schedMidY + 10);
+          ctx.fillStyle = "#b8b4ac";
+          ctx.font = "11px monospace";
+          ctx.fillText("W_active = " + activeSum, schedX + schedW / 2, schedMidY + 28);
+
+          // Draw Output Link pipe
+          ctx.fillStyle = "#202124";
+          ctx.strokeStyle = "#3c4043";
+          ctx.lineWidth = 1.5;
+          drawRoundedRect(linkStartX + 4, schedMidY - 16, linkEndX - linkStartX - 4, 32, 6);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = "#b8b4ac";
+          ctx.font = "bold 11px Inter, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("Output Link (" + totalBw + " Mb/s)", (linkStartX + linkEndX) / 2, schedMidY - 24);
+
+          // Draw animated packets on output link
+          linkPackets.forEach((p) => {
+            ctx.fillStyle = p.color;
+            drawRoundedRect(p.x - 8, schedMidY - 9, 16, 18, 4);
+            ctx.fill();
+          });
+
+          // Draw Bottom Stacked Proportional Bandwidth Bar
+          const barX = 24;
+          const barY = 194;
+          const barW = W - 48;
+          const barH = 38;
+
+          ctx.fillStyle = "#b8b4ac";
+          ctx.font = "bold 11px Inter, sans-serif";
+          ctx.textAlign = "left";
+          ctx.fillText("Proportional Bandwidth Allocation on Output Link:", barX, barY - 8);
+
+          drawRoundedRect(barX, barY, barW, barH, 6);
+          ctx.fillStyle = "#202124";
+          ctx.fill();
+          ctx.strokeStyle = "#3c4043";
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+
+          if (activeSum === 0) {
+            ctx.fillStyle = "#8e8a82";
+            ctx.font = "bold 12px Inter, sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText("All classes idle: 0 Mb/s in use", barX + barW / 2, barY + 24);
+          } else {
+            let curX = barX;
+            classes.forEach((c, idx) => {
+              const r = rows[idx];
+              if (!c.active || r.pct <= 0) return;
+              const segW = (r.pct / 100) * barW;
+              ctx.fillStyle = c.color;
+              ctx.fillRect(curX + 1, barY + 2, Math.max(0, segW - 2), barH - 4);
+
+              ctx.fillStyle = "#141517";
+              ctx.font = "bold 11px Inter, sans-serif";
+              ctx.textAlign = "center";
+              const fullLabel = c.short + ": " + r.share.toFixed(1) + " Mb/s (" + r.pct.toFixed(1) + "%)";
+              const compactLabel = r.share.toFixed(1) + " Mb/s";
+              if (ctx.measureText(fullLabel).width <= segW - 10) {
+                ctx.fillText(fullLabel, curX + segW / 2, barY + 23);
+              } else if (ctx.measureText(compactLabel).width <= segW - 8) {
+                ctx.fillText(compactLabel, curX + segW / 2, barY + 23);
+              }
+              curX += segW;
+            });
+          }
+        }
+        requestAnimationFrame(renderFrame);
+      }
+
+      syncControlsFromState();
+      requestAnimationFrame(renderFrame);
+    })();
+  </script>
+</body>
+</html>

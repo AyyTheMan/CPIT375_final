@@ -1,0 +1,1637 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chapter 7: Network Management Architecture | Data Network Design and Evaluation</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+  <style>
+    .sim-select {
+      width: 100%;
+      padding: 0.42rem 0.55rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-code);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+    .sim-stat.is-good { border-color: var(--sage); background: var(--sage-bg); }
+    .sim-stat.is-good .sim-stat-val { color: var(--sage); }
+    .sim-stat.is-warn { border-color: var(--amber); background: var(--amber-bg); }
+    .sim-stat.is-warn .sim-stat-val { color: var(--amber); }
+    .sim-stat.is-danger { border-color: var(--coral); background: var(--coral-bg); }
+    .sim-stat.is-danger .sim-stat-val { color: var(--coral); }
+    .sim-stat.is-light { border-color: var(--cobalt); background: var(--cobalt-bg); }
+    .sim-stat.is-light .sim-stat-val { color: var(--cobalt); }
+  </style>
+</head>
+<body data-course-slug="cpit375-final-exam-guide" data-chapter-id="ch-07">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-pill">CPIT-375</span>
+        <span>Data Network Design and Evaluation</span>
+      </a>
+      <div class="topbar-actions">
+        <a class="btn" href="index.html">All Chapters</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="chapter-wrap">
+    <header class="chapter-header">
+      <div class="chapter-eyebrow">
+        <span class="tag tag-cobalt">Chapter 7</span>
+        <span class="tag">~46 min study</span>
+      </div>
+      <h1>Network Management Architecture</h1>
+      <p class="chapter-overview">Learn how networks are monitored, configured, and kept dependable through management layers, SNMP and CMIP protocols, FCAPS domains, and topology models, including full Exam Exercise 1 monitoring traffic and LAN scaling calculations.</p>
+    </header>
+
+    <div class="topic-tabbar-wrap">
+      <div id="topic-tabbar" class="topic-tabbar" role="tablist" aria-label="Chapter topics and checkpoint"></div>
+      <div class="tab-hint">
+        <span id="tab-progress-text">Topic 1</span>
+        <span>Tip: use Left / Right arrow keys to switch tabs</span>
+      </div>
+    </div>
+
+    <!-- ==================== TOPIC 1 ==================== -->
+    <section id="topic-1" class="topic-section" data-tab-label="1. NM Basics &amp; Layers">
+      <div class="topic-head">
+        <h2>1. Network Management Foundations, Hierarchy, and Scopes</h2>
+      </div>
+      <p class="topic-summary">Network Management (NM) coordinates every device and link across a network, organizing responsibilities from business strategy down to individual hardware and measuring behavior across three distinct scopes.</p>
+
+      <div class="block-a-prose">
+        <h3>What Network Management Does</h3>
+        <p><strong>Network Management (NM)</strong> is the set of functions used to control, plan, allocate, deploy, coordinate, and monitor network resources. Without an NM architecture, administrators cannot tell whether links are healthy, whether routers need reconfiguration, or whether a network meets its service promises.</p>
+        <p>When designing an NM architecture, engineers analyze five core areas. First, they choose which NM protocol to apply across devices. Second, they plan how to reconfigure the network as user or application requirements change. Third, they make it possible to monitor the entire system from one central location or device.</p>
+        <p>Fourth, NM verifies whether service providers comply with their <strong>Service-Level Agreements (SLAs)</strong> and policies. Fifth, it enables <strong>proactive monitoring</strong>, which spots developing problems before users, applications, or devices feel any impact. For example: detecting a steadily filling router buffer early lets staff adjust traffic paths before connections stall.</p>
+
+        <h3>The Five-Layer NM Hierarchy</h3>
+        <p>Network management responsibilities form a five-layer pyramid ordered from the most abstract decisions at the top to the most concrete hardware operations at the bottom. Each layer builds on the layer beneath it so business goals translate cleanly into device actions.</p>
+        <p>At the top sits <strong>Business Management</strong> (budgets, resources, planning, and agreements), followed by <strong>Service Management</strong> (delivering services such as access bandwidth, data storage, and application delivery). Below those sit <strong>Network Management</strong> (all devices across the whole network), <strong>Element Management</strong> (a group of similar devices, such as access routers), and <strong>Network-Element Management</strong> (a single router, switch, or hub).</p>
+      </div>
+
+      <figure class="block-b-figure">
+        <div class="block-b-head">
+          <h3 class="block-b-title">Five-Layer Network Management Hierarchy (Most Abstract to Most Concrete)</h3>
+        </div>
+        <div class="block-b-canvas">
+          <svg viewBox="0 0 880 350" role="img" aria-label="Five-layer Network Management hierarchy pyramid from Business Management at the top to Network-Element Management at the bottom">
+            <rect width="880" height="350" rx="8" fill="#141517" />
+
+            <!-- Left Axis Indicator -->
+            <line x1="62" y1="36" x2="62" y2="314" stroke="#3c4043" stroke-width="2" />
+            <polygon points="62,24 55,38 69,38" fill="#dca54c" />
+            <polygon points="62,326 55,312 69,312" fill="#86b392" />
+            <text x="62" y="18" text-anchor="middle" fill="#dca54c" font-family="Inter, sans-serif" font-size="11" font-weight="700">MOST ABSTRACT</text>
+            <text x="62" y="343" text-anchor="middle" fill="#86b392" font-family="Inter, sans-serif" font-size="11" font-weight="700">MOST CONCRETE</text>
+
+            <!-- Tier 1: Business Management -->
+            <rect x="270" y="24" width="380" height="52" rx="8" fill="#202124" stroke="#dca54c" stroke-width="2" />
+            <text x="460" y="45" text-anchor="middle" fill="#dca54c" font-family="Inter, sans-serif" font-size="14" font-weight="700">1. Business Management</text>
+            <text x="460" y="64" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="12">Budgets, resources, planning, and agreements</text>
+
+            <!-- Tier 2: Service Management -->
+            <rect x="230" y="86" width="460" height="52" rx="8" fill="#202124" stroke="#e5836e" stroke-width="2" />
+            <text x="460" y="107" text-anchor="middle" fill="#e5836e" font-family="Inter, sans-serif" font-size="14" font-weight="700">2. Service Management</text>
+            <text x="460" y="126" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="12">Delivering services: access bandwidth, data storage, applications</text>
+
+            <!-- Tier 3: Network Management -->
+            <rect x="190" y="148" width="540" height="52" rx="8" fill="#202124" stroke="#86a4c4" stroke-width="2" />
+            <text x="460" y="169" text-anchor="middle" fill="#86a4c4" font-family="Inter, sans-serif" font-size="14" font-weight="700">3. Network Management</text>
+            <text x="460" y="188" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="12">Managing all devices together across the entire network</text>
+
+            <!-- Tier 4: Element Management -->
+            <rect x="150" y="210" width="620" height="52" rx="8" fill="#202124" stroke="#74b0a8" stroke-width="2" />
+            <text x="460" y="231" text-anchor="middle" fill="#74b0a8" font-family="Inter, sans-serif" font-size="14" font-weight="700">4. Element Management</text>
+            <text x="460" y="250" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="12">Managing a group of similar devices (e.g., access routers, subscriber systems)</text>
+
+            <!-- Tier 5: Network-Element Management -->
+            <rect x="110" y="272" width="700" height="52" rx="8" fill="#202124" stroke="#86b392" stroke-width="2" />
+            <text x="460" y="293" text-anchor="middle" fill="#86b392" font-family="Inter, sans-serif" font-size="14" font-weight="700">5. Network-Element Management</text>
+            <text x="460" y="312" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="12">Managing a single individual device (e.g., one router, switch, or hub)</text>
+          </svg>
+        </div>
+      </figure>
+
+      <div class="block-a-prose">
+        <h3>Two Core Functions and Three Measurable Scopes</h3>
+        <p>At an operational level, every NM system performs two basic functions. First, <strong>NM Information Transport</strong> moves management data across the NM infrastructure between managed devices and an <strong>Element Management System (EMS)</strong>, which is the management platform overseeing them. Second, <strong>Element Management</strong> directly controls accounting, configuration, performance, and security on individual devices (with fault management added when we cover the full <strong>FCAPS (Fault, Configuration, Accounting, Performance, and Security)</strong> model in Topic 5).</p>
+        <p>To keep track of hardware such as routers, switches, hubs, and <strong>Network Interface Cards (NICs)</strong>, NM measures characteristics across three scopes. <strong>End-to-End</strong> metrics span from the source host all the way to the destination host. Examples include availability, capacity, jitter, and overall network utilization.</p>
+        <p><strong>Per-Link and Per-Network</strong> metrics measure individual links and intermediate network clouds, such as propagation delay and link utilization. Finally, <strong>Per-Element</strong> metrics examine one individual host, switch, or router, such as IP forwarding rates and router buffer utilization.</p>
+      </div>
+
+      <figure class="block-b-figure">
+        <div class="block-b-head">
+          <h3 class="block-b-title">Measurable Network Device Characteristics Across Three Scopes</h3>
+        </div>
+        <div class="block-b-canvas">
+          <svg viewBox="0 0 920 300" role="img" aria-label="Network path from source host through switch, router, two network clouds, router, switch to destination host, showing End-to-End, Per-Link/Per-Network, and Per-Element scopes">
+            <rect width="920" height="300" rx="8" fill="#141517" />
+
+            <!-- End-to-End Top Bracket (Sage) -->
+            <path d="M 55 72 L 55 48 L 865 48 L 865 72" fill="none" stroke="#86b392" stroke-width="2.5" />
+            <rect x="275" y="16" width="370" height="44" rx="6" fill="#202124" stroke="#86b392" stroke-width="1.5" />
+            <text x="460" y="35" text-anchor="middle" fill="#86b392" font-family="Inter, sans-serif" font-size="13" font-weight="700">End-to-End Scope (Host to Host)</text>
+            <text x="460" y="51" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11">Availability, capacity, jitter, network utilization</text>
+
+            <!-- Connecting Links -->
+            <line x1="88" y1="138" x2="138" y2="138" stroke="#86a4c4" stroke-width="3" />
+            <line x1="214" y1="138" x2="258" y2="138" stroke="#86a4c4" stroke-width="3" />
+            <line x1="334" y1="138" x2="372" y2="138" stroke="#86a4c4" stroke-width="3" />
+            <line x1="454" y1="138" x2="486" y2="138" stroke="#86a4c4" stroke-width="3" />
+            <line x1="568" y1="138" x2="606" y2="138" stroke="#86a4c4" stroke-width="3" />
+            <line x1="682" y1="138" x2="726" y2="138" stroke="#86a4c4" stroke-width="3" />
+            <line x1="802" y1="138" x2="832" y2="138" stroke="#86a4c4" stroke-width="3" />
+
+            <!-- Nodes -->
+            <!-- Source Host -->
+            <rect x="22" y="114" width="66" height="48" rx="6" fill="#202124" stroke="#e2e0d8" stroke-width="1.5" />
+            <text x="55" y="135" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="12" font-weight="700">Host A</text>
+            <text x="55" y="151" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">NIC</text>
+
+            <!-- Switch 1 -->
+            <rect x="138" y="114" width="76" height="48" rx="6" fill="#202124" stroke="#dca54c" stroke-width="2" />
+            <text x="176" y="142" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="12" font-weight="700">Switch</text>
+
+            <!-- Router 1 -->
+            <rect x="258" y="114" width="76" height="48" rx="6" fill="#202124" stroke="#dca54c" stroke-width="2" />
+            <text x="296" y="142" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="12" font-weight="700">Router 1</text>
+
+            <!-- Network Cloud 1 -->
+            <rect x="372" y="110" width="82" height="56" rx="22" fill="#292a2d" stroke="#86a4c4" stroke-width="2" />
+            <text x="413" y="135" text-anchor="middle" fill="#86a4c4" font-family="Inter, sans-serif" font-size="11" font-weight="700">Network</text>
+            <text x="413" y="150" text-anchor="middle" fill="#86a4c4" font-family="Inter, sans-serif" font-size="11" font-weight="700">Cloud 1</text>
+
+            <!-- Network Cloud 2 -->
+            <rect x="486" y="110" width="82" height="56" rx="22" fill="#292a2d" stroke="#86a4c4" stroke-width="2" />
+            <text x="527" y="135" text-anchor="middle" fill="#86a4c4" font-family="Inter, sans-serif" font-size="11" font-weight="700">Network</text>
+            <text x="527" y="150" text-anchor="middle" fill="#86a4c4" font-family="Inter, sans-serif" font-size="11" font-weight="700">Cloud 2</text>
+
+            <!-- Router 2 -->
+            <rect x="606" y="114" width="76" height="48" rx="6" fill="#202124" stroke="#dca54c" stroke-width="2" />
+            <text x="644" y="142" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="12" font-weight="700">Router 2</text>
+
+            <!-- Switch 2 -->
+            <rect x="726" y="114" width="76" height="48" rx="6" fill="#202124" stroke="#dca54c" stroke-width="2" />
+            <text x="764" y="142" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="12" font-weight="700">Switch</text>
+
+            <!-- Destination Host -->
+            <rect x="832" y="114" width="66" height="48" rx="6" fill="#202124" stroke="#e2e0d8" stroke-width="1.5" />
+            <text x="865" y="135" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="12" font-weight="700">Host B</text>
+            <text x="865" y="151" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">NIC</text>
+
+            <!-- Per-Element Bottom Callout (Amber) -->
+            <line x1="296" y1="166" x2="296" y2="210" stroke="#dca54c" stroke-width="2" stroke-dasharray="4 3" />
+            <line x1="176" y1="166" x2="176" y2="210" stroke="#dca54c" stroke-width="2" stroke-dasharray="4 3" />
+            <rect x="64" y="210" width="310" height="68" rx="8" fill="#202124" stroke="#dca54c" stroke-width="1.5" />
+            <text x="219" y="232" text-anchor="middle" fill="#dca54c" font-family="Inter, sans-serif" font-size="13" font-weight="700">Per-Element Scope</text>
+            <text x="219" y="250" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11">Single router, switch, hub, or host</text>
+            <text x="219" y="266" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="11">IP forwarding rates, router buffer utilization</text>
+
+            <!-- Per-Link / Per-Network Bottom Callout (Cobalt) -->
+            <path d="M 354 176 L 354 192 L 586 192 L 586 176" fill="none" stroke="#86a4c4" stroke-width="2" />
+            <line x1="470" y1="192" x2="470" y2="210" stroke="#86a4c4" stroke-width="2" />
+            <rect x="440" y="210" width="380" height="68" rx="8" fill="#202124" stroke="#86a4c4" stroke-width="1.5" />
+            <text x="630" y="232" text-anchor="middle" fill="#86a4c4" font-family="Inter, sans-serif" font-size="13" font-weight="700">Per-Link / Per-Network Scope</text>
+            <text x="630" y="250" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11">Individual links and intermediate network clouds</text>
+            <text x="630" y="266" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="11">Propagation delay, link utilization</text>
+          </svg>
+        </div>
+      </figure>
+
+      <div class="block-c">
+        <p class="block-c-label">Quick Reference: Five-Layer NM Hierarchy Spectrum</p>
+        <div class="block-c-spectrum">
+          <div class="spectrum-item">
+            <div class="spectrum-top">
+              <h4>Business Management</h4>
+              <span class="spectrum-rank">Most Abstract (Top)</span>
+            </div>
+            <div class="spectrum-bar-bg"><div class="spectrum-bar-fill" style="width:100%"></div></div>
+            <p>Sets annual IT spending caps, approves provider contracts, and aligns network upgrades with hospital expansion plans.</p>
+          </div>
+          <div class="spectrum-item">
+            <div class="spectrum-top">
+              <h4>Service Management</h4>
+              <span class="spectrum-rank">Level 2</span>
+            </div>
+            <div class="spectrum-bar-bg"><div class="spectrum-bar-fill" style="width:80%"></div></div>
+            <p>Ensures clinics receive promised telemedicine bandwidth, patient record storage, and reliable portal access.</p>
+          </div>
+          <div class="spectrum-item">
+            <div class="spectrum-top">
+              <h4>Network Management</h4>
+              <span class="spectrum-rank">Level 3</span>
+            </div>
+            <div class="spectrum-bar-bg"><div class="spectrum-bar-fill" style="width:60%"></div></div>
+            <p>Coordinates routing health, backbone capacity, and end-to-end connectivity across every building on campus.</p>
+          </div>
+          <div class="spectrum-item">
+            <div class="spectrum-top">
+              <h4>Element Management</h4>
+              <span class="spectrum-rank">Level 4</span>
+            </div>
+            <div class="spectrum-bar-bg"><div class="spectrum-bar-fill" style="width:40%"></div></div>
+            <p>Administers a whole fleet of identical floor switches or all branch edge routers as one coordinated group.</p>
+          </div>
+          <div class="spectrum-item">
+            <div class="spectrum-top">
+              <h4>Network-Element Management</h4>
+              <span class="spectrum-rank">Most Concrete (Bottom)</span>
+            </div>
+            <div class="spectrum-bar-bg"><div class="spectrum-bar-fill" style="width:20%"></div></div>
+            <p>Inspects port status, forwarding tables, and buffer usage on one individual core router in Building B.</p>
+          </div>
+        </div>
+
+        <div class="topic-check" data-correct="2" data-explanation="Element Management handles a group of similar devices (such as all access routers), whereas Network-Element Management handles one individual device, and Network Management spans the entire network.">
+          <div class="quiz-eyebrow">Topic Knowledge Check</div>
+          <p class="quiz-question">A university operations team updates policies across its entire group of 24 wireless access routers at once, without managing switches or servers. Which NM hierarchy layer best matches this task?</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-option"><span class="opt-letter">A</span><span>Business Management, because it controls organizational IT planning</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>Service Management, because it delivers bandwidth directly to students</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>Element Management, because it oversees a group of similar devices</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>Network-Element Management, because it targets one isolated hardware box</span></button>
+          </div>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TOPIC 2 ==================== -->
+    <section id="topic-2" class="topic-section" data-tab-label="2. SNMP &amp; CMIP">
+      <div class="topic-head">
+        <h2>2. Network Management Protocols: SNMP vs. CMIP/CMOT</h2>
+      </div>
+      <p class="topic-summary">Network management protocols carry device metrics and configuration updates between managers and network hardware, led in practice by lightweight SNMP alongside the heavier CMIP/CMOT alternative.</p>
+
+      <div class="block-a-prose">
+        <h3>SNMP Architecture, Commands, and MIBs</h3>
+        <p>A <strong>network management protocol</strong> retrieves, modifies, and transports management data across the network. The two major protocols studied in network management architecture are <strong>Simple Network Management Protocol (SNMP)</strong> and <strong>Common Management Information Protocol (CMIP)</strong>, including <strong>CMIP over TCP/IP (CMOT)</strong>.</p>
+        <p><strong>SNMP</strong> is by far the most widely used NM protocol for collecting metrics and configuring device parameters. Earlier versions of SNMP lacked strong security, so <strong>SNMPv3</strong> improved the protocol by adding stronger authentication.</p>
+        <p>SNMP relies on three cooperating elements. First, <strong>Managers</strong> are software platforms that communicate with and oversee managed devices. Second, <strong>Agents</strong> are software modules running inside devices such as workstations, switches, routers, hubs, printers, and servers that supply local status information to Managers. Third, <strong>Management Information Bases (MIBs)</strong> are text files describing the managed data objects exchanged between Managers and Agents. For example: a Manager reads per-interface MIB counters from a router Agent to verify link availability.</p>
+      </div>
+
+      <figure class="block-b-figure">
+        <div class="block-b-head">
+          <h3 class="block-b-title">The Four SNMP Commands (Direction and Role)</h3>
+        </div>
+        <div class="block-b-canvas">
+          <div class="anatomy-scroll">
+            <div class="anatomy-grid">
+              <div class="anatomy-col" data-accent="cobalt">
+                <div class="anatomy-token">get</div>
+                <div class="anatomy-stem"></div>
+                <div class="anatomy-card">
+                  <strong>Manager &rarr; Agent</strong>
+                  <span>Retrieves the current value of one specific MIB parameter from a managed device.</span>
+                </div>
+              </div>
+              <div class="anatomy-col" data-accent="teal">
+                <div class="anatomy-token">get-next</div>
+                <div class="anatomy-stem"></div>
+                <div class="anatomy-card">
+                  <strong>Manager &rarr; Agent</strong>
+                  <span>Retrieves the value of the next parameter in a MIB list or table without knowing its exact name in advance.</span>
+                </div>
+              </div>
+              <div class="anatomy-col" data-accent="amber">
+                <div class="anatomy-token">set</div>
+                <div class="anatomy-stem"></div>
+                <div class="anatomy-card">
+                  <strong>Manager &rarr; Agent</strong>
+                  <span>Modifies a parameter value on a managed device to change its configuration remotely.</span>
+                </div>
+              </div>
+              <div class="anatomy-col" data-accent="coral">
+                <div class="anatomy-token">trap</div>
+                <div class="anatomy-stem"></div>
+                <div class="anatomy-card">
+                  <strong>Agent &rarr; Manager</strong>
+                  <span>Sends an unsolicited alert immediately when a special event happens, such as crossing a threshold.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+
+      <figure class="block-b-figure">
+        <div class="block-b-head">
+          <h3 class="block-b-title">Per-Interface MIB Parameters Used to Determine Network Availability</h3>
+        </div>
+        <div class="block-b-canvas">
+          <div class="mini-table-wrap" style="margin:0;">
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>MIB Parameter</th>
+                  <th>Direction</th>
+                  <th>What It Counts on the Interface</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>ifInOctets</code></td><td>Inbound</td><td>Total bytes received on the interface</td></tr>
+                <tr><td><code>ifOutOctets</code></td><td>Outbound</td><td>Total bytes sent out of the interface</td></tr>
+                <tr><td><code>ifInUcastPkts</code></td><td>Inbound</td><td>Unicast packets received (one-to-one traffic)</td></tr>
+                <tr><td><code>ifOutUcastPkts</code></td><td>Outbound</td><td>Unicast packets sent</td></tr>
+                <tr><td><code>ifInNUcastPkts</code></td><td>Inbound</td><td>Non-unicast (multicast or broadcast) packets received</td></tr>
+                <tr><td><code>ifOutNUcastPkts</code></td><td>Outbound</td><td>Non-unicast (multicast or broadcast) packets sent</td></tr>
+                <tr><td><code>ifInErrors</code></td><td>Inbound</td><td>Errored packets received that could not be delivered</td></tr>
+                <tr><td><code>ifOutErrors</code></td><td>Outbound</td><td>Packets that could not be transmitted because of errors</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </figure>
+
+      <div class="block-a-prose">
+        <h3>CMIP and CMOT vs. SNMP Trade-Offs</h3>
+        <p><strong>CMIP</strong> (and its TCP/IP adaptation, <strong>CMOT</strong>) performs the same core job as SNMP: collecting metrics and setting parameters across network devices. CMIP was originally proposed as a replacement for SNMP, yet it was never widely adopted in real networks.</p>
+        <p>The main advantage of CMIP over base SNMP is stronger built-in security, specifically native <strong>authorization</strong> and <strong>access control</strong>. However, those extra features come with higher complexity and heavier system resource demands on managed devices. For example: a lightweight printer or simple edge switch can easily run an SNMP Agent, whereas CMIP consumes far more CPU and memory. Because SNMP is simpler and SNMPv3 adds secure authentication, SNMP remains the dominant choice.</p>
+      </div>
+
+      <figure class="block-b-figure">
+        <div class="block-b-head">
+          <h3 class="block-b-title">Side-by-Side Comparison: SNMP / SNMPv3 vs. CMIP / CMOT</h3>
+        </div>
+        <div class="block-b-canvas">
+          <div class="diff-grid">
+            <div class="diff-pane is-after">
+              <h4>SNMP (with SNMPv3)</h4>
+              <ul style="margin:0;padding-left:1.2rem;color:var(--text-muted);font-size:0.9rem;">
+                <li><strong>Simplicity:</strong> Lightweight design with four straightforward commands (<code>get</code>, <code>get-next</code>, <code>set</code>, <code>trap</code>).</li>
+                <li><strong>Resource cost:</strong> Low CPU and memory overhead on agents across routers, switches, hubs, and printers.</li>
+                <li><strong>Security:</strong> Base SNMP lacked strong security; <strong>SNMPv3</strong> adds secure authentication.</li>
+                <li><strong>Adoption:</strong> The most widely deployed network management protocol.</li>
+              </ul>
+            </div>
+            <div class="diff-pane is-before">
+              <h4>CMIP / CMOT (CMIP over TCP/IP)</h4>
+              <ul style="margin:0;padding-left:1.2rem;color:var(--text-muted);font-size:0.9rem;">
+                <li><strong>Simplicity:</strong> More complex protocol structure originally proposed to replace SNMP.</li>
+                <li><strong>Resource cost:</strong> Requires noticeably more system resources on managed network devices.</li>
+                <li><strong>Security:</strong> Built-in security features including authorization and access control from the start.</li>
+                <li><strong>Adoption:</strong> Not widely adopted despite its stronger native security controls.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </figure>
+
+      <div class="block-c">
+        <p class="block-c-label">Quick Reference: Core Protocol Roles and Trade-Offs</p>
+        <div class="block-c-versus">
+          <div class="versus-pair">
+            <div class="versus-card">
+              <h4>SNMP Manager</h4>
+              <p>Central management software that sends <code>get</code>, <code>get-next</code>, and <code>set</code> requests and listens for incoming alerts.</p>
+              <p><strong>Fresh case:</strong> A hospital operations console polling 80 switch ports every minute to track link availability.</p>
+            </div>
+            <span class="versus-badge">VS</span>
+            <div class="versus-card">
+              <h4>SNMP Agent</h4>
+              <p>Software embedded inside a router, switch, server, or printer that answers Manager requests using MIB definitions and sends <code>trap</code> alerts.</p>
+              <p><strong>Fresh case:</strong> A lab printer agent sending a <code>trap</code> immediately when its network interface experiences repeated transmission errors.</p>
+            </div>
+          </div>
+          <div class="versus-pair">
+            <div class="versus-card">
+              <h4>SNMP (with SNMPv3)</h4>
+              <p>Lightweight, simple, and universally supported; SNMPv3 closes earlier authentication gaps without heavy overhead.</p>
+              <p><strong>Fresh case:</strong> Managing mixed campus hardware (switches, hubs, servers, workstations) from one common protocol.</p>
+            </div>
+            <span class="versus-badge">VS</span>
+            <div class="versus-card">
+              <h4>CMIP / CMOT</h4>
+              <p>Richer built-in authorization and access control, but heavier resource requirements kept adoption very low.</p>
+              <p><strong>Fresh case:</strong> An organization evaluating CMOT for native access control but rejecting it due to device resource limits.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic-check" data-correct="3" data-explanation="An SNMP trap is an unsolicited alert initiated by the Agent toward the Manager when a special event or threshold crossing occurs, whereas get, get-next, and set are all initiated by the Manager.">
+          <div class="quiz-eyebrow">Topic Knowledge Check</div>
+          <p class="quiz-question">A core switch interface begins dropping outbound packets rapidly, and the switch software needs to notify the management console right away without waiting for the next scheduled poll. Which SNMP command does the Agent send?</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>get</code>, to request the error threshold value from the management console</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>get-next</code>, to step through the manager table until an alarm entry is found</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>set</code>, to write an error notification directly into the manager configuration</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>trap</code>, to send an unsolicited alert from the Agent to the Manager</span></button>
+          </div>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TOPIC 3 ==================== -->
+    <section id="topic-3" class="topic-section" data-tab-label="3. Mechanisms &amp; Tasks">
+      <div class="topic-head">
+        <h2>3. Monitoring, Instrumentation, and Configuration Mechanisms</h2>
+      </div>
+      <p class="topic-summary">NM architecture achieves its goals through three mechanism classes (monitoring, instrumentation, and configuration) supporting event alarms, long-term trend planning, parameter setup, and structured troubleshooting.</p>
+
+      <div class="block-a-prose">
+        <h3>Monitoring Modes, Pipeline, and Event Notification</h3>
+        <p>Network management relies on three classes of mechanisms: <strong>Monitoring Mechanisms</strong>, <strong>Instrumentation Mechanisms</strong>, and <strong>Configuration Mechanisms</strong>. Monitoring gathers values for end-to-end, per-link/per-network, and per-element characteristics using two modes: <strong>polling</strong> (for example, SNMP <code>get</code> requests sent on a schedule) and <strong>event notifications</strong> (for example, SNMP <code>trap</code> alerts sent when something notable happens).</p>
+        <p>Every monitoring system follows a four-element process. <strong>NM Data Collection</strong> gathers raw values from network elements and passes them to <strong>NM Data Processing</strong>. Processed results then go to <strong>NM Data Display</strong> (which abstracts complex subnetworks as simple symbols such as clouds) and <strong>NM Data Storage</strong> (which saves records to semi-permanent or permanent storage).</p>
+        <p>Monitoring supports four major NM task categories: event notification, trend analysis and planning, configuration, and troubleshooting. In <strong>Monitoring for Event Notification</strong>, an <strong>event</strong> is any noteworthy occurrence, such as a device fault, a threshold crossing, or an informational notice. Depending on priority, an event is logged, displayed on screen, or triggers an alarm. For example: using <code>ping</code>, which sends <strong>Internet Control Message Protocol (ICMP)</strong> Echo Request and Reply messages to track round-trip delay against a <strong>100 ms threshold</strong>, triggers an alarm every time a delay spike climbs above 100 ms.</p>
+      </div>
+
+      <figure class="block-b-figure">
+        <div class="block-b-head">
+          <h3 class="block-b-title">Event Notification Example: Ping Round-Trip Delay vs. 100 ms Alarm Threshold</h3>
+        </div>
+        <div class="block-b-canvas">
+          <svg viewBox="0 0 880 260" role="img" aria-label="Line chart of Ping round-trip delay over time with a dashed red threshold at 100 ms showing two spikes above 100 ms triggering alarms">
+            <rect width="880" height="260" rx="8" fill="#141517" />
+
+            <!-- Grid & Axes -->
+            <line x1="80" y1="210" x2="830" y2="210" stroke="#3c4043" stroke-width="2" />
+            <line x1="80" y1="30" x2="80" y2="210" stroke="#3c4043" stroke-width="2" />
+            <line x1="80" y1="160" x2="830" y2="160" stroke="#292a2d" stroke-width="1" />
+            <line x1="80" y1="60" x2="830" y2="60" stroke="#292a2d" stroke-width="1" />
+
+            <!-- Y-Axis Labels -->
+            <text x="68" y="214" text-anchor="end" fill="#8e8a82" font-family="ui-monospace, monospace" font-size="11">0 ms</text>
+            <text x="68" y="164" text-anchor="end" fill="#8e8a82" font-family="ui-monospace, monospace" font-size="11">50 ms</text>
+            <text x="68" y="114" text-anchor="end" fill="#e5836e" font-family="ui-monospace, monospace" font-size="11" font-weight="700">100 ms</text>
+            <text x="68" y="64" text-anchor="end" fill="#8e8a82" font-family="ui-monospace, monospace" font-size="11">150 ms</text>
+            <text x="24" y="122" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="11" font-weight="600" transform="rotate(-90 24 122)">Ping Round-Trip Delay</text>
+
+            <!-- 100 ms Threshold Line -->
+            <line x1="80" y1="110" x2="830" y2="110" stroke="#e5836e" stroke-width="2" stroke-dasharray="7 5" />
+            <rect x="652" y="88" width="170" height="22" rx="4" fill="#202124" stroke="#e5836e" stroke-width="1" />
+            <text x="737" y="103" text-anchor="middle" fill="#e5836e" font-family="Inter, sans-serif" font-size="11" font-weight="700">100 ms Alarm Threshold</text>
+
+            <!-- Ping Delay Polyline -->
+            <polyline points="90,178 145,172 200,165 255,176 310,74 360,164 420,168 480,152 540,170 595,58 645,158 710,166 775,172 820,168" fill="none" stroke="#86a4c4" stroke-width="3" stroke-linejoin="round" />
+
+            <!-- Normal Dots -->
+            <circle cx="90" cy="178" r="4" fill="#86a4c4" />
+            <circle cx="200" cy="165" r="4" fill="#86a4c4" />
+            <circle cx="420" cy="168" r="4" fill="#86a4c4" />
+            <circle cx="710" cy="166" r="4" fill="#86a4c4" />
+
+            <!-- Alarm Spike 1 -->
+            <circle cx="310" cy="74" r="6" fill="#e5836e" stroke="#141517" stroke-width="2" />
+            <rect x="234" y="34" width="152" height="28" rx="6" fill="#202124" stroke="#e5836e" stroke-width="1.5" />
+            <text x="310" y="52" text-anchor="middle" fill="#e5836e" font-family="Inter, sans-serif" font-size="11" font-weight="700">Alarm! (136 ms)</text>
+
+            <!-- Alarm Spike 2 -->
+            <circle cx="595" cy="58" r="6" fill="#e5836e" stroke="#141517" stroke-width="2" />
+            <rect x="519" y="18" width="152" height="28" rx="6" fill="#202124" stroke="#e5836e" stroke-width="1.5" />
+            <text x="595" y="36" text-anchor="middle" fill="#e5836e" font-family="Inter, sans-serif" font-size="11" font-weight="700">Alarm! (152 ms)</text>
+
+            <!-- X-Axis Label -->
+            <text x="455" y="238" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="12">Time (Frequent Short-Interval ICMP Echo / Ping Samples)</text>
+          </svg>
+        </div>
+      </figure>
+
+      <div class="block-a-prose">
+        <h3>Trend Analysis, Planning, and Troubleshooting</h3>
+        <p>In contrast to fast event alarms, <strong>Monitoring for Trend Analysis and Planning</strong> collects metrics continuously over weeks or months using longer polling intervals (minutes or hours rather than seconds). Plotting long-term curves for <strong>Availability</strong>, <strong>Delay</strong>, and <strong>% Utilization</strong> reveals steady growth so planners can upgrade links before congestion arrives.</p>
+        <p>The fourth task category is <strong>Troubleshooting</strong>, which follows a four-stage cycle: <strong>notification</strong>, <strong>isolation</strong>, <strong>identification</strong>, and <strong>resolution</strong>. Effective troubleshooting depends on knowing likely failure modes, their observable effects, and the right corrective actions. For example: in Lab 07 connectivity diagnostics, an engineer receives a loss-of-reachability notice, isolates the failing hop with <code>ping</code> tests, identifies the broken link or misconfigured device, and restores end-to-end connectivity.</p>
+      </div>
+
+      <figure class="block-b-figure">
+        <div class="block-b-head">
+          <h3 class="block-b-title">Monitoring Process Pipeline and Multi-Week Trend Analysis</h3>
+        </div>
+        <div class="block-b-canvas">
+          <svg viewBox="0 0 920 250" role="img" aria-label="Left panel shows the four-element Monitoring Process pipeline from Collection to Processing to Display and Storage; right panel shows long-interval multi-week trend analysis curves for Availability, Delay, and Percent Utilization">
+            <rect width="920" height="250" rx="8" fill="#141517" />
+
+            <!-- Left Panel: Monitoring Pipeline -->
+            <rect x="14" y="14" width="440" height="222" rx="8" fill="#202124" stroke="#303236" stroke-width="1.5" />
+            <text x="234" y="38" text-anchor="middle" fill="#dca54c" font-family="Inter, sans-serif" font-size="13" font-weight="700">4-Element Monitoring Process</text>
+
+            <rect x="30" y="96" width="112" height="58" rx="7" fill="#292a2d" stroke="#86a4c4" stroke-width="1.8" />
+            <text x="86" y="121" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11" font-weight="700">1. NM Data</text>
+            <text x="86" y="137" text-anchor="middle" fill="#86a4c4" font-family="Inter, sans-serif" font-size="11" font-weight="700">Collection</text>
+
+            <line x1="142" y1="125" x2="170" y2="125" stroke="#b8b4ac" stroke-width="2" />
+            <polygon points="174,125 166,120 166,130" fill="#b8b4ac" />
+
+            <rect x="174" y="96" width="112" height="58" rx="7" fill="#292a2d" stroke="#dca54c" stroke-width="1.8" />
+            <text x="230" y="121" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11" font-weight="700">2. NM Data</text>
+            <text x="230" y="137" text-anchor="middle" fill="#dca54c" font-family="Inter, sans-serif" font-size="11" font-weight="700">Processing</text>
+
+            <!-- Fork arrows -->
+            <path d="M 286 116 L 306 116 L 306 86 L 320 86" fill="none" stroke="#b8b4ac" stroke-width="2" />
+            <polygon points="324,86 316,81 316,91" fill="#b8b4ac" />
+            <path d="M 286 134 L 306 134 L 306 168 L 320 168" fill="none" stroke="#b8b4ac" stroke-width="2" />
+            <polygon points="324,168 316,163 316,173" fill="#b8b4ac" />
+
+            <rect x="324" y="56" width="116" height="62" rx="7" fill="#292a2d" stroke="#86b392" stroke-width="1.8" />
+            <text x="382" y="78" text-anchor="middle" fill="#86b392" font-family="Inter, sans-serif" font-size="11" font-weight="700">3. Data Display</text>
+            <text x="382" y="95" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">Cloud abstraction</text>
+            <text x="382" y="109" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">of subnetworks</text>
+
+            <rect x="324" y="136" width="116" height="62" rx="7" fill="#292a2d" stroke="#74b0a8" stroke-width="1.8" />
+            <text x="382" y="158" text-anchor="middle" fill="#74b0a8" font-family="Inter, sans-serif" font-size="11" font-weight="700">4. Data Storage</text>
+            <text x="382" y="175" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">Semi-permanent</text>
+            <text x="382" y="189" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">or permanent</text>
+
+            <!-- Right Panel: Trend Analysis -->
+            <rect x="468" y="14" width="438" height="222" rx="8" fill="#202124" stroke="#303236" stroke-width="1.5" />
+            <text x="687" y="38" text-anchor="middle" fill="#86b392" font-family="Inter, sans-serif" font-size="13" font-weight="700">Trend Analysis (Long Intervals Over Weeks)</text>
+
+            <line x1="516" y1="194" x2="880" y2="194" stroke="#3c4043" stroke-width="2" />
+            <line x1="516" y1="62" x2="516" y2="194" stroke="#3c4043" stroke-width="2" />
+
+            <!-- Availability (flat high, sage) -->
+            <polyline points="526,80 596,81 666,79 736,82 806,80 868,81" fill="none" stroke="#86b392" stroke-width="2.5" />
+            <text x="870" y="75" text-anchor="end" fill="#86b392" font-family="Inter, sans-serif" font-size="10" font-weight="700">Availability</text>
+
+            <!-- % Utilization (rising, amber) -->
+            <polyline points="526,172 596,158 666,144 736,128 806,112 868,98" fill="none" stroke="#dca54c" stroke-width="2.5" />
+            <text x="870" y="124" text-anchor="end" fill="#dca54c" font-family="Inter, sans-serif" font-size="10" font-weight="700">% Utilization</text>
+
+            <!-- Delay (gradual rise, cobalt) -->
+            <polyline points="526,182 596,178 666,174 736,166 806,156 868,144" fill="none" stroke="#86a4c4" stroke-width="2.5" />
+            <text x="870" y="160" text-anchor="end" fill="#86a4c4" font-family="Inter, sans-serif" font-size="10" font-weight="700">Delay</text>
+
+            <!-- Week ticks -->
+            <text x="530" y="212" text-anchor="middle" fill="#8e8a82" font-family="ui-monospace, monospace" font-size="10">Wk 1</text>
+            <text x="615" y="212" text-anchor="middle" fill="#8e8a82" font-family="ui-monospace, monospace" font-size="10">Wk 4</text>
+            <text x="700" y="212" text-anchor="middle" fill="#8e8a82" font-family="ui-monospace, monospace" font-size="10">Wk 8</text>
+            <text x="785" y="212" text-anchor="middle" fill="#8e8a82" font-family="ui-monospace, monospace" font-size="10">Wk 12</text>
+            <text x="862" y="212" text-anchor="middle" fill="#8e8a82" font-family="ui-monospace, monospace" font-size="10">Wk 16</text>
+          </svg>
+        </div>
+      </figure>
+
+      <div class="block-a-prose">
+        <h3>Instrumentation, Dependability, and Configuration</h3>
+        <p><strong>Instrumentation Mechanisms</strong> are the tools and utilities that actually collect management data from the network. They fall into three groups: network access via <strong>SNMP</strong>, monitoring utilities such as <code>ping</code>, <code>traceroute</code>, and <code>tcpdump</code>, and direct access tools including <code>telnet</code>, <strong>File Transfer Protocol (FTP)</strong>, and physical <strong>console port</strong> connections.</p>
+        <p>A crucial design rule is <strong>dependability of instrumentation</strong>: the NM system itself must not be the first thing to fail during a network outage. Architects improve dependability by physically separating and replicating management components (collectors, processors, displays, and storage) across the network so losing any single component causes minimal loss of manageability.</p>
+        <p><strong>Configuration Mechanisms</strong> allow administrators to set device parameters and control how hardware operates. Examples include sending SNMP <code>set</code> commands, using Telnet with a <strong>Command Line Interface (CLI)</strong>, opening an <strong>HTTP</strong> web interface, or pulling saved configuration files from NM Data Storage via <strong>FTP</strong>. Administrators apply these mechanisms either through <strong>Direct Access</strong> (a local EMS directly attached to the device) or <strong>Remote Access</strong> (a remote EMS communicating across the network).</p>
+      </div>
+
+      <figure class="block-b-figure">
+        <div class="block-b-head">
+          <h3 class="block-b-title">The Four Configuration Mechanisms (Direct Access &amp; Remote Access)</h3>
+        </div>
+        <div class="block-b-canvas">
+          <div class="anatomy-scroll">
+            <div class="anatomy-grid">
+              <div class="anatomy-col" data-accent="amber">
+                <div class="anatomy-token">SNMP set</div>
+                <div class="anatomy-stem"></div>
+                <div class="anatomy-card">
+                  <strong>Protocol Write Command</strong>
+                  <span>Modifies specific MIB parameters on managed devices via local or remote EMS.</span>
+                </div>
+              </div>
+              <div class="anatomy-col" data-accent="cobalt">
+                <div class="anatomy-token">Telnet &amp; CLI</div>
+                <div class="anatomy-stem"></div>
+                <div class="anatomy-card">
+                  <strong>Command Line Interface</strong>
+                  <span>Lets administrators type configuration commands directly over network or direct access.</span>
+                </div>
+              </div>
+              <div class="anatomy-col" data-accent="sage">
+                <div class="anatomy-token">HTTP</div>
+                <div class="anatomy-stem"></div>
+                <div class="anatomy-card">
+                  <strong>Web Browser Interface</strong>
+                  <span>Configures device parameters through a graphical web interface hosted on the device.</span>
+                </div>
+              </div>
+              <div class="anatomy-col" data-accent="teal">
+                <div class="anatomy-token">FTP</div>
+                <div class="anatomy-stem"></div>
+                <div class="anatomy-card">
+                  <strong>Config File Download</strong>
+                  <span>Transfers complete configuration files from NM Data Storage onto target network devices.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+
+      <div class="block-c">
+        <p class="block-c-label">Quick Reference: Four-Stage Troubleshooting Cycle</p>
+        <div class="block-c-track">
+          <div class="track-card">
+            <span class="track-step">Stage 1</span>
+            <h4>Notification</h4>
+            <p>An alert arrives that the warehouse branch cannot reach inventory servers (via a trap, threshold alarm, or user report).</p>
+          </div>
+          <div class="track-card">
+            <span class="track-step">Stage 2</span>
+            <h4>Isolation</h4>
+            <p>Engineers run <code>ping</code> and <code>traceroute</code> hop by hop to narrow the outage down to the branch exit router.</p>
+          </div>
+          <div class="track-card">
+            <span class="track-step">Stage 3</span>
+            <h4>Identification</h4>
+            <p>Inspecting MIB error counters and console logs pinpoints a misconfigured interface on that branch router.</p>
+          </div>
+          <div class="track-card">
+            <span class="track-step">Stage 4</span>
+            <h4>Resolution</h4>
+            <p>Staff download the verified backup configuration via FTP and re-test reachability to confirm normal service.</p>
+          </div>
+        </div>
+
+        <div class="topic-check" data-correct="0" data-explanation="Dependability requires physically separating and replicating NM collectors, processors, displays, and storage across the network so no single outage blinds the management team.">
+          <div class="quiz-eyebrow">Topic Knowledge Check</div>
+          <p class="quiz-question">A company runs all of its NM collectors, processing servers, and displays inside a single wiring closet, and a power failure there leaves staff blind during a campus outage. Which design principle directly prevents this failure?</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-option"><span class="opt-letter">A</span><span>Physically separating and replicating management components across the network</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>Shortening Ping polling intervals from every hour down to every two seconds</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>Replacing FTP configuration downloads with an HTTP web configuration portal</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>Abstracting subnetworks as simple cloud icons on the NM Data Display screen</span></button>
+          </div>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TOPIC 4 ==================== -->
+    <section id="topic-4" class="topic-section" data-tab-label="4. Overhead &amp; Scaling">
+      <div class="topic-head">
+        <h2>4. Monitoring Overhead and Traffic Scaling (Exam Exercise 1)</h2>
+      </div>
+      <p class="topic-summary">Monitoring traffic is never free: every polled parameter consumes link capacity, CPU, memory, and storage, so architects calculate exact rates and size LAN and WAN monitors within strict capacity bands.</p>
+
+      <div class="block-a-prose">
+        <h3>Why Monitoring Overhead Matters (Worked 100-Device Calculation)</h3>
+        <p>Polling more devices and tracking more characteristics increases the load on network link capacity, device CPU, memory, and storage. Monitoring traffic is <strong>not insignificant</strong>, so engineers must estimate it quantitatively before deploying a polling schedule.</p>
+        <p>For example: consider the standard 100-device network from the course slides. Suppose an administrator polls <strong>100 network devices</strong>, each having <strong>4 interfaces</strong>, with <strong>8 characteristics</strong> per interface. Each characteristic carries <strong>8 bytes of raw data</strong> plus <strong>60 bytes of protocol overhead</strong>, and the polling interval is <strong>5 seconds</strong>.</p>
+        <ol>
+          <li><strong>Total characteristics per poll:</strong> <code>100 devices &times; 4 interfaces &times; 8 characteristics = 3,200 characteristics</code>.</li>
+          <li><strong>Traffic per polling session (bytes and bits):</strong> Each characteristic requires <code>8 + 60 = 68 bytes</code> on the wire. Multiplying gives <code>3,200 &times; 68 = 217,600 bytes = 217.6 KB</code> per session. Converting bytes to bits (<code>&times; 8</code>) yields <code>217.6 KB &times; 8 = 1,740.8 Kb &approx; 1.74 Mb</code> per session.</li>
+          <li><strong>Average NM data rate per second:</strong> Divide session bits by the 5-second interval: <code>1.74 Mb / 5 s = 0.348 Mb/s = 348 kb/s</code> (exact: <code>348.16 kb/s</code>).</li>
+          <li><strong>Polling intervals per hour:</strong> <code>(60 &times; 60) / 5 s = 720 intervals/hour</code>.</li>
+          <li><strong>Total daily network traffic:</strong> Multiply traffic per session by intervals per day: <code>1.74 Mb &times; 720 &times; 24 = 30,067.2 Mb &approx; 30.1 Gb/day</code> (exact unrounded: <code>30.08 Gb/day</code>; rounded to <code>30.2 Gb/day</code> in the course slides).</li>
+          <li><strong>Daily storage requirement (raw data ONLY):</strong> Protocol headers are stripped before saving data, so storage counts only the 8 raw data bytes: <code>3,200 &times; 8 bytes &times; 720 &times; 24 = 442,368,000 bytes &approx; 442 MB/day</code>.</li>
+        </ol>
+        <div class="note-box">
+          <strong>Note: Key Calculation Boundaries.</strong> First, notice the slide rounding convention: using decimal prefixes (1,000 bytes = 1 KB, 1,000 Kb = 1 Mb), exact unrounded daily traffic is <code>1.7408 &times; 720 &times; 24 = 30.08 Gb/day</code>, while the course slides report <code>30.2 Gb/day</code>. Second, always separate <strong>network traffic</strong> (includes 60-byte protocol overhead and converts bytes to bits with <code>&times; 8</code>) from <strong>daily storage</strong> (uses raw data bytes only, excluding protocol overhead).
+        </div>
+      </div>
+
+      <!-- Pattern C: Interactive Custom Canvas Simulation -->
+      <div class="sim-box" data-sim="custom" id="nm-overhead-sim">
+        <div class="sim-head">
+          <h3>Live Monitoring Overhead &amp; LAN Scaling Simulator</h3>
+          <button type="button" class="btn btn-sm" id="nm-sim-reset">Reset to Slide Example</button>
+        </div>
+        <div class="sim-body">
+          <div class="sim-controls">
+            <div class="sim-control">
+              <div class="sim-control-row"><span>Devices</span><strong id="val-devices">100</strong></div>
+              <input type="range" id="ctrl-devices" min="10" max="300" step="5" value="100" aria-label="Number of devices" />
+            </div>
+            <div class="sim-control">
+              <div class="sim-control-row"><span>Interfaces / Device</span><strong id="val-ifaces">4</strong></div>
+              <input type="range" id="ctrl-ifaces" min="1" max="16" step="1" value="4" aria-label="Interfaces per device" />
+            </div>
+            <div class="sim-control">
+              <div class="sim-control-row"><span>Characteristics / Interface</span><strong id="val-chars">8</strong></div>
+              <input type="range" id="ctrl-chars" min="1" max="16" step="1" value="8" aria-label="Characteristics per interface" />
+            </div>
+            <div class="sim-control">
+              <div class="sim-control-row"><span>Raw Data (bytes)</span><strong id="val-data">8 B</strong></div>
+              <input type="range" id="ctrl-data" min="4" max="32" step="2" value="8" aria-label="Raw data bytes per characteristic" />
+            </div>
+            <div class="sim-control">
+              <div class="sim-control-row"><span>Protocol Overhead (bytes)</span><strong id="val-overhead">60 B</strong></div>
+              <input type="range" id="ctrl-overhead" min="20" max="100" step="4" value="60" aria-label="Protocol overhead bytes per characteristic" />
+            </div>
+            <div class="sim-control">
+              <div class="sim-control-row"><span>Polling Interval</span><strong id="val-interval">5 s</strong></div>
+              <input type="range" id="ctrl-interval" min="1" max="60" step="1" value="5" aria-label="Polling interval in seconds" />
+            </div>
+            <div class="sim-control">
+              <div class="sim-control-row"><span>LAN Line Rate</span><strong id="val-lan">10 Mb/s</strong></div>
+              <select id="ctrl-lan" class="sim-select" aria-label="LAN speed selector">
+                <option value="10000" selected>10 Mb/s Ethernet</option>
+                <option value="100000">100 Mb/s Fast Ethernet</option>
+                <option value="1000000">1000 Mb/s GigE</option>
+              </select>
+            </div>
+          </div>
+
+          <canvas class="sim-canvas" id="nm-sim-canvas" width="820" height="230" style="width:100%;height:auto;display:block;"></canvas>
+
+          <div class="sim-stats">
+            <div class="sim-stat">
+              <div class="sim-stat-label">Total Characteristics</div>
+              <div class="sim-stat-val" id="out-chars">3,200</div>
+            </div>
+            <div class="sim-stat">
+              <div class="sim-stat-label">Session Traffic</div>
+              <div class="sim-stat-val" id="out-session">217.6 KB (1.74 Mb)</div>
+            </div>
+            <div class="sim-stat">
+              <div class="sim-stat-label">Avg NM Rate (% LAN)</div>
+              <div class="sim-stat-val" id="out-rate">348.2 kb/s (3.48%)</div>
+            </div>
+            <div class="sim-stat">
+              <div class="sim-stat-label">Daily Network Traffic</div>
+              <div class="sim-stat-val" id="out-daily-net">30.08 Gb/day</div>
+            </div>
+            <div class="sim-stat">
+              <div class="sim-stat-label">Daily Raw Storage</div>
+              <div class="sim-stat-val" id="out-daily-store">442.4 MB/day</div>
+            </div>
+            <div class="sim-stat is-good" id="out-status-card">
+              <div class="sim-stat-label">LAN Scaling Status</div>
+              <div class="sim-stat-val" id="out-status">Inside 2%-5% Target</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="block-a-prose">
+        <h3>Scaling Network Management Traffic (LAN and WAN Rules)</h3>
+        <p>Once you calculate monitoring traffic, you compare it against the capacity of the <strong>Local Area Network (LAN)</strong> or <strong>Wide Area Network (WAN)</strong> link carrying those polls. The course defines two practical deployment recommendations.</p>
+        <p><strong>Recommendation 1 (LAN Scaling):</strong> Start by placing <strong>1 monitoring device per IP subnet</strong>. Estimate the subnet's NM traffic rate using four variables: (1) number of devices, (2) average interfaces per device, (3) number of parameters collected, and (4) polling frequency or interval. If the estimated NM traffic exceeds about <strong>10% of the LAN line rate</strong>, you must reduce monitoring traffic (for example, by polling less often or tracking fewer parameters).</p>
+        <p>The healthy design target is <strong>2% to 5% of LAN capacity</strong>. Higher LAN speeds give engineers room to increase one or more of the four traffic variables without overloading the link. For example: our 100-device rate of <code>348 kb/s</code> equals <code>3.48%</code> of a 10 Mb/s Ethernet LAN, placing it squarely inside the <code>200 Kb/s</code> to <code>500 Kb/s</code> target band.</p>
+        <p><strong>Recommendation 2 (WAN Scaling):</strong> In addition to Recommendation 1's LAN monitors, start by placing <strong>1 monitoring device per WAN-LAN interface</strong> so WAN traffic does not bottleneck monitoring across remote links.</p>
+      </div>
+
+      <figure class="block-b-figure">
+        <div class="block-b-head">
+          <h3 class="block-b-title">LAN Monitoring Traffic Target Band (2% to 5%) and 10% Warning Ceiling</h3>
+        </div>
+        <div class="block-b-canvas">
+          <div class="mini-table-wrap" style="margin:0;">
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>LAN Technology</th>
+                  <th>Line Rate</th>
+                  <th>2% Lower Target</th>
+                  <th>5% Upper Target</th>
+                  <th>10% Reduce Ceiling</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Ethernet</strong></td>
+                  <td><code>10 Mb/s</code></td>
+                  <td><code>200 Kb/s</code></td>
+                  <td><code>500 Kb/s</code></td>
+                  <td><code>1,000 Kb/s (1 Mb/s)</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Fast Ethernet</strong></td>
+                  <td><code>100 Mb/s</code></td>
+                  <td><code>2 Mb/s</code></td>
+                  <td><code>5 Mb/s</code></td>
+                  <td><code>10 Mb/s</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Gigabit Ethernet (GigE)</strong></td>
+                  <td><code>1000 Mb/s</code></td>
+                  <td><code>20 Mb/s</code></td>
+                  <td><code>50 Mb/s</code></td>
+                  <td><code>100 Mb/s</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </figure>
+
+      <div class="block-c">
+        <p class="block-c-label">Quick Reference: Exercise 1 Formula Sheet (Fresh 50-Device Example)</p>
+        <div class="block-c-field">
+          <div class="field-card">
+            <div class="field-top">
+              <h4>1. Total Characteristics</h4>
+              <span class="tag tag-cobalt">Step 1</span>
+            </div>
+            <pre class="field-code">Chars = Devices * Interfaces * Params
+50 * 2 * 6 = 600 characteristics</pre>
+            <div class="field-note">Fresh case: 50 branch devices, 2 interfaces each, 6 parameters per interface.</div>
+          </div>
+          <div class="field-card">
+            <div class="field-top">
+              <h4>2. Session Traffic &amp; Avg Rate</h4>
+              <span class="tag tag-amber">Steps 2-3</span>
+            </div>
+            <pre class="field-code">Bytes = 600 * (8 + 60) = 40.8 KB
+Bits  = 40.8 KB * 8 = 326.4 Kb
+Rate  = 326.4 Kb / 10 s = 32.64 kb/s</pre>
+            <div class="field-note">Include protocol overhead (60 B) and multiply by 8 to convert bytes to bits.</div>
+          </div>
+          <div class="field-card">
+            <div class="field-top">
+              <h4>3. Daily Network Traffic</h4>
+              <span class="tag tag-cobalt">Steps 4-5</span>
+            </div>
+            <pre class="field-code">Intervals/hr = 3600 / 10 s = 360
+Daily = 0.3264 Mb * 360 * 24
+      = 2,820.1 Mb (~2.82 Gb/day)</pre>
+            <div class="field-note">Uses total bits per session (data + overhead) across 24 hours.</div>
+          </div>
+          <div class="field-card">
+            <div class="field-top">
+              <h4>4. Daily Raw Storage</h4>
+              <span class="tag tag-done">Step 6</span>
+            </div>
+            <pre class="field-code">Storage = Chars * DataBytes * Int/hr * 24
+= 600 * 8 B * 360 * 24
+= 41,472,000 B (~41.47 MB/day)</pre>
+            <div class="field-note">Counts raw data bytes ONLY. Never include protocol overhead or convert to bits.</div>
+          </div>
+        </div>
+
+        <div class="topic-check" data-correct="1" data-explanation="Total characteristics = 25 * 4 * 4 = 400. Bytes per session = 400 * (10 + 50) = 24,000 bytes (24 KB). Converting to bits gives 24 * 8 = 192 Kb per session. Dividing by the 10-second interval gives 192 / 10 = 19.2 kb/s.">
+          <div class="quiz-eyebrow">Topic Knowledge Check</div>
+          <p class="quiz-question">A lab subnet polls 25 devices, each with 4 interfaces and 4 characteristics per interface, every 10 seconds. Each characteristic carries 10 bytes of raw data and 50 bytes of protocol overhead. What is the average monitoring traffic rate?</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-option"><span class="opt-letter">A</span><span>2.4 kb/s, obtained by dividing the 24 KB session size directly by 10 seconds</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>19.2 kb/s, obtained by converting 24 KB to 192 Kb and dividing by 10 seconds</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>3.2 kb/s, obtained by counting only the 10 raw data bytes per characteristic</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>192.0 kb/s, obtained by counting the entire session bits within a single second</span></button>
+          </div>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TOPIC 5 ==================== -->
+    <section id="topic-5" class="topic-section" data-tab-label="5. FCAPS &amp; Architecture">
+      <div class="topic-head">
+        <h2>5. FCAPS, Path &amp; Topology Models, and Interactions</h2>
+      </div>
+      <p class="topic-summary">A complete NM architecture covers all five FCAPS domains, chooses between in-band and out-of-band paths, picks centralized, distributed, or hierarchical topologies, and balances accuracy against performance cost.</p>
+
+      <div class="block-a-prose">
+        <h3>The FCAPS Framework</h3>
+        <p>To organize every operational responsibility, network management uses the five-part <strong>FCAPS</strong> model: <strong>Fault</strong>, <strong>Configuration</strong>, <strong>Accounting</strong>, <strong>Performance</strong>, and <strong>Security</strong> management. Together, these five areas cover the full lifecycle of running a network.</p>
+        <p>For example: when a link drops, Fault management isolates and restores it; Configuration management updates router parameters; Accounting management logs subscriber usage for billing; Performance management produces short- and long-term metric reports; and Security management enforces security controls defined by the security architecture.</p>
+      </div>
+
+      <figure class="block-b-figure">
+        <div class="block-b-head">
+          <h3 class="block-b-title">The Five FCAPS Network Management Domains</h3>
+        </div>
+        <div class="block-b-canvas">
+          <div class="anatomy-scroll">
+            <div class="anatomy-grid">
+              <div class="anatomy-col" data-accent="coral">
+                <div class="anatomy-token">F &middot; Fault</div>
+                <div class="anatomy-stem"></div>
+                <div class="anatomy-card">
+                  <strong>Events &amp; Recovery</strong>
+                  <span>Handles events, alarms, problem isolation, identification, troubleshooting, and restoring service.</span>
+                </div>
+              </div>
+              <div class="anatomy-col" data-accent="amber">
+                <div class="anatomy-token">C &middot; Config</div>
+                <div class="anatomy-stem"></div>
+                <div class="anatomy-card">
+                  <strong>Parameters &amp; Setup</strong>
+                  <span>Sets and updates system parameters and device configurations across the network.</span>
+                </div>
+              </div>
+              <div class="anatomy-col" data-accent="teal">
+                <div class="anatomy-token">A &middot; Accounting</div>
+                <div class="anatomy-stem"></div>
+                <div class="anatomy-card">
+                  <strong>Usage &amp; Billing</strong>
+                  <span>Tracks subscriber resource consumption and prepares usage records for billing.</span>
+                </div>
+              </div>
+              <div class="anatomy-col" data-accent="cobalt">
+                <div class="anatomy-token">P &middot; Performance</div>
+                <div class="anatomy-stem"></div>
+                <div class="anatomy-card">
+                  <strong>Metrics &amp; Reports</strong>
+                  <span>Collects and analyzes performance metrics to generate short- and long-term reports.</span>
+                </div>
+              </div>
+              <div class="anatomy-col" data-accent="sage">
+                <div class="anatomy-token">S &middot; Security</div>
+                <div class="anatomy-stem"></div>
+                <div class="anatomy-card">
+                  <strong>Policy Controls</strong>
+                  <span>Enforces security controls across devices in line with the network's security architecture.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+
+      <div class="block-a-prose">
+        <h3>In-Band vs. Out-of-Band Management</h3>
+        <p>Beyond FCAPS, architects weigh five key design choices: in-band vs. out-of-band paths, topology placement, traffic scaling (Topic 4), checks and balances, and MIB selection. The first choice decides which physical paths carry management packets.</p>
+        <p>In <strong>In-Band Management</strong>, NM traffic shares the exact same paths as everyday user and application traffic. It is simpler and costs less because no extra links are built, but any congestion or failure hurting user traffic also disrupts management access.</p>
+        <p>In <strong>Out-of-Band Management</strong>, NM traffic travels over separate dedicated paths, such as a separate management network or a low-cost <strong>Plain Old Telephone Service (POTS)</strong> phone line. Out-of-band management survives user-network failures and makes it easier to enforce extra security controls on the isolated path, though it adds cost and complexity. For example: using POTS phone lines for remote routers keeps out-of-band costs low while preserving emergency reachability.</p>
+      </div>
+
+      <figure class="block-b-figure">
+        <div class="block-b-head">
+          <h3 class="block-b-title">In-Band vs. Out-of-Band Management Paths</h3>
+        </div>
+        <div class="block-b-canvas">
+          <div class="diff-grid">
+            <div class="diff-pane is-before">
+              <h4>In-Band Management (Shared Path)</h4>
+              <ul style="margin:0;padding-left:1.2rem;color:var(--text-muted);font-size:0.9rem;">
+                <li><strong>Path used:</strong> Shares the same links and routers as user and application traffic.</li>
+                <li><strong>Outage resilience:</strong> User-network failures or congestion also disrupt NM access.</li>
+                <li><strong>Routing effort:</strong> Routed identically to user traffic; no extra routing plan needed.</li>
+                <li><strong>Cost &amp; complexity:</strong> Lower cost and simpler to deploy.</li>
+              </ul>
+            </div>
+            <div class="diff-pane is-after">
+              <h4>Out-of-Band Management (Separate Path)</h4>
+              <ul style="margin:0;padding-left:1.2rem;color:var(--text-muted);font-size:0.9rem;">
+                <li><strong>Path used:</strong> Dedicated management network or low-cost POTS phone line.</li>
+                <li><strong>Outage resilience:</strong> Unaffected by failures or congestion in the user network.</li>
+                <li><strong>Security &amp; routing:</strong> Easier to apply extra security controls; requires explicit routing architecture.</li>
+                <li><strong>Cost &amp; complexity:</strong> Higher cost and complexity (reduced by using POTS phone lines).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </figure>
+
+      <div class="block-a-prose">
+        <h3>Centralized, Distributed, and Hierarchical Management Topologies</h3>
+        <p>Next, architects decide where to place EMS servers across one or more <strong>management domains</strong> (a management domain is a set of networks under common management). Three topology patterns exist.</p>
+        <p><strong>Centralized Management</strong> places one central EMS in a client-server layout where every ping, SNMP poll, SNMP response, and traceroute converges at a single system. Requiring only one EMS keeps initial cost low, yet it creates a single point of failure and risks traffic congestion at the central EMS interface.</p>
+        <p><strong>Distributed Management</strong> places multiple separate local EMS units strategically across the network, each overseeing its own management domain. Examples include keeping polling traffic localized inside each regional site and allowing peer monitors to back up a failed EMS, though hardware costs rise as more EMS units are deployed. <strong>Hierarchical Management</strong> separates NM functions onto distinct devices arranged in layered client-server tiers: local devices collect data, regional EMS servers process it, and separate systems handle displays and archival storage.</p>
+      </div>
+
+      <figure class="block-b-figure">
+        <div class="block-b-head">
+          <h3 class="block-b-title">Three NM Topologies: Centralized, Distributed, and Hierarchical</h3>
+        </div>
+        <div class="block-b-canvas">
+          <svg viewBox="0 0 920 270" role="img" aria-label="Three side-by-side panels illustrating Centralized management with one EMS, Distributed management with multiple domain EMS units and peer backup, and Hierarchical management separating Local Collectors, Regional EMS, and Displays plus Archival Storage">
+            <rect width="920" height="270" rx="8" fill="#141517" />
+
+            <!-- Panel 1: Centralized -->
+            <rect x="14" y="14" width="286" height="242" rx="8" fill="#202124" stroke="#e5836e" stroke-width="1.5" />
+            <text x="157" y="38" text-anchor="middle" fill="#e5836e" font-family="Inter, sans-serif" font-size="13" font-weight="700">1. Centralized</text>
+            <text x="157" y="54" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">Single EMS (client-server hub)</text>
+
+            <rect x="97" y="72" width="120" height="38" rx="6" fill="#292a2d" stroke="#e5836e" stroke-width="2" />
+            <text x="157" y="95" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11" font-weight="700">Central EMS</text>
+
+            <line x1="125" y1="110" x2="62" y2="178" stroke="#86a4c4" stroke-width="2" />
+            <line x1="157" y1="110" x2="157" y2="178" stroke="#86a4c4" stroke-width="2" />
+            <line x1="189" y1="110" x2="252" y2="178" stroke="#86a4c4" stroke-width="2" />
+
+            <rect x="30" y="178" width="64" height="32" rx="5" fill="#18191c" stroke="#3c4043" />
+            <text x="62" y="198" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">Site A</text>
+            <rect x="125" y="178" width="64" height="32" rx="5" fill="#18191c" stroke="#3c4043" />
+            <text x="157" y="198" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">Site B</text>
+            <rect x="220" y="178" width="64" height="32" rx="5" fill="#18191c" stroke="#3c4043" />
+            <text x="252" y="198" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">Site C</text>
+
+            <text x="157" y="238" text-anchor="middle" fill="#e5836e" font-family="Inter, sans-serif" font-size="10">Risk: bottleneck &amp; single point of failure</text>
+
+            <!-- Panel 2: Distributed -->
+            <rect x="317" y="14" width="286" height="242" rx="8" fill="#202124" stroke="#86a4c4" stroke-width="1.5" />
+            <text x="460" y="38" text-anchor="middle" fill="#86a4c4" font-family="Inter, sans-serif" font-size="13" font-weight="700">2. Distributed</text>
+            <text x="460" y="54" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">Local EMS per management domain</text>
+
+            <!-- Domain 1 -->
+            <rect x="333" y="72" width="112" height="140" rx="6" fill="#18191c" stroke="#303236" stroke-dasharray="4 3" />
+            <rect x="347" y="84" width="84" height="34" rx="5" fill="#292a2d" stroke="#86a4c4" stroke-width="1.8" />
+            <text x="389" y="105" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="10" font-weight="700">Local EMS 1</text>
+            <line x1="375" y1="118" x2="365" y2="164" stroke="#86a4c4" stroke-width="1.8" />
+            <line x1="403" y1="118" x2="413" y2="164" stroke="#86a4c4" stroke-width="1.8" />
+            <rect x="343" y="164" width="42" height="28" rx="4" fill="#202124" stroke="#3c4043" />
+            <text x="364" y="182" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="9">Dev 1</text>
+            <rect x="393" y="164" width="42" height="28" rx="4" fill="#202124" stroke="#3c4043" />
+            <text x="414" y="182" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="9">Dev 2</text>
+
+            <!-- Peer backup link -->
+            <line x1="431" y1="101" x2="489" y2="101" stroke="#86b392" stroke-width="2" stroke-dasharray="4 3" />
+            <text x="460" y="94" text-anchor="middle" fill="#86b392" font-family="Inter, sans-serif" font-size="9" font-weight="700">Peer</text>
+
+            <!-- Domain 2 -->
+            <rect x="475" y="72" width="112" height="140" rx="6" fill="#18191c" stroke="#303236" stroke-dasharray="4 3" />
+            <rect x="489" y="84" width="84" height="34" rx="5" fill="#292a2d" stroke="#86a4c4" stroke-width="1.8" />
+            <text x="531" y="105" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="10" font-weight="700">Local EMS 2</text>
+            <line x1="517" y1="118" x2="507" y2="164" stroke="#86a4c4" stroke-width="1.8" />
+            <line x1="545" y1="118" x2="555" y2="164" stroke="#86a4c4" stroke-width="1.8" />
+            <rect x="485" y="164" width="42" height="28" rx="4" fill="#202124" stroke="#3c4043" />
+            <text x="506" y="182" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="9">Dev 3</text>
+            <rect x="535" y="164" width="42" height="28" rx="4" fill="#202124" stroke="#3c4043" />
+            <text x="556" y="182" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="9">Dev 4</text>
+
+            <text x="460" y="238" text-anchor="middle" fill="#86a4c4" font-family="Inter, sans-serif" font-size="10">Localized traffic &amp; redundant monitoring</text>
+
+            <!-- Panel 3: Hierarchical -->
+            <rect x="620" y="14" width="286" height="242" rx="8" fill="#202124" stroke="#86b392" stroke-width="1.5" />
+            <text x="763" y="38" text-anchor="middle" fill="#86b392" font-family="Inter, sans-serif" font-size="13" font-weight="700">3. Hierarchical</text>
+            <text x="763" y="54" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">Functions split into layered tiers</text>
+
+            <!-- Tier 3: Displays & Archival Storage -->
+            <rect x="640" y="68" width="114" height="34" rx="5" fill="#292a2d" stroke="#86b392" stroke-width="1.6" />
+            <text x="697" y="89" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="10" font-weight="700">NM Displays</text>
+            <rect x="772" y="68" width="114" height="34" rx="5" fill="#292a2d" stroke="#74b0a8" stroke-width="1.6" />
+            <text x="829" y="89" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="10" font-weight="700">Archival Storage</text>
+
+            <!-- Tier 2: Regional EMS -->
+            <line x1="697" y1="102" x2="740" y2="128" stroke="#b8b4ac" stroke-width="1.8" />
+            <line x1="829" y1="102" x2="786" y2="128" stroke="#b8b4ac" stroke-width="1.8" />
+            <rect x="693" y="128" width="140" height="34" rx="5" fill="#292a2d" stroke="#dca54c" stroke-width="1.8" />
+            <text x="763" y="149" text-anchor="middle" fill="#dca54c" font-family="Inter, sans-serif" font-size="10" font-weight="700">Regional EMS Processing</text>
+
+            <!-- Tier 1: Local Collectors -->
+            <line x1="735" y1="162" x2="695" y2="188" stroke="#b8b4ac" stroke-width="1.8" />
+            <line x1="791" y1="162" x2="831" y2="188" stroke="#b8b4ac" stroke-width="1.8" />
+            <rect x="640" y="188" width="110" height="30" rx="5" fill="#18191c" stroke="#3c4043" />
+            <text x="695" y="207" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">Local Collector A</text>
+            <rect x="776" y="188" width="110" height="30" rx="5" fill="#18191c" stroke="#3c4043" />
+            <text x="831" y="207" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">Local Collector B</text>
+
+            <text x="763" y="238" text-anchor="middle" fill="#86b392" font-family="Inter, sans-serif" font-size="10">Dedicated devices per NM function</text>
+          </svg>
+        </div>
+      </figure>
+
+      <div class="block-a-prose">
+        <h3>Checks and Balances, MIB Selection, and External Interactions</h3>
+        <p><strong>Checks and Balances</strong> means duplicating measurements through more than one collection method to verify and validate vital management data. Because collecting the same metric twice adds effort and traffic, engineers reserve checks and balances for critical operational measurements. For example: cross-checking interface availability through both SNMP counters and periodic <code>ping</code> tests confirms that a reported outage is genuine.</p>
+        <p><strong>MIB Selection</strong> determines which SNMP variables are actually polled on managed devices. Architects pick among four scopes: using the <strong>Full MIB</strong>, polling a <strong>Subset of each MIB</strong>, adding <strong>Enterprise-specific MIBs</strong> (vendor-defined parameters), or defining a <strong>Custom subset</strong> of MIB parameters tailored to the network.</p>
+        <p>Finally, Network Management interacts closely with two other architectures. With <strong>Addressing and Routing</strong>, in-band NM traffic follows normal user routes automatically, whereas out-of-band NM traffic must be explicitly routed across each management domain. With <strong>Performance</strong>, NM collects data to confirm that performance mechanisms are working properly, creating a classic trade-off: NM traffic itself consumes network capacity and can reduce the network's ability to meet performance targets if polled too aggressively.</p>
+      </div>
+
+      <div class="block-c">
+        <p class="block-c-label">Quick Reference: NM Topology Models Compared</p>
+        <div class="block-c-table-wrap">
+          <table class="block-c-table">
+            <thead>
+              <tr>
+                <th>Topology Model</th>
+                <th>Component Placement</th>
+                <th>Traffic Pattern</th>
+                <th>Resilience</th>
+                <th>Cost Profile</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Centralized</strong></td>
+                <td>One central EMS serving the whole organization (e.g., a small single-building company).</td>
+                <td>All polls, pings, and traceroutes converge on one interface.</td>
+                <td>Single point of failure; high congestion risk at the hub.</td>
+                <td>Lowest initial hardware and software cost.</td>
+              </tr>
+              <tr>
+                <td><strong>Distributed</strong></td>
+                <td>Separate local EMS inside each regional management domain (e.g., bank regional branches).</td>
+                <td>Most monitoring traffic stays localized inside each domain.</td>
+                <td>Peer EMS units provide redundant backup if one monitor fails.</td>
+                <td>Cost rises with the number of local EMS devices.</td>
+              </tr>
+              <tr>
+                <td><strong>Hierarchical</strong></td>
+                <td>Separate dedicated devices for collection, regional processing, displays, and archival storage.</td>
+                <td>Layered client-server flow upward from collectors to displays and archives.</td>
+                <td>Isolates heavy storage and display workloads from local collection.</td>
+                <td>Higher structural investment tailored to large multi-tier networks.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="topic-check" data-correct="2" data-explanation="Out-of-band management sends NM traffic over a separate physical path (such as a dedicated management network or low-cost POTS phone line), keeping access alive during user-network failures while requiring explicit management routing.">
+          <div class="quiz-eyebrow">Topic Knowledge Check</div>
+          <p class="quiz-question">A regional hospital wants administrators to reach remote clinic routers even if the main user data network goes down, while also applying stricter security controls to management access and planning separate management routing. Which approach meets all three goals?</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-option"><span class="opt-letter">A</span><span>In-band management sharing the primary clinical routing paths</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>Centralized SNMP polling using Full MIB collection over user links</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>Out-of-band management over a separate management path or POTS line</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>Checks and balances duplicating Ping and SNMP across the user LAN</span></button>
+          </div>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER CHECKPOINT ==================== -->
+    <section id="chapter-checkpoint" class="checkpoint" data-tab-label="Checkpoint">
+      <div class="checkpoint-head">
+        <div>
+          <h2>Chapter Checkpoint &amp; Mock Exam</h2>
+          <p>Use Practice Mode for instant explanations (with Retry on any question), or switch to Mock Exam Mode to test yourself under exam conditions and get scored at the end.</p>
+        </div>
+        <div class="mode-switch" role="group" aria-label="Checkpoint mode">
+          <button type="button" class="mode-btn is-active" data-mode="practice" aria-pressed="true">Practice Mode</button>
+          <button type="button" class="mode-btn" data-mode="mock" aria-pressed="false">Mock Exam</button>
+        </div>
+      </div>
+      <div class="checkpoint-body"></div>
+      <script type="application/json" class="checkpoint-data">
+{
+  "questions": [
+    {
+      "scenario": "An organization maps its management tasks onto the five-layer NM hierarchy pyramid.",
+      "question": "Which pairing correctly identifies the most abstract layer at the top of the pyramid and the most concrete layer at the bottom?",
+      "options": [
+        "Service Management at the top and Element Management at the bottom",
+        "Business Management at the top and Network-Element Management at the bottom",
+        "Network Management at the top and Business Management at the bottom",
+        "Element Management at the top and Service Management at the bottom"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "In the five-layer NM hierarchy, Business Management sits at the top as the most abstract layer (budgets, planning, agreements) and Network-Element Management sits at the bottom as the most concrete layer (managing a single individual device)."
+    },
+    {
+      "scenario": "A network engineer tracks four metrics across a campus path: end-to-end jitter, link propagation delay, router buffer utilization, and IP forwarding rate.",
+      "question": "Which two metrics belong specifically to the Per-Element measurable characteristic scope?",
+      "options": [
+        "End-to-end jitter and link propagation delay across intermediate clouds",
+        "End-to-end jitter and overall network utilization between hosts",
+        "Link propagation delay and per-link utilization between routers",
+        "Router buffer utilization and IP forwarding rate on an individual device"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "Per-Element metrics measure a single hardware device, such as router buffer utilization and IP forwarding rates. Jitter and overall network utilization are End-to-End, while propagation delay and link utilization are Per-Link/Per-Network."
+    },
+    {
+      "scenario": "An architect compares SNMP (including SNMPv3) against CMIP/CMOT for managing switches, routers, hubs, and printers.",
+      "question": "Which statement accurately describes the key trade-off between SNMP and CMIP/CMOT?",
+      "options": [
+        "CMIP provides built-in authorization and access control but needs more system resources, whereas SNMP is simpler and SNMPv3 adds authentication",
+        "SNMP requires heavier device memory than CMIP, whereas CMIP lacks built-in access control and relies on SNMPv3 for authentication",
+        "CMIP uses get and trap commands for lightweight printers, whereas SNMP was proposed to replace CMIP but saw limited adoption",
+        "SNMP stores parameters inside compiled firmware only, whereas CMIP stores managed objects inside plain MIB text files"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "CMIP/CMOT has built-in authorization and access control but demands more system resources and was never widely adopted. SNMP is much simpler and widely deployed, with SNMPv3 adding stronger authentication."
+    },
+    {
+      "scenario": "An operations center uses ICMP Echo (Ping) with a 100 ms threshold line to catch sudden latency spikes, while a planning team plots % Utilization once an hour across three months.",
+      "question": "How do these two monitoring tasks differ in purpose and polling style?",
+      "options": [
+        "Event notification uses multi-week polling intervals for capacity planning, while trend analysis uses 100 ms alarms for immediate faults",
+        "Both tasks rely exclusively on unsolicited SNMP trap alerts rather than scheduled polling intervals",
+        "Event notification uses short intervals and thresholds to trigger immediate alarms, while trend analysis uses longer intervals over weeks to plan capacity",
+        "Trend analysis disables NM Data Storage completely, while event notification saves raw data only to archival tapes"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "Monitoring for event notification watches for noteworthy occurrences such as crossing a 100 ms Ping delay threshold to log, display, or raise an alarm. Trend analysis uses longer polling intervals over weeks or months to guide capacity planning."
+    },
+    {
+      "scenario": "After a branch link drops, an engineer sees a dashboard alarm, uses Ping and traceroute to narrow the fault to one router, inspects interface error counters to find the broken port, and applies a fix.",
+      "question": "Which sequence correctly lists the four stages of the NM troubleshooting cycle?",
+      "options": [
+        "Identification, notification, configuration, and resolution",
+        "Notification, isolation, identification, and resolution",
+        "Collection, processing, cloud display, and permanent storage",
+        "Isolation, notification, trend analysis, and resolution"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "Troubleshooting follows four ordered stages: Notification (learning of the issue), Isolation (narrowing down the location), Identification (pinpointing the exact cause), and Resolution (fixing the fault)."
+    },
+    {
+      "scenario": "A 10 Mb/s Ethernet subnet has 200 devices, 4 interfaces per device, and 10 characteristics per interface. Each characteristic sends 8 bytes of raw data plus 60 bytes of protocol overhead every 4 seconds.",
+      "question": "What is the average NM traffic rate, and what scaling action should the administrator take?",
+      "options": [
+        "128 kb/s (1.28% of the LAN), which stays below the 2% target floor and needs no reduction",
+        "544 kb/s (5.44% of the LAN), which sits slightly above 5% and stays safely under the ceiling",
+        "136 kb/s (1.36% of the LAN), which fits neatly below the 200 kb/s minimum target band",
+        "1,088 kb/s (10.88% of the LAN), which exceeds the 10% threshold and requires reducing NM traffic"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "Total characteristics = 200 * 4 * 10 = 8,000. Bytes per session = 8,000 * (8 + 60) = 544,000 bytes (544 KB). Bits per session = 544 * 8 = 4,352 Kb. Average rate = 4,352 Kb / 4 s = 1,088 kb/s, which is 10.88% of a 10 Mb/s LAN. Because it exceeds the 10% ceiling, NM traffic must be reduced.",
+      "sourceNote": "Source: Course Exercise 1 Focus (Ch 7 Slides 21-23, 38-40)"
+    },
+    {
+      "scenario": "A monitoring server polls 50 devices, each with 4 interfaces and 5 characteristics per interface (1,000 characteristics total), every 5 seconds (720 intervals per hour). Each characteristic uses 8 bytes of raw data and 60 bytes of protocol overhead.",
+      "question": "Approximately how much daily storage space is needed to store the collected monitoring data?",
+      "options": [
+        "138.24 MB/day, counting only the 8 bytes of raw data per characteristic across all daily intervals",
+        "1,175.04 MB/day, counting both the 8 bytes of raw data and 60 bytes of protocol overhead",
+        "1,105.92 MB/day, converting each 8-byte raw data sample into bits across all daily intervals",
+        "5.76 MB/day, multiplying the 8 bytes of raw data by the 720 polling intervals in a single hour"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Daily storage counts raw data bytes ONLY and excludes protocol overhead: 1,000 characteristics * 8 bytes * 720 intervals/hour * 24 hours/day = 138,240,000 bytes = 138.24 MB/day.",
+      "sourceNote": "Source: Course Exercise 1 Focus (Ch 7 Slides 22-23)"
+    },
+    {
+      "scenario": "A service provider tracks monthly customer bandwidth usage for invoicing while a separate team monitors interface alarms and restores downed routers.",
+      "question": "Which two FCAPS domains match these two activities, in order?",
+      "options": [
+        "Configuration management for invoicing and Performance management for restoring downed routers",
+        "Security management for invoicing and Configuration management for restoring downed routers",
+        "Accounting management for invoicing and Fault management for restoring downed routers",
+        "Performance management for invoicing and Accounting management for restoring downed routers"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "In FCAPS, Accounting management tracks subscriber usage and billing, while Fault management handles alarms, troubleshooting, and restoring failed operation."
+    },
+    {
+      "scenario": "A nationwide company wants local branches to keep polling traffic inside each site with peer backup if a local monitor fails, and also wants low-cost emergency out-of-band reachability to branch routers.",
+      "question": "Which combination of NM topology and path option best satisfies these requirements?",
+      "options": [
+        "Centralized management using a single EMS over shared in-band user links",
+        "Distributed management with local EMS units and out-of-band POTS phone lines",
+        "Centralized management using Full MIB polling over Fast Ethernet subnets",
+        "In-band management with a single EMS and no dedicated management routing"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "Distributed management places local EMS servers in each management domain to localize traffic and enable peer backup, while POTS phone lines provide a low-cost out-of-band path that stays reachable if user links fail."
+    },
+    {
+      "scenario": "An architect wants to double-check vital link availability metrics using two independent collection methods while avoiding excessive polling load on production links.",
+      "question": "Which two architectural principles directly explain this balance between measurement verification and resource consumption?",
+      "options": [
+        "Full MIB selection for every device and ignoring performance interactions on user links",
+        "Business Management budgeting and switching all devices from SNMP to CMIP",
+        "In-band routing automation and removing all WAN-LAN interface monitoring devices",
+        "Checks and balances for vital metrics and managing the NM-versus-Performance capacity trade-off"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "Checks and balances duplicates collection via multiple methods to validate vital data, while the Performance interaction reminds architects that NM traffic consumes network capacity and must be controlled so it does not hurt performance targets."
+    }
+  ]
+}
+      </script>
+    </section>
+
+    <div id="pane-pager" class="pane-pager" aria-label="Topic navigation">
+      <button id="pane-prev" class="btn" type="button">&larr; Previous Topic</button>
+      <button id="pane-next" class="btn btn-primary" type="button">Next Topic &rarr;</button>
+    </div>
+
+    <nav class="chapter-footer-nav" aria-label="Chapter navigation">
+      <div><a class="btn" href="index.html">&larr; All Chapters</a></div>
+      <div>
+        <button id="mark-complete-btn" class="btn" type="button">Mark Chapter Complete</button>
+      </div>
+      <div><a class="btn btn-primary" href="chapter-08.html">Next: Chapter 8 &rarr;</a></div>
+    </nav>
+  </main>
+
+  <script src="assets/app.js"></script>
+  <script>
+    (function () {
+      const simBox = document.getElementById("nm-overhead-sim");
+      const canvas = document.getElementById("nm-sim-canvas");
+      if (!simBox || !canvas) return;
+      const ctx = canvas.getContext("2d");
+
+      const ctrlDevices = document.getElementById("ctrl-devices");
+      const ctrlIfaces = document.getElementById("ctrl-ifaces");
+      const ctrlChars = document.getElementById("ctrl-chars");
+      const ctrlData = document.getElementById("ctrl-data");
+      const ctrlOverhead = document.getElementById("ctrl-overhead");
+      const ctrlInterval = document.getElementById("ctrl-interval");
+      const ctrlLan = document.getElementById("ctrl-lan");
+      const resetBtn = document.getElementById("nm-sim-reset");
+
+      const valDevices = document.getElementById("val-devices");
+      const valIfaces = document.getElementById("val-ifaces");
+      const valChars = document.getElementById("val-chars");
+      const valData = document.getElementById("val-data");
+      const valOverhead = document.getElementById("val-overhead");
+      const valInterval = document.getElementById("val-interval");
+      const valLan = document.getElementById("val-lan");
+
+      const outChars = document.getElementById("out-chars");
+      const outSession = document.getElementById("out-session");
+      const outRate = document.getElementById("out-rate");
+      const outDailyNet = document.getElementById("out-daily-net");
+      const outDailyStore = document.getElementById("out-daily-store");
+      const outStatus = document.getElementById("out-status");
+      const outStatusCard = document.getElementById("out-status-card");
+
+      const state = {
+        devices: 100,
+        ifaces: 4,
+        chars: 8,
+        dataBytes: 8,
+        overheadBytes: 60,
+        intervalSec: 5,
+        lanKbps: 10000,
+        totalChars: 3200,
+        sessionKB: 217.6,
+        sessionMb: 1.7408,
+        rateKbps: 348.16,
+        pctLan: 3.4816,
+        dailyGb: 30.081,
+        dailyStoreMB: 442.368,
+        statusKind: "good"
+      };
+
+      const packets = [];
+      let lastTime = performance.now();
+      let spawnAccum = 0;
+
+      function formatRate(kbps) {
+        if (kbps >= 1000) return (kbps / 1000).toFixed(2) + " Mb/s";
+        return kbps.toFixed(1) + " kb/s";
+      }
+
+      function formatStorage(mb) {
+        if (mb >= 1000) return (mb / 1000).toFixed(2) + " GB/day";
+        return mb.toFixed(1) + " MB/day";
+      }
+
+      function recalc() {
+        state.devices = Number(ctrlDevices.value);
+        state.ifaces = Number(ctrlIfaces.value);
+        state.chars = Number(ctrlChars.value);
+        state.dataBytes = Number(ctrlData.value);
+        state.overheadBytes = Number(ctrlOverhead.value);
+        state.intervalSec = Number(ctrlInterval.value);
+        state.lanKbps = Number(ctrlLan.value);
+
+        valDevices.textContent = String(state.devices);
+        valIfaces.textContent = String(state.ifaces);
+        valChars.textContent = String(state.chars);
+        valData.textContent = state.dataBytes + " B";
+        valOverhead.textContent = state.overheadBytes + " B";
+        valInterval.textContent = state.intervalSec + " s";
+        valLan.textContent = (state.lanKbps / 1000) + " Mb/s";
+
+        const totalChars = state.devices * state.ifaces * state.chars;
+        const sessionBytes = totalChars * (state.dataBytes + state.overheadBytes);
+        const sessionKB = sessionBytes / 1000;
+        const sessionKb = sessionKB * 8;
+        const sessionMb = sessionKb / 1000;
+        const rateKbps = sessionKb / state.intervalSec;
+        const pctLan = (rateKbps / state.lanKbps) * 100;
+        const intervalsPerHour = 3600 / state.intervalSec;
+        const dailyMb = sessionMb * intervalsPerHour * 24;
+        const dailyGb = dailyMb / 1000;
+        const dailyStoreBytes = totalChars * state.dataBytes * intervalsPerHour * 24;
+        const dailyStoreMB = dailyStoreBytes / 1000000;
+
+        state.totalChars = totalChars;
+        state.sessionKB = sessionKB;
+        state.sessionMb = sessionMb;
+        state.rateKbps = rateKbps;
+        state.pctLan = pctLan;
+        state.dailyGb = dailyGb;
+        state.dailyStoreMB = dailyStoreMB;
+
+        outChars.textContent = totalChars.toLocaleString();
+        outSession.textContent = sessionKB.toFixed(1) + " KB (" + sessionMb.toFixed(2) + " Mb)";
+        outRate.textContent = formatRate(rateKbps) + " (" + pctLan.toFixed(2) + "%)";
+        outDailyNet.textContent = dailyGb.toFixed(2) + " Gb/day";
+        outDailyStore.textContent = formatStorage(dailyStoreMB);
+
+        outStatusCard.classList.remove("is-good", "is-warn", "is-danger", "is-light");
+        if (pctLan > 10) {
+          state.statusKind = "danger";
+          outStatusCard.classList.add("is-danger");
+          outStatus.textContent = "Above 10%: Reduce Traffic!";
+        } else if (pctLan > 5) {
+          state.statusKind = "warn";
+          outStatusCard.classList.add("is-warn");
+          outStatus.textContent = "5%-10%: Caution Zone";
+        } else if (pctLan >= 2) {
+          state.statusKind = "good";
+          outStatusCard.classList.add("is-good");
+          outStatus.textContent = "Inside 2%-5% Target";
+        } else {
+          state.statusKind = "light";
+          outStatusCard.classList.add("is-light");
+          outStatus.textContent = "Below 2% (Light Load)";
+        }
+      }
+
+      function drawRoundedRect(x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+      }
+
+      function render(now) {
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+
+        const isHidden = Boolean(simBox.closest("[hidden]"));
+        if (!isHidden) {
+          // Spawn visual poll bursts proportional to frequency
+          const spawnRate = Math.max(0.45, Math.min(7.5, 6 / state.intervalSec + state.devices / 120));
+          spawnAccum += dt * spawnRate;
+          while (spawnAccum >= 1) {
+            spawnAccum -= 1;
+            const sizeScale = Math.max(6, Math.min(18, 6 + Math.log10(Math.max(10, state.sessionKB)) * 3.5));
+            packets.push({
+              x: 184,
+              y: 56 + (Math.random() * 24 - 12),
+              speed: 175 + Math.random() * 45,
+              size: sizeScale,
+              overheadFrac: state.overheadBytes / (state.dataBytes + state.overheadBytes)
+            });
+          }
+
+          for (let i = packets.length - 1; i >= 0; i--) {
+            packets[i].x += packets[i].speed * dt;
+            if (packets[i].x > 626) packets.splice(i, 1);
+          }
+
+          // Clear canvas
+          ctx.fillStyle = "#18191c";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          // Top flow diagram: Managed Devices -> LAN Link -> EMS Collector
+          drawRoundedRect(24, 24, 156, 66, 8);
+          ctx.fillStyle = "#202124";
+          ctx.fill();
+          ctx.strokeStyle = "#86a4c4";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.fillStyle = "#e2e0d8";
+          ctx.font = "700 13px Inter, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("Managed Devices", 102, 49);
+          ctx.fillStyle = "#86a4c4";
+          ctx.font = "600 11px ui-monospace, monospace";
+          ctx.fillText(state.devices + " dev x " + state.ifaces + " if", 102, 70);
+
+          // LAN Pipe
+          drawRoundedRect(184, 34, 452, 46, 8);
+          ctx.fillStyle = "#141517";
+          ctx.fill();
+          ctx.strokeStyle = state.statusKind === "danger" ? "#e5836e" : state.statusKind === "warn" ? "#dca54c" : "#3c4043";
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+
+          ctx.fillStyle = "#8e8a82";
+          ctx.font = "600 10px ui-monospace, monospace";
+          ctx.textAlign = "center";
+          ctx.fillText("LAN Link (" + (state.lanKbps / 1000) + " Mb/s)  |  Poll every " + state.intervalSec + " s", 410, 27);
+
+          // Animated packets (cobalt = raw data, amber = protocol overhead)
+          for (const p of packets) {
+            const w = p.size * 1.9;
+            const h = 11;
+            const ohW = w * p.overheadFrac;
+            const dataW = w - ohW;
+            ctx.fillStyle = "#dca54c";
+            ctx.fillRect(p.x, p.y - h / 2, ohW, h);
+            ctx.fillStyle = "#86b392";
+            ctx.fillRect(p.x + ohW, p.y - h / 2, dataW, h);
+          }
+
+          // EMS Collector box
+          drawRoundedRect(640, 24, 156, 66, 8);
+          ctx.fillStyle = "#202124";
+          ctx.fill();
+          ctx.strokeStyle = "#86b392";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.fillStyle = "#e2e0d8";
+          ctx.font = "700 13px Inter, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("EMS Collector", 718, 49);
+          ctx.fillStyle = "#86b392";
+          ctx.font = "600 11px ui-monospace, monospace";
+          ctx.fillText("Stores raw data", 718, 70);
+
+          // Packet legend
+          ctx.fillStyle = "#dca54c";
+          ctx.fillRect(264, 90, 12, 8);
+          ctx.fillStyle = "#b8b4ac";
+          ctx.font = "600 11px Inter, sans-serif";
+          ctx.textAlign = "left";
+          ctx.fillText("Protocol Overhead (" + state.overheadBytes + " B, wire only)", 282, 98);
+
+          ctx.fillStyle = "#86b392";
+          ctx.fillRect(508, 90, 12, 8);
+          ctx.fillStyle = "#b8b4ac";
+          ctx.fillText("Raw Data (" + state.dataBytes + " B, stored)", 526, 98);
+
+          // Capacity Gauge Bar (0% to 15% visual scale)
+          const gx = 36;
+          const gy = 140;
+          const gw = 748;
+          const gh = 32;
+          const maxScale = 15;
+          const xForPct = (pct) => gx + (Math.min(maxScale, Math.max(0, pct)) / maxScale) * gw;
+
+          ctx.fillStyle = "#e2e0d8";
+          ctx.font = "700 12px Inter, sans-serif";
+          ctx.textAlign = "left";
+          ctx.fillText("LAN Capacity Consumed by NM Traffic (Scale: 0% to 15%+)", gx, gy - 10);
+
+          // Bar background
+          drawRoundedRect(gx, gy, gw, gh, 6);
+          ctx.fillStyle = "#202124";
+          ctx.fill();
+          ctx.strokeStyle = "#3c4043";
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+
+          // Shaded 2% to 5% Target Band (sage)
+          const x2 = xForPct(2);
+          const x5 = xForPct(5);
+          const x10 = xForPct(10);
+          ctx.fillStyle = "rgba(134, 179, 146, 0.22)";
+          ctx.fillRect(x2, gy + 1, x5 - x2, gh - 2);
+
+          // Shaded >10% Danger Zone (coral)
+          ctx.fillStyle = "rgba(229, 131, 110, 0.20)";
+          ctx.fillRect(x10, gy + 1, gx + gw - x10 - 1, gh - 2);
+
+          // Active utilization fill bar
+          const fillW = Math.max(4, xForPct(state.pctLan) - gx);
+          ctx.fillStyle =
+            state.statusKind === "danger"
+              ? "#e5836e"
+              : state.statusKind === "warn"
+              ? "#dca54c"
+              : state.statusKind === "good"
+              ? "#86b392"
+              : "#86a4c4";
+          drawRoundedRect(gx + 1, gy + 6, Math.min(gw - 2, fillW), gh - 12, 4);
+          ctx.fill();
+
+          // Threshold vertical markers
+          ctx.strokeStyle = "#86b392";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(x2, gy - 3);
+          ctx.lineTo(x2, gy + gh + 3);
+          ctx.moveTo(x5, gy - 3);
+          ctx.lineTo(x5, gy + gh + 3);
+          ctx.stroke();
+
+          ctx.strokeStyle = "#e5836e";
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(x10, gy - 5);
+          ctx.lineTo(x10, gy + gh + 5);
+          ctx.stroke();
+
+          // Scale labels below bar
+          ctx.font = "600 11px ui-monospace, monospace";
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#8e8a82";
+          ctx.fillText("0%", gx, gy + gh + 18);
+          ctx.fillStyle = "#86b392";
+          ctx.fillText("2% (" + formatRate(state.lanKbps * 0.02) + ")", x2, gy + gh + 18);
+          ctx.fillText("5% (" + formatRate(state.lanKbps * 0.05) + ")", x5, gy + gh + 18);
+          ctx.fillStyle = "#e5836e";
+          ctx.fillText("10% Ceiling (" + formatRate(state.lanKbps * 0.1) + ")", x10, gy + gh + 18);
+          ctx.fillStyle = "#8e8a82";
+          ctx.fillText("15%+", gx + gw - 14, gy + gh + 18);
+
+          // Live readout pill on top right of gauge
+          ctx.textAlign = "right";
+          ctx.font = "700 12px ui-monospace, monospace";
+          ctx.fillStyle =
+            state.statusKind === "danger"
+              ? "#e5836e"
+              : state.statusKind === "warn"
+              ? "#dca54c"
+              : state.statusKind === "good"
+              ? "#86b392"
+              : "#86a4c4";
+          ctx.fillText("Current: " + state.pctLan.toFixed(2) + "% (" + formatRate(state.rateKbps) + ")", gx + gw, gy - 10);
+        }
+        requestAnimationFrame(render);
+      }
+
+      [ctrlDevices, ctrlIfaces, ctrlChars, ctrlData, ctrlOverhead, ctrlInterval, ctrlLan].forEach((el) => {
+        el.addEventListener("input", recalc);
+        el.addEventListener("change", recalc);
+      });
+
+      resetBtn.addEventListener("click", () => {
+        ctrlDevices.value = "100";
+        ctrlIfaces.value = "4";
+        ctrlChars.value = "8";
+        ctrlData.value = "8";
+        ctrlOverhead.value = "60";
+        ctrlInterval.value = "5";
+        ctrlLan.value = "10000";
+        recalc();
+      });
+
+      recalc();
+      requestAnimationFrame(render);
+    })();
+  </script>
+</body>
+</html>
