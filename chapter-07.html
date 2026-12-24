@@ -43,7 +43,7 @@
     <header class="chapter-header">
       <div class="chapter-eyebrow">
         <span class="tag tag-cobalt">Chapter 7</span>
-        <span class="tag">~51 min study</span>
+        <span class="tag">~54 min study</span>
       </div>
       <h1>Network Management Architecture</h1>
       <p class="chapter-overview">Learn how networks are monitored, configured, and kept dependable through management layers, SNMP and CMIP protocols, FCAPS domains, and topology models, including full Exam Exercise 1 monitoring traffic and LAN scaling calculations.</p>
@@ -101,43 +101,48 @@
 
       <figure class="block-b-figure">
         <div class="block-b-head">
-          <h3 class="block-b-title">Five-Layer Network Management Hierarchy (Most Abstract to Most Concrete)</h3>
+          <h3 class="block-b-title">Five-Layer Network Management Hierarchy (Campus Network Upgrade Example)</h3>
         </div>
         <div class="block-b-canvas">
-          <svg viewBox="0 0 880 350" role="img" aria-label="Five-layer Network Management hierarchy pyramid from Business Management at the top to Network-Element Management at the bottom">
-            <rect width="880" height="350" rx="8" fill="#141517" />
+          <svg viewBox="0 0 920 436" role="img" aria-label="Five-layer Network Management hierarchy pyramid from Business Management at the top to Network-Element Management at the bottom, pairing each layer role with its Campus Network Upgrade action">
+            <rect width="920" height="436" rx="8" fill="#141517" />
 
             <!-- Left Axis Indicator -->
-            <line x1="62" y1="36" x2="62" y2="314" stroke="#3c4043" stroke-width="2" />
-            <polygon points="62,24 55,38 69,38" fill="#dca54c" />
-            <polygon points="62,326 55,312 69,312" fill="#86b392" />
-            <text x="62" y="18" text-anchor="middle" fill="#dca54c" font-family="Inter, sans-serif" font-size="11" font-weight="700">MOST ABSTRACT</text>
-            <text x="62" y="343" text-anchor="middle" fill="#86b392" font-family="Inter, sans-serif" font-size="11" font-weight="700">MOST CONCRETE</text>
+            <line x1="66" y1="38" x2="66" y2="398" stroke="#3c4043" stroke-width="2" />
+            <polygon points="66,26 59,40 73,40" fill="#dca54c" />
+            <polygon points="66,410 59,396 73,396" fill="#86b392" />
+            <text x="66" y="20" text-anchor="middle" fill="#dca54c" font-family="Inter, sans-serif" font-size="10.5" font-weight="700">MOST ABSTRACT</text>
+            <text x="66" y="426" text-anchor="middle" fill="#86b392" font-family="Inter, sans-serif" font-size="10.5" font-weight="700">MOST CONCRETE</text>
 
             <!-- Tier 1: Business Management -->
-            <rect x="270" y="24" width="380" height="52" rx="8" fill="#202124" stroke="#dca54c" stroke-width="2" />
-            <text x="460" y="45" text-anchor="middle" fill="#dca54c" font-family="Inter, sans-serif" font-size="14" font-weight="700">1. Business Management</text>
-            <text x="460" y="64" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="12">Budgets, resources, planning, and agreements</text>
+            <rect x="280" y="26" width="450" height="68" rx="8" fill="#202124" stroke="#dca54c" stroke-width="2" />
+            <text x="505" y="46" text-anchor="middle" fill="#dca54c" font-family="Inter, sans-serif" font-size="13.5" font-weight="700">1. Business Management</text>
+            <text x="505" y="64" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11.5">Budgets, resources, planning, and formal agreements</text>
+            <text x="505" y="82" text-anchor="middle" fill="#86b392" font-family="Inter, sans-serif" font-size="11">Campus Upgrade: Yearly IT budget &amp; ISP contract</text>
 
             <!-- Tier 2: Service Management -->
-            <rect x="230" y="86" width="460" height="52" rx="8" fill="#202124" stroke="#e5836e" stroke-width="2" />
-            <text x="460" y="107" text-anchor="middle" fill="#e5836e" font-family="Inter, sans-serif" font-size="14" font-weight="700">2. Service Management</text>
-            <text x="460" y="126" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="12">Delivering services: access bandwidth, data storage, applications</text>
+            <rect x="242" y="106" width="526" height="68" rx="8" fill="#202124" stroke="#e5836e" stroke-width="2" />
+            <text x="505" y="126" text-anchor="middle" fill="#e5836e" font-family="Inter, sans-serif" font-size="13.5" font-weight="700">2. Service Management</text>
+            <text x="505" y="144" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11.5">Delivering services: access bandwidth, data storage, applications</text>
+            <text x="505" y="162" text-anchor="middle" fill="#86b392" font-family="Inter, sans-serif" font-size="11">Campus Upgrade: Higher bandwidth, student storage &amp; portal access</text>
 
             <!-- Tier 3: Network Management -->
-            <rect x="190" y="148" width="540" height="52" rx="8" fill="#202124" stroke="#86a4c4" stroke-width="2" />
-            <text x="460" y="169" text-anchor="middle" fill="#86a4c4" font-family="Inter, sans-serif" font-size="14" font-weight="700">3. Network Management</text>
-            <text x="460" y="188" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="12">Managing all devices together across the entire network</text>
+            <rect x="204" y="186" width="602" height="68" rx="8" fill="#202124" stroke="#86a4c4" stroke-width="2" />
+            <text x="505" y="206" text-anchor="middle" fill="#86a4c4" font-family="Inter, sans-serif" font-size="13.5" font-weight="700">3. Network Management</text>
+            <text x="505" y="224" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11.5">Coordinating all devices together across the entire network</text>
+            <text x="505" y="242" text-anchor="middle" fill="#86b392" font-family="Inter, sans-serif" font-size="11">Campus Upgrade: Routing health &amp; backbone capacity across every building</text>
 
             <!-- Tier 4: Element Management -->
-            <rect x="150" y="210" width="620" height="52" rx="8" fill="#202124" stroke="#74b0a8" stroke-width="2" />
-            <text x="460" y="231" text-anchor="middle" fill="#74b0a8" font-family="Inter, sans-serif" font-size="14" font-weight="700">4. Element Management</text>
-            <text x="460" y="250" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="12">Managing a group of similar devices (e.g., access routers, subscriber systems)</text>
+            <rect x="166" y="266" width="678" height="68" rx="8" fill="#202124" stroke="#74b0a8" stroke-width="2" />
+            <text x="505" y="286" text-anchor="middle" fill="#74b0a8" font-family="Inter, sans-serif" font-size="13.5" font-weight="700">4. Element Management</text>
+            <text x="505" y="304" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11.5">Managing a group of similar devices (e.g., access routers, subscriber systems)</text>
+            <text x="505" y="322" text-anchor="middle" fill="#86b392" font-family="Inter, sans-serif" font-size="11">Campus Upgrade: Updating policies across all 24 campus access routers at once</text>
 
             <!-- Tier 5: Network-Element Management -->
-            <rect x="110" y="272" width="700" height="52" rx="8" fill="#202124" stroke="#86b392" stroke-width="2" />
-            <text x="460" y="293" text-anchor="middle" fill="#86b392" font-family="Inter, sans-serif" font-size="14" font-weight="700">5. Network-Element Management</text>
-            <text x="460" y="312" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="12">Managing a single individual device (e.g., one router, switch, or hub)</text>
+            <rect x="128" y="346" width="754" height="68" rx="8" fill="#202124" stroke="#86b392" stroke-width="2" />
+            <text x="505" y="366" text-anchor="middle" fill="#86b392" font-family="Inter, sans-serif" font-size="13.5" font-weight="700">5. Network-Element Management</text>
+            <text x="505" y="384" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11.5">Managing a single individual device (e.g., one router, switch, or hub)</text>
+            <text x="505" y="402" text-anchor="middle" fill="#86b392" font-family="Inter, sans-serif" font-size="11">Campus Upgrade: Adjusting port &amp; buffer settings on one switch in Building B</text>
           </svg>
         </div>
       </figure>
@@ -167,79 +172,74 @@
 
       <figure class="block-b-figure">
         <div class="block-b-head">
-          <h3 class="block-b-title">Measurable Network Device Characteristics Across Three Scopes</h3>
+          <h3 class="block-b-title">Measurable Device Characteristics Across Three Scopes (One Live Video Call)</h3>
         </div>
         <div class="block-b-canvas">
-          <svg viewBox="0 0 920 300" role="img" aria-label="Network path from source host through switch, router, two network clouds, router, switch to destination host, showing End-to-End, Per-Link/Per-Network, and Per-Element scopes">
-            <rect width="920" height="300" rx="8" fill="#141517" />
+          <svg viewBox="0 0 946 315" role="img" aria-label="Live video call path from Caller Laptop through Switch, Edge Router, two intermediate Network clouds, Router, and Switch to Receiver Laptop, showing End-to-End, Per-Link/Per-Network, and Per-Element scopes">
+            <rect width="946" height="315" rx="8" fill="#141517" />
 
             <!-- End-to-End Top Bracket (Sage) -->
-            <path d="M 55 72 L 55 48 L 865 48 L 865 72" fill="none" stroke="#86b392" stroke-width="2.5" />
-            <rect x="275" y="16" width="370" height="44" rx="6" fill="#202124" stroke="#86b392" stroke-width="1.5" />
-            <text x="460" y="35" text-anchor="middle" fill="#86b392" font-family="Inter, sans-serif" font-size="13" font-weight="700">End-to-End Scope (Host to Host)</text>
-            <text x="460" y="51" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11">Availability, capacity, jitter, network utilization</text>
+            <path d="M 72 90 L 72 48 L 874 48 L 874 90" fill="none" stroke="#86b392" stroke-width="2.5" />
+            <rect x="248" y="14" width="450" height="48" rx="6" fill="#202124" stroke="#86b392" stroke-width="1.5" />
+            <text x="473" y="34" text-anchor="middle" fill="#86b392" font-family="Inter, sans-serif" font-size="12.5" font-weight="700">End-to-End Scope (Live Video Call Path)</text>
+            <text x="473" y="52" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11">Availability, capacity, jitter, overall network utilization</text>
 
-            <!-- Connecting Links -->
-            <line x1="88" y1="138" x2="138" y2="138" stroke="#86a4c4" stroke-width="3" />
-            <line x1="214" y1="138" x2="258" y2="138" stroke="#86a4c4" stroke-width="3" />
-            <line x1="334" y1="138" x2="372" y2="138" stroke="#86a4c4" stroke-width="3" />
-            <line x1="454" y1="138" x2="486" y2="138" stroke="#86a4c4" stroke-width="3" />
-            <line x1="568" y1="138" x2="606" y2="138" stroke="#86a4c4" stroke-width="3" />
-            <line x1="682" y1="138" x2="726" y2="138" stroke="#86a4c4" stroke-width="3" />
-            <line x1="802" y1="138" x2="832" y2="138" stroke="#86a4c4" stroke-width="3" />
+            <!-- Connecting Links (drawn before nodes) -->
+            <line x1="128" y1="139" x2="154" y2="139" stroke="#86a4c4" stroke-width="3" />
+            <line x1="222" y1="139" x2="248" y2="139" stroke="#86a4c4" stroke-width="3" />
+            <line x1="332" y1="139" x2="370" y2="139" stroke="#86a4c4" stroke-width="3" />
+            <line x1="458" y1="139" x2="488" y2="139" stroke="#86a4c4" stroke-width="3" />
+            <line x1="576" y1="139" x2="614" y2="139" stroke="#86a4c4" stroke-width="3" />
+            <line x1="698" y1="139" x2="724" y2="139" stroke="#86a4c4" stroke-width="3" />
+            <line x1="792" y1="139" x2="818" y2="139" stroke="#86a4c4" stroke-width="3" />
+
+            <!-- Bottom Callout Connector Lines (drawn before boxes) -->
+            <line x1="188" y1="164" x2="188" y2="214" stroke="#dca54c" stroke-width="2" stroke-dasharray="4 3" />
+            <line x1="290" y1="164" x2="290" y2="214" stroke="#dca54c" stroke-width="2" stroke-dasharray="4 3" />
+            <path d="M 346 178 L 346 196 L 594 196 L 594 178" fill="none" stroke="#86a4c4" stroke-width="2" />
+            <line x1="540" y1="196" x2="540" y2="214" stroke="#86a4c4" stroke-width="2" />
 
             <!-- Nodes -->
-            <!-- Source Host -->
-            <rect x="22" y="114" width="66" height="48" rx="6" fill="#202124" stroke="#e2e0d8" stroke-width="1.5" />
-            <text x="55" y="135" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="12" font-weight="700">Host A</text>
-            <text x="55" y="151" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">NIC</text>
+            <rect x="16" y="114" width="112" height="50" rx="6" fill="#202124" stroke="#e2e0d8" stroke-width="1.5" />
+            <text x="72" y="136" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">Caller Laptop</text>
+            <text x="72" y="153" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">NIC</text>
 
-            <!-- Switch 1 -->
-            <rect x="138" y="114" width="76" height="48" rx="6" fill="#202124" stroke="#dca54c" stroke-width="2" />
-            <text x="176" y="142" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="12" font-weight="700">Switch</text>
+            <rect x="154" y="114" width="68" height="50" rx="6" fill="#202124" stroke="#dca54c" stroke-width="2" />
+            <text x="188" y="143" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">Switch</text>
 
-            <!-- Router 1 -->
-            <rect x="258" y="114" width="76" height="48" rx="6" fill="#202124" stroke="#dca54c" stroke-width="2" />
-            <text x="296" y="142" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="12" font-weight="700">Router 1</text>
+            <rect x="248" y="114" width="84" height="50" rx="6" fill="#202124" stroke="#dca54c" stroke-width="2" />
+            <text x="290" y="136" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">Edge</text>
+            <text x="290" y="152" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">Router</text>
 
-            <!-- Network Cloud 1 -->
-            <rect x="372" y="110" width="82" height="56" rx="22" fill="#292a2d" stroke="#86a4c4" stroke-width="2" />
-            <text x="413" y="135" text-anchor="middle" fill="#86a4c4" font-family="Inter, sans-serif" font-size="11" font-weight="700">Network</text>
-            <text x="413" y="150" text-anchor="middle" fill="#86a4c4" font-family="Inter, sans-serif" font-size="11" font-weight="700">Cloud 1</text>
+            <rect x="370" y="110" width="88" height="58" rx="22" fill="#292a2d" stroke="#86a4c4" stroke-width="2" />
+            <text x="414" y="136" text-anchor="middle" fill="#86a4c4" font-family="Inter, sans-serif" font-size="11" font-weight="700">Network</text>
+            <text x="414" y="152" text-anchor="middle" fill="#86a4c4" font-family="Inter, sans-serif" font-size="10.5">(ISP Cloud)</text>
 
-            <!-- Network Cloud 2 -->
-            <rect x="486" y="110" width="82" height="56" rx="22" fill="#292a2d" stroke="#86a4c4" stroke-width="2" />
-            <text x="527" y="135" text-anchor="middle" fill="#86a4c4" font-family="Inter, sans-serif" font-size="11" font-weight="700">Network</text>
-            <text x="527" y="150" text-anchor="middle" fill="#86a4c4" font-family="Inter, sans-serif" font-size="11" font-weight="700">Cloud 2</text>
+            <rect x="488" y="110" width="88" height="58" rx="22" fill="#292a2d" stroke="#86a4c4" stroke-width="2" />
+            <text x="532" y="136" text-anchor="middle" fill="#86a4c4" font-family="Inter, sans-serif" font-size="11" font-weight="700">Network</text>
+            <text x="532" y="152" text-anchor="middle" fill="#86a4c4" font-family="Inter, sans-serif" font-size="10.5">(Cloud 2)</text>
 
-            <!-- Router 2 -->
-            <rect x="606" y="114" width="76" height="48" rx="6" fill="#202124" stroke="#dca54c" stroke-width="2" />
-            <text x="644" y="142" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="12" font-weight="700">Router 2</text>
+            <rect x="614" y="114" width="84" height="50" rx="6" fill="#202124" stroke="#dca54c" stroke-width="2" />
+            <text x="656" y="143" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">Router</text>
 
-            <!-- Switch 2 -->
-            <rect x="726" y="114" width="76" height="48" rx="6" fill="#202124" stroke="#dca54c" stroke-width="2" />
-            <text x="764" y="142" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="12" font-weight="700">Switch</text>
+            <rect x="724" y="114" width="68" height="50" rx="6" fill="#202124" stroke="#dca54c" stroke-width="2" />
+            <text x="758" y="143" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">Switch</text>
 
-            <!-- Destination Host -->
-            <rect x="832" y="114" width="66" height="48" rx="6" fill="#202124" stroke="#e2e0d8" stroke-width="1.5" />
-            <text x="865" y="135" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="12" font-weight="700">Host B</text>
-            <text x="865" y="151" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">NIC</text>
+            <rect x="818" y="114" width="112" height="50" rx="6" fill="#202124" stroke="#e2e0d8" stroke-width="1.5" />
+            <text x="874" y="136" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">Receiver Laptop</text>
+            <text x="874" y="153" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">NIC</text>
 
             <!-- Per-Element Bottom Callout (Amber) -->
-            <line x1="296" y1="166" x2="296" y2="210" stroke="#dca54c" stroke-width="2" stroke-dasharray="4 3" />
-            <line x1="176" y1="166" x2="176" y2="210" stroke="#dca54c" stroke-width="2" stroke-dasharray="4 3" />
-            <rect x="64" y="210" width="310" height="68" rx="8" fill="#202124" stroke="#dca54c" stroke-width="1.5" />
-            <text x="219" y="232" text-anchor="middle" fill="#dca54c" font-family="Inter, sans-serif" font-size="13" font-weight="700">Per-Element Scope</text>
-            <text x="219" y="250" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11">Single router, switch, hub, or host</text>
-            <text x="219" y="266" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="11">IP forwarding rates, router buffer utilization</text>
+            <rect x="44" y="214" width="382" height="78" rx="8" fill="#202124" stroke="#dca54c" stroke-width="1.5" />
+            <text x="235" y="236" text-anchor="middle" fill="#dca54c" font-family="Inter, sans-serif" font-size="13" font-weight="700">Per-Element Scope</text>
+            <text x="235" y="256" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11">Office edge router, switch, hub, or host</text>
+            <text x="235" y="275" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="11">IP forwarding rate, router buffer utilization</text>
 
             <!-- Per-Link / Per-Network Bottom Callout (Cobalt) -->
-            <path d="M 354 176 L 354 192 L 586 192 L 586 176" fill="none" stroke="#86a4c4" stroke-width="2" />
-            <line x1="470" y1="192" x2="470" y2="210" stroke="#86a4c4" stroke-width="2" />
-            <rect x="440" y="210" width="380" height="68" rx="8" fill="#202124" stroke="#86a4c4" stroke-width="1.5" />
-            <text x="630" y="232" text-anchor="middle" fill="#86a4c4" font-family="Inter, sans-serif" font-size="13" font-weight="700">Per-Link / Per-Network Scope</text>
-            <text x="630" y="250" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11">Individual links and intermediate network clouds</text>
-            <text x="630" y="266" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="11">Propagation delay, link utilization</text>
+            <rect x="456" y="214" width="446" height="78" rx="8" fill="#202124" stroke="#86a4c4" stroke-width="1.5" />
+            <text x="679" y="236" text-anchor="middle" fill="#86a4c4" font-family="Inter, sans-serif" font-size="13" font-weight="700">Per-Link / Per-Network Scope</text>
+            <text x="679" y="256" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11">Fiber link and intermediate ISP network clouds</text>
+            <text x="679" y="275" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="11">Propagation delay, link utilization</text>
           </svg>
         </div>
       </figure>
@@ -342,17 +342,27 @@
 
       <figure class="block-b-figure">
         <div class="block-b-head">
-          <h3 class="block-b-title">The Four SNMP Commands (Direction and Role)</h3>
+          <h3 class="block-b-title">The Four SNMP Commands (Overheating Switch Workflow)</h3>
         </div>
         <div class="block-b-canvas">
           <div class="anatomy-scroll">
             <div class="anatomy-grid">
+              <div class="anatomy-col" data-accent="coral">
+                <div class="anatomy-token">trap</div>
+                <div class="anatomy-stem"></div>
+                <div class="anatomy-card">
+                  <strong>Agent &rarr; Manager</strong>
+                  <span>Sends an immediate, unsolicited alert when a special event or threshold crossing happens.</span>
+                  <div style="margin-top:0.45rem;padding-top:0.4rem;border-top:1px solid var(--border);color:var(--text-muted);"><span style="color:var(--sage);font-weight:650;">Overheating switch:</span> Agent alerts the console the moment temperature crosses its safety limit.</div>
+                </div>
+              </div>
               <div class="anatomy-col" data-accent="cobalt">
                 <div class="anatomy-token">get</div>
                 <div class="anatomy-stem"></div>
                 <div class="anatomy-card">
                   <strong>Manager &rarr; Agent</strong>
                   <span>Retrieves the current value of one specific MIB parameter from a managed device.</span>
+                  <div style="margin-top:0.45rem;padding-top:0.4rem;border-top:1px solid var(--border);color:var(--text-muted);"><span style="color:var(--sage);font-weight:650;">Overheating switch:</span> Manager queries exact <code>ifOutErrors</code> on the affected uplink port.</div>
                 </div>
               </div>
               <div class="anatomy-col" data-accent="teal">
@@ -360,7 +370,8 @@
                 <div class="anatomy-stem"></div>
                 <div class="anatomy-card">
                   <strong>Manager &rarr; Agent</strong>
-                  <span>Retrieves the value of the next parameter in a MIB list or table without knowing its exact name in advance.</span>
+                  <span>Steps to the next parameter in a MIB list or table without knowing its exact name beforehand.</span>
+                  <div style="margin-top:0.45rem;padding-top:0.4rem;border-top:1px solid var(--border);color:var(--text-muted);"><span style="color:var(--sage);font-weight:650;">Overheating switch:</span> Manager walks the switch interface table row by row to inspect neighboring ports.</div>
                 </div>
               </div>
               <div class="anatomy-col" data-accent="amber">
@@ -368,15 +379,8 @@
                 <div class="anatomy-stem"></div>
                 <div class="anatomy-card">
                   <strong>Manager &rarr; Agent</strong>
-                  <span>Modifies a parameter value on a managed device to change its configuration remotely.</span>
-                </div>
-              </div>
-              <div class="anatomy-col" data-accent="coral">
-                <div class="anatomy-token">trap</div>
-                <div class="anatomy-stem"></div>
-                <div class="anatomy-card">
-                  <strong>Agent &rarr; Manager</strong>
-                  <span>Sends an unsolicited alert immediately when a special event happens, such as crossing a threshold.</span>
+                  <span>Modifies a parameter value on a managed device to update its configuration remotely.</span>
+                  <div style="margin-top:0.45rem;padding-top:0.4rem;border-top:1px solid var(--border);color:var(--text-muted);"><span style="color:var(--sage);font-weight:650;">Overheating switch:</span> Manager remotely shuts down the failing port to protect the network.</div>
                 </div>
               </div>
             </div>
@@ -603,32 +607,30 @@
 
       <figure class="block-b-figure">
         <div class="block-b-head">
-          <h3 class="block-b-title">Monitoring Process Pipeline and Multi-Week Trend Analysis</h3>
+          <h3 class="block-b-title">Monitoring Pipeline, Trend Analysis, and 4-Stage Troubleshooting Cycle</h3>
         </div>
         <div class="block-b-canvas">
-          <svg viewBox="0 0 920 250" role="img" aria-label="Left panel shows the four-element Monitoring Process pipeline from Collection to Processing to Display and Storage; right panel shows long-interval multi-week trend analysis curves for Availability, Delay, and Percent Utilization">
-            <rect width="920" height="250" rx="8" fill="#141517" />
+          <svg viewBox="0 0 920 386" role="img" aria-label="Top left shows the four-element Monitoring Process pipeline; top right shows long-interval multi-week trend analysis curves for Availability, Delay, and Percent Utilization; bottom panel traces the 4-stage Troubleshooting Cycle on One Failing Branch Link">
+            <rect width="920" height="386" rx="8" fill="#141517" />
 
-            <!-- Left Panel: Monitoring Pipeline -->
+            <!-- Top Left Panel: Monitoring Pipeline -->
             <rect x="14" y="14" width="440" height="222" rx="8" fill="#202124" stroke="#303236" stroke-width="1.5" />
             <text x="234" y="38" text-anchor="middle" fill="#dca54c" font-family="Inter, sans-serif" font-size="13" font-weight="700">4-Element Monitoring Process</text>
+
+            <line x1="142" y1="125" x2="170" y2="125" stroke="#b8b4ac" stroke-width="2" />
+            <polygon points="174,125 166,120 166,130" fill="#b8b4ac" />
+            <path d="M 286 116 L 306 116 L 306 86 L 320 86" fill="none" stroke="#b8b4ac" stroke-width="2" />
+            <polygon points="324,86 316,81 316,91" fill="#b8b4ac" />
+            <path d="M 286 134 L 306 134 L 306 168 L 320 168" fill="none" stroke="#b8b4ac" stroke-width="2" />
+            <polygon points="324,168 316,163 316,173" fill="#b8b4ac" />
 
             <rect x="30" y="96" width="112" height="58" rx="7" fill="#292a2d" stroke="#86a4c4" stroke-width="1.8" />
             <text x="86" y="121" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11" font-weight="700">1. NM Data</text>
             <text x="86" y="137" text-anchor="middle" fill="#86a4c4" font-family="Inter, sans-serif" font-size="11" font-weight="700">Collection</text>
 
-            <line x1="142" y1="125" x2="170" y2="125" stroke="#b8b4ac" stroke-width="2" />
-            <polygon points="174,125 166,120 166,130" fill="#b8b4ac" />
-
             <rect x="174" y="96" width="112" height="58" rx="7" fill="#292a2d" stroke="#dca54c" stroke-width="1.8" />
             <text x="230" y="121" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11" font-weight="700">2. NM Data</text>
             <text x="230" y="137" text-anchor="middle" fill="#dca54c" font-family="Inter, sans-serif" font-size="11" font-weight="700">Processing</text>
-
-            <!-- Fork arrows -->
-            <path d="M 286 116 L 306 116 L 306 86 L 320 86" fill="none" stroke="#b8b4ac" stroke-width="2" />
-            <polygon points="324,86 316,81 316,91" fill="#b8b4ac" />
-            <path d="M 286 134 L 306 134 L 306 168 L 320 168" fill="none" stroke="#b8b4ac" stroke-width="2" />
-            <polygon points="324,168 316,163 316,173" fill="#b8b4ac" />
 
             <rect x="324" y="56" width="116" height="62" rx="7" fill="#292a2d" stroke="#86b392" stroke-width="1.8" />
             <text x="382" y="78" text-anchor="middle" fill="#86b392" font-family="Inter, sans-serif" font-size="11" font-weight="700">3. Data Display</text>
@@ -640,7 +642,7 @@
             <text x="382" y="175" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">Semi-permanent</text>
             <text x="382" y="189" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">or permanent</text>
 
-            <!-- Right Panel: Trend Analysis -->
+            <!-- Top Right Panel: Trend Analysis -->
             <rect x="468" y="14" width="438" height="222" rx="8" fill="#202124" stroke="#303236" stroke-width="1.5" />
             <text x="687" y="38" text-anchor="middle" fill="#86b392" font-family="Inter, sans-serif" font-size="13" font-weight="700">Trend Analysis (Long Intervals Over Weeks)</text>
 
@@ -665,6 +667,42 @@
             <text x="700" y="212" text-anchor="middle" fill="#8e8a82" font-family="ui-monospace, monospace" font-size="10">Wk 8</text>
             <text x="785" y="212" text-anchor="middle" fill="#8e8a82" font-family="ui-monospace, monospace" font-size="10">Wk 12</text>
             <text x="862" y="212" text-anchor="middle" fill="#8e8a82" font-family="ui-monospace, monospace" font-size="10">Wk 16</text>
+
+            <!-- Bottom Panel: 4-Stage Troubleshooting Cycle (One Failing Branch Link) -->
+            <rect x="14" y="248" width="892" height="124" rx="8" fill="#202124" stroke="#303236" stroke-width="1.5" />
+            <text x="460" y="271" text-anchor="middle" fill="#e5836e" font-family="Inter, sans-serif" font-size="13" font-weight="700">4-Stage Troubleshooting Cycle (One Failing Branch Link)</text>
+
+            <!-- Connectors drawn before stage boxes -->
+            <line x1="224" y1="321" x2="246" y2="321" stroke="#b8b4ac" stroke-width="2" />
+            <polygon points="252,321 244,316 244,326" fill="#b8b4ac" />
+            <line x1="446" y1="321" x2="468" y2="321" stroke="#b8b4ac" stroke-width="2" />
+            <polygon points="474,321 466,316 466,326" fill="#b8b4ac" />
+            <line x1="668" y1="321" x2="690" y2="321" stroke="#b8b4ac" stroke-width="2" />
+            <polygon points="696,321 688,316 688,326" fill="#b8b4ac" />
+
+            <!-- Stage 1 -->
+            <rect x="30" y="284" width="194" height="74" rx="7" fill="#292a2d" stroke="#e5836e" stroke-width="1.8" />
+            <text x="127" y="305" text-anchor="middle" fill="#e5836e" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">1. Notification</text>
+            <text x="127" y="324" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="10.5">Ping crosses 100 ms</text>
+            <text x="127" y="341" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10.5">and raises console alarm</text>
+
+            <!-- Stage 2 -->
+            <rect x="252" y="284" width="194" height="74" rx="7" fill="#292a2d" stroke="#dca54c" stroke-width="1.8" />
+            <text x="349" y="305" text-anchor="middle" fill="#dca54c" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">2. Isolation</text>
+            <text x="349" y="324" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="10.5">Run ping &amp; traceroute</text>
+            <text x="349" y="341" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10.5">to isolate branch router</text>
+
+            <!-- Stage 3 -->
+            <rect x="474" y="284" width="194" height="74" rx="7" fill="#292a2d" stroke="#86a4c4" stroke-width="1.8" />
+            <text x="571" y="305" text-anchor="middle" fill="#86a4c4" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">3. Identification</text>
+            <text x="571" y="324" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="10.5">Inspect tcpdump &amp; MIBs</text>
+            <text x="571" y="341" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10.5">to find bad port setting</text>
+
+            <!-- Stage 4 -->
+            <rect x="696" y="284" width="194" height="74" rx="7" fill="#292a2d" stroke="#86b392" stroke-width="1.8" />
+            <text x="793" y="305" text-anchor="middle" fill="#86b392" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">4. Resolution</text>
+            <text x="793" y="324" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="10.5">Pull backup config via FTP</text>
+            <text x="793" y="341" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10.5">&amp; verify branch link fix</text>
           </svg>
         </div>
       </figure>
@@ -700,7 +738,7 @@
 
       <figure class="block-b-figure">
         <div class="block-b-head">
-          <h3 class="block-b-title">The Four Configuration Mechanisms (Direct Access &amp; Remote Access)</h3>
+          <h3 class="block-b-title">The Four Configuration Mechanisms (Restoring the Failing Branch Router)</h3>
         </div>
         <div class="block-b-canvas">
           <div class="anatomy-scroll">
@@ -709,32 +747,36 @@
                 <div class="anatomy-token">SNMP set</div>
                 <div class="anatomy-stem"></div>
                 <div class="anatomy-card">
-                  <strong>Protocol Write Command</strong>
-                  <span>Modifies specific MIB parameters on managed devices via local or remote EMS.</span>
+                  <strong>Protocol Write (Direct or Remote EMS)</strong>
+                  <span>Modifies specific MIB parameters on managed hardware via SNMP commands.</span>
+                  <div style="margin-top:0.45rem;padding-top:0.4rem;border-top:1px solid var(--border);color:var(--text-muted);"><span style="color:var(--sage);font-weight:650;">Branch router fix:</span> Remote EMS writes the corrected port setting directly into the router MIB.</div>
                 </div>
               </div>
               <div class="anatomy-col" data-accent="cobalt">
                 <div class="anatomy-token">Telnet &amp; CLI</div>
                 <div class="anatomy-stem"></div>
                 <div class="anatomy-card">
-                  <strong>Command Line Interface</strong>
-                  <span>Lets administrators type configuration commands directly over network or direct access.</span>
+                  <strong>Command Line (Direct or Remote Access)</strong>
+                  <span>Opens a text session to type configuration commands into the device CLI.</span>
+                  <div style="margin-top:0.45rem;padding-top:0.4rem;border-top:1px solid var(--border);color:var(--text-muted);"><span style="color:var(--sage);font-weight:650;">Branch router fix:</span> Engineer logs in via Remote Access or local Direct Access to repair the bad port setting.</div>
                 </div>
               </div>
               <div class="anatomy-col" data-accent="sage">
                 <div class="anatomy-token">HTTP</div>
                 <div class="anatomy-stem"></div>
                 <div class="anatomy-card">
-                  <strong>Web Browser Interface</strong>
-                  <span>Configures device parameters through a graphical web interface hosted on the device.</span>
+                  <strong>Web Interface (Direct or Remote Access)</strong>
+                  <span>Configures device parameters through a browser page hosted over HTTP.</span>
+                  <div style="margin-top:0.45rem;padding-top:0.4rem;border-top:1px solid var(--border);color:var(--text-muted);"><span style="color:var(--sage);font-weight:650;">Branch router fix:</span> Staff update failing interface parameters from a local or remote EMS browser session.</div>
                 </div>
               </div>
               <div class="anatomy-col" data-accent="teal">
                 <div class="anatomy-token">FTP</div>
                 <div class="anatomy-stem"></div>
                 <div class="anatomy-card">
-                  <strong>Config File Download</strong>
-                  <span>Transfers complete configuration files from NM Data Storage onto target network devices.</span>
+                  <strong>Config Download (Direct or Remote EMS)</strong>
+                  <span>Transfers complete saved configuration files from NM Data Storage onto target hardware.</span>
+                  <div style="margin-top:0.45rem;padding-top:0.4rem;border-top:1px solid var(--border);color:var(--text-muted);"><span style="color:var(--sage);font-weight:650;">Branch router fix:</span> Engineer uses Remote Access to pull the verified backup config file onto the branch router.</div>
                 </div>
               </div>
             </div>
@@ -1026,7 +1068,7 @@ Daily = 0.3264 Mb * 360 * 24
 
       <figure class="block-b-figure">
         <div class="block-b-head">
-          <h3 class="block-b-title">The Five FCAPS Network Management Domains</h3>
+          <h3 class="block-b-title">The Five FCAPS Network Management Domains (Hospital Network Example)</h3>
         </div>
         <div class="block-b-canvas">
           <div class="anatomy-scroll">
@@ -1037,6 +1079,7 @@ Daily = 0.3264 Mb * 360 * 24
                 <div class="anatomy-card">
                   <strong>Events &amp; Recovery</strong>
                   <span>Handles events, alarms, problem isolation, identification, troubleshooting, and restoring service.</span>
+                  <div style="margin-top:0.45rem;padding-top:0.4rem;border-top:1px solid var(--border);color:var(--text-muted);"><span style="color:var(--sage);font-weight:650;">Hospital case:</span> Triggering an alarm when the ER core switch drops and restoring connectivity.</div>
                 </div>
               </div>
               <div class="anatomy-col" data-accent="amber">
@@ -1045,6 +1088,7 @@ Daily = 0.3264 Mb * 360 * 24
                 <div class="anatomy-card">
                   <strong>Parameters &amp; Setup</strong>
                   <span>Sets and updates system parameters and device configurations across the network.</span>
+                  <div style="margin-top:0.45rem;padding-top:0.4rem;border-top:1px solid var(--border);color:var(--text-muted);"><span style="color:var(--sage);font-weight:650;">Hospital case:</span> Updating port parameters and pushing saved config files to new clinic routers.</div>
                 </div>
               </div>
               <div class="anatomy-col" data-accent="teal">
@@ -1053,6 +1097,7 @@ Daily = 0.3264 Mb * 360 * 24
                 <div class="anatomy-card">
                   <strong>Usage &amp; Billing</strong>
                   <span>Tracks subscriber resource consumption and prepares usage records for billing.</span>
+                  <div style="margin-top:0.45rem;padding-top:0.4rem;border-top:1px solid var(--border);color:var(--text-muted);"><span style="color:var(--sage);font-weight:650;">Hospital case:</span> Tracking monthly clinic bandwidth usage to generate accurate billing records.</div>
                 </div>
               </div>
               <div class="anatomy-col" data-accent="cobalt">
@@ -1061,6 +1106,7 @@ Daily = 0.3264 Mb * 360 * 24
                 <div class="anatomy-card">
                   <strong>Metrics &amp; Reports</strong>
                   <span>Collects and analyzes performance metrics to generate short- and long-term reports.</span>
+                  <div style="margin-top:0.45rem;padding-top:0.4rem;border-top:1px solid var(--border);color:var(--text-muted);"><span style="color:var(--sage);font-weight:650;">Hospital case:</span> Charting weekly link utilization and delay reports across hospital buildings.</div>
                 </div>
               </div>
               <div class="anatomy-col" data-accent="sage">
@@ -1069,6 +1115,7 @@ Daily = 0.3264 Mb * 360 * 24
                 <div class="anatomy-card">
                   <strong>Policy Controls</strong>
                   <span>Enforces security controls across devices in line with the network's security architecture.</span>
+                  <div style="margin-top:0.45rem;padding-top:0.4rem;border-top:1px solid var(--border);color:var(--text-muted);"><span style="color:var(--sage);font-weight:650;">Hospital case:</span> Enforcing SNMPv3 authentication and access controls on every management interface.</div>
                 </div>
               </div>
             </div>
@@ -1236,6 +1283,67 @@ Daily = 0.3264 Mb * 360 * 24
           <li><strong>Performance:</strong> NM collects metrics to verify that performance mechanisms work properly, while creating a direct trade-off because NM traffic consumes link capacity and can reduce the network's ability to meet performance targets.</li>
         </ul>
       </div>
+
+      <figure class="block-b-figure">
+        <div class="block-b-head">
+          <h3 class="block-b-title">MIB Selection Scopes and External Architecture Interactions</h3>
+        </div>
+        <div class="block-b-canvas">
+          <div class="anatomy-scroll">
+            <div class="anatomy-grid">
+              <div class="anatomy-col" data-accent="cobalt">
+                <div class="anatomy-token">Full MIB</div>
+                <div class="anatomy-stem"></div>
+                <div class="anatomy-card">
+                  <strong>Complete Standard MIB</strong>
+                  <span>Polls every variable in the standard MIB on managed devices.</span>
+                </div>
+              </div>
+              <div class="anatomy-col" data-accent="teal">
+                <div class="anatomy-token">MIB Subset</div>
+                <div class="anatomy-stem"></div>
+                <div class="anatomy-card">
+                  <strong>Subset of Each MIB</strong>
+                  <span>Collects only selected variables from each standard MIB to cut polling traffic.</span>
+                </div>
+              </div>
+              <div class="anatomy-col" data-accent="amber">
+                <div class="anatomy-token">Enterprise MIBs</div>
+                <div class="anatomy-stem"></div>
+                <div class="anatomy-card">
+                  <strong>Vendor-Specific Objects</strong>
+                  <span>Adds manufacturer-defined MIBs to monitor specialized parameters on specific elements.</span>
+                </div>
+              </div>
+              <div class="anatomy-col" data-accent="sage">
+                <div class="anatomy-token">Custom Subset</div>
+                <div class="anatomy-stem"></div>
+                <div class="anatomy-card">
+                  <strong>Tailored Variable Mix</strong>
+                  <span>Defines a custom combination of MIB parameters customized for your network.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="diff-grid" style="margin-top:0.95rem;">
+            <div class="diff-pane is-after">
+              <h4>Addressing &amp; Routing Interaction</h4>
+              <ul style="margin:0;padding-left:1.2rem;color:var(--text-muted);font-size:0.9rem;">
+                <li><strong>Management domain:</strong> Groups sets of networks under one common management scope.</li>
+                <li><strong>In-band NM traffic:</strong> Routes identically to user traffic with no separate routing plan needed.</li>
+                <li><strong>Out-of-band NM traffic:</strong> Requires explicit management routing across each management domain.</li>
+              </ul>
+            </div>
+            <div class="diff-pane is-before">
+              <h4>Performance Interaction &amp; Checks and Balances</h4>
+              <ul style="margin:0;padding-left:1.2rem;color:var(--text-muted);font-size:0.9rem;">
+                <li><strong>Verification role:</strong> NM collects metrics (and duplicates critical checks via SNMP + <code>ping</code>) to verify performance mechanisms work properly.</li>
+                <li><strong>Capacity trade-off:</strong> Monitoring traffic consumes link capacity and can reduce the network's ability to meet performance targets.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </figure>
 
       <div class="block-c">
         <p class="block-c-label">Quick Reference: NM Topology Models Compared</p>

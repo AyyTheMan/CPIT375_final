@@ -173,7 +173,7 @@
     <header class="chapter-header">
       <div class="chapter-eyebrow">
         <span class="tag tag-cobalt">Chapter 9</span>
-        <span class="tag">~47 min study</span>
+        <span class="tag">~50 min study</span>
       </div>
       <h1>Security Architecture</h1>
       <p class="chapter-overview">Protect networks and their services from unauthorized access, modification, destruction, or disclosure. This chapter covers Integrity, Confidentiality, and Availability, threat analysis worksheets, security policies, physical safeguards and awareness, protocol and packet-filtering controls, encryption and session security, perimeter firewalls, embedded security zones, and architectural trade-offs.</p>
@@ -214,7 +214,7 @@
 
       <figure class="block-b-figure">
         <div class="block-b-head">
-          <h3 class="block-b-title">The Three Classic Security Considerations (CIA Triad)</h3>
+          <h3 class="block-b-title">The Three Classic Security Considerations (CIA Triad): Hospital Patient Record</h3>
         </div>
         <div class="block-b-canvas">
           <div class="anatomy-scroll">
@@ -224,7 +224,11 @@
                 <div class="anatomy-stem"></div>
                 <div class="anatomy-card">
                   <strong>Two-Part Modification Protection</strong>
-                  <span>Blocks edits by unauthorized people or processes AND blocks unauthorized edits by authorized people or processes.</span>
+                  <span>Blocks modifications by unauthorized people or processes AND blocks unauthorized modifications by authorized people or processes.</span>
+                  <div style="margin-top:0.55rem;padding-top:0.5rem;border-top:1px solid var(--border);font-size:0.81rem;color:var(--text-muted);">
+                    <strong style="color:var(--amber);margin-bottom:0.15rem;">Hospital Patient Record</strong>
+                    Blocks an outsider from altering a dosage AND stops an authorized nurse from editing a finalized doctor's order without approval.
+                  </div>
                 </div>
               </div>
               <div class="anatomy-col" data-accent="cobalt">
@@ -232,7 +236,11 @@
                 <div class="anatomy-stem"></div>
                 <div class="anatomy-card">
                   <strong>No Unauthorized Disclosure</strong>
-                  <span>Prevents outsiders or unapproved insiders from reading the contents of messages and stored records.</span>
+                  <span>Prevents unauthorized disclosure of message contents so only intended people can read private information.</span>
+                  <div style="margin-top:0.55rem;padding-top:0.5rem;border-top:1px solid var(--border);font-size:0.81rem;color:var(--text-muted);">
+                    <strong style="color:var(--cobalt);margin-bottom:0.15rem;">Hospital Patient Record</strong>
+                    Keeps the patient's lab results unreadable to unauthorized staff or network eavesdroppers.
+                  </div>
                 </div>
               </div>
               <div class="anatomy-col" data-accent="sage">
@@ -240,7 +248,11 @@
                 <div class="anatomy-stem"></div>
                 <div class="anatomy-card">
                   <strong>Reliable, Timely Access</strong>
-                  <span>Ensures data, computers, and network resources stay reachable and operational whenever authorized staff need them.</span>
+                  <span>Ensures reliable, timely access to data, computers, and network resources by authorized personnel.</span>
+                  <div style="margin-top:0.55rem;padding-top:0.5rem;border-top:1px solid var(--border);font-size:0.81rem;color:var(--text-muted);">
+                    <strong style="color:var(--sage);margin-bottom:0.15rem;">Hospital Patient Record</strong>
+                    Ensures emergency-room doctors can pull up the record immediately during a night-shift surge.
+                  </div>
                 </div>
               </div>
             </div>
@@ -552,76 +564,79 @@
 
       <figure class="block-b-figure">
         <div class="block-b-head">
-          <h3 class="block-b-title">Areas of Physical Security Across Local and Remote Sites</h3>
+          <h3 class="block-b-title">Protecting One Server Room: Areas of Physical Security Across Local and Remote Sites</h3>
         </div>
         <div class="block-b-canvas">
-          <svg viewBox="0 0 920 265" role="img" aria-label="Diagram of physical security areas from User Computer through Network, Router, Controlled Access Room with Servers, Redundant Power, and Alarm, to Internet, Remote Site, and Off-Site Storage">
+          <svg viewBox="0 0 920 265" role="img" aria-label="Diagram of Protecting One Server Room from User Computer through Network, Router, Controlled Access Server Room (Card Key) with Servers (Bolted Racks), Redundant Power, and Fire and Entry Alarms, to Internet, Remote Site, and Off-Site Archival Storage">
             <rect x="0" y="0" width="920" height="265" fill="#141517" />
 
-            <!-- Outer Controlled Access Room Boundary (drawn first) -->
-            <rect x="332" y="18" width="234" height="218" rx="10" fill="#1b1d20" stroke="#dca54c" stroke-width="2" stroke-dasharray="6 4" />
-            <text x="449" y="38" text-anchor="middle" fill="#dca54c" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">Controlled Access Room (Card Key)</text>
+            <!-- Outer Controlled Access Server Room Boundary (drawn first) -->
+            <rect x="310" y="16" width="268" height="218" rx="10" fill="#1b1d20" stroke="#dca54c" stroke-width="2" stroke-dasharray="6 4" />
+            <text x="444" y="35" text-anchor="middle" fill="#dca54c" font-family="Inter, sans-serif" font-size="10.8" font-weight="700">Controlled Access Server Room (Card Key)</text>
 
             <!-- Outer Remote Site Boundary (drawn before nodes) -->
-            <rect x="752" y="42" width="152" height="178" rx="10" fill="#1b1d20" stroke="#74b0a8" stroke-width="1.8" stroke-dasharray="5 4" />
-            <text x="828" y="62" text-anchor="middle" fill="#74b0a8" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">Remote Site</text>
+            <rect x="748" y="42" width="158" height="178" rx="10" fill="#1b1d20" stroke="#74b0a8" stroke-width="1.8" stroke-dasharray="5 4" />
+            <text x="827" y="62" text-anchor="middle" fill="#74b0a8" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">Remote Site</text>
 
             <!-- All Connector Lines Drawn BEFORE Node Boxes and Text -->
-            <line x1="138" y1="126" x2="164" y2="126" stroke="#86a4c4" stroke-width="2" />
-            <line x1="234" y1="126" x2="256" y2="126" stroke="#86a4c4" stroke-width="2" />
-            <polyline points="312,126 348,126 348,80 378,80" fill="none" stroke="#dca54c" stroke-width="2" />
-            <line x1="449" y1="106" x2="449" y2="132" stroke="#86b392" stroke-width="1.8" />
-            <line x1="449" y1="170" x2="449" y2="186" stroke="#e5836e" stroke-width="1.5" stroke-dasharray="3 3" />
-            <polyline points="520,80 552,80 552,126 586,126" fill="none" stroke="#dca54c" stroke-width="2" />
-            <line x1="642" y1="126" x2="664" y2="126" stroke="#74b0a8" stroke-width="2" />
-            <line x1="734" y1="126" x2="766" y2="126" stroke="#74b0a8" stroke-width="2" />
+            <line x1="130" y1="126" x2="150" y2="126" stroke="#86a4c4" stroke-width="2" />
+            <line x1="216" y1="126" x2="236" y2="126" stroke="#86a4c4" stroke-width="2" />
+            <polyline points="290,126 332,126 332,75 354,75" fill="none" stroke="#dca54c" stroke-width="2" />
+            <line x1="444" y1="102" x2="444" y2="122" stroke="#86b392" stroke-width="1.8" />
+            <line x1="444" y1="166" x2="444" y2="180" stroke="#e5836e" stroke-width="1.5" stroke-dasharray="3 3" />
+            <polyline points="534,75 556,75 556,126 596,126" fill="none" stroke="#dca54c" stroke-width="2" />
+            <line x1="650" y1="126" x2="668" y2="126" stroke="#74b0a8" stroke-width="2" />
+            <line x1="732" y1="126" x2="760" y2="126" stroke="#74b0a8" stroke-width="2" />
 
             <!-- User Computer (App / OS / Network) -->
-            <rect x="16" y="66" width="122" height="120" rx="8" fill="#202124" stroke="#86a4c4" stroke-width="1.8" />
-            <text x="77" y="85" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">User Computer</text>
-            <rect x="28" y="95" width="98" height="22" rx="4" fill="#292a2d" stroke="#3c4043" />
-            <text x="77" y="110" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">Application</text>
-            <rect x="28" y="123" width="98" height="22" rx="4" fill="#292a2d" stroke="#3c4043" />
-            <text x="77" y="138" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">OS</text>
-            <rect x="28" y="151" width="98" height="22" rx="4" fill="#292a2d" stroke="#3c4043" />
-            <text x="77" y="166" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">Network</text>
+            <rect x="14" y="66" width="116" height="120" rx="8" fill="#202124" stroke="#86a4c4" stroke-width="1.8" />
+            <text x="72" y="85" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">User Computer</text>
+            <rect x="24" y="95" width="96" height="22" rx="4" fill="#292a2d" stroke="#3c4043" />
+            <text x="72" y="110" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">Application</text>
+            <rect x="24" y="123" width="96" height="22" rx="4" fill="#292a2d" stroke="#3c4043" />
+            <text x="72" y="138" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">OS</text>
+            <rect x="24" y="151" width="96" height="22" rx="4" fill="#292a2d" stroke="#3c4043" />
+            <text x="72" y="166" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">Network</text>
 
             <!-- LAN / Network 1 -->
-            <rect x="164" y="102" width="70" height="48" rx="8" fill="#202124" stroke="#3c4043" stroke-width="1.5" />
-            <text x="199" y="130" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11" font-weight="600">Network</text>
+            <rect x="150" y="102" width="66" height="48" rx="8" fill="#202124" stroke="#3c4043" stroke-width="1.5" />
+            <text x="183" y="130" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11" font-weight="600">Network</text>
 
             <!-- Router 1 -->
-            <rect x="256" y="102" width="56" height="48" rx="8" fill="#292a2d" stroke="#86a4c4" stroke-width="1.8" />
-            <text x="284" y="130" text-anchor="middle" fill="#86a4c4" font-family="Inter, sans-serif" font-size="11" font-weight="700">Router</text>
+            <rect x="236" y="102" width="54" height="48" rx="8" fill="#292a2d" stroke="#86a4c4" stroke-width="1.8" />
+            <text x="263" y="130" text-anchor="middle" fill="#86a4c4" font-family="Inter, sans-serif" font-size="11" font-weight="700">Router</text>
 
-            <!-- Servers inside Controlled Access Room -->
-            <rect x="378" y="54" width="142" height="52" rx="8" fill="#202124" stroke="#dca54c" stroke-width="1.8" />
-            <text x="449" y="76" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="12" font-weight="700">Servers &amp; Media</text>
-            <text x="449" y="94" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">Shared Hardware</text>
+            <!-- Servers inside Controlled Access Server Room -->
+            <rect x="354" y="48" width="180" height="54" rx="8" fill="#202124" stroke="#dca54c" stroke-width="1.8" />
+            <text x="444" y="70" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">Servers (Bolted Racks)</text>
+            <text x="444" y="88" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">Shared Hardware &amp; Media</text>
 
             <!-- Redundant Power -->
-            <rect x="366" y="132" width="166" height="38" rx="7" fill="#202124" stroke="#86b392" stroke-width="1.6" />
-            <text x="449" y="155" text-anchor="middle" fill="#86b392" font-family="Inter, sans-serif" font-size="11" font-weight="700">Redundant / Backup Power</text>
+            <rect x="354" y="122" width="180" height="44" rx="7" fill="#202124" stroke="#86b392" stroke-width="1.6" />
+            <text x="444" y="141" text-anchor="middle" fill="#86b392" font-family="Inter, sans-serif" font-size="11" font-weight="700">Redundant Power</text>
+            <text x="444" y="157" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="9.8">Backup Generators</text>
 
-            <!-- Alarm Systems -->
-            <rect x="366" y="186" width="166" height="38" rx="7" fill="#202124" stroke="#e5836e" stroke-width="1.6" />
-            <text x="449" y="209" text-anchor="middle" fill="#e5836e" font-family="Inter, sans-serif" font-size="11" font-weight="700">Fire &amp; Illegal Entry Alarm</text>
+            <!-- Fire & Entry Alarms -->
+            <rect x="354" y="180" width="180" height="44" rx="7" fill="#202124" stroke="#e5836e" stroke-width="1.6" />
+            <text x="444" y="199" text-anchor="middle" fill="#e5836e" font-family="Inter, sans-serif" font-size="11" font-weight="700">Fire &amp; Entry Alarms</text>
+            <text x="444" y="215" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="9.8">+ Fire Abatement</text>
 
             <!-- Router 2 -->
-            <rect x="586" y="102" width="56" height="48" rx="8" fill="#292a2d" stroke="#dca54c" stroke-width="1.8" />
-            <text x="614" y="130" text-anchor="middle" fill="#dca54c" font-family="Inter, sans-serif" font-size="11" font-weight="700">Router</text>
+            <rect x="596" y="102" width="54" height="48" rx="8" fill="#292a2d" stroke="#dca54c" stroke-width="1.8" />
+            <text x="623" y="130" text-anchor="middle" fill="#dca54c" font-family="Inter, sans-serif" font-size="11" font-weight="700">Router</text>
 
             <!-- Internet Cloud -->
-            <rect x="664" y="100" width="70" height="52" rx="24" fill="#202124" stroke="#74b0a8" stroke-width="1.8" />
-            <text x="699" y="130" text-anchor="middle" fill="#74b0a8" font-family="Inter, sans-serif" font-size="11" font-weight="700">Internet</text>
+            <rect x="668" y="100" width="64" height="52" rx="24" fill="#202124" stroke="#74b0a8" stroke-width="1.8" />
+            <text x="700" y="130" text-anchor="middle" fill="#74b0a8" font-family="Inter, sans-serif" font-size="11" font-weight="700">Internet</text>
 
-            <!-- Off-Site Storage -->
-            <rect x="766" y="96" width="124" height="60" rx="8" fill="#202124" stroke="#74b0a8" stroke-width="1.8" />
-            <text x="828" y="122" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">Off-Site Storage</text>
-            <text x="828" y="140" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">Archival Backups</text>
+            <!-- Off-Site Archival Storage -->
+            <rect x="760" y="92" width="134" height="68" rx="8" fill="#202124" stroke="#74b0a8" stroke-width="1.8" />
+            <text x="827" y="114" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11" font-weight="700">Off-Site</text>
+            <text x="827" y="130" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11" font-weight="700">Archival Storage</text>
+            <text x="827" y="147" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="9.8">Nightly Backups</text>
 
             <!-- Bottom caption hint inside SVG -->
-            <text x="16" y="256" fill="#8e8a82" font-family="Inter, sans-serif" font-size="10.5">Natural disaster controls inside equipment rooms: fire abatement, water removal pumps, and bolted racks.</text>
+            <text x="14" y="256" fill="#8e8a82" font-family="Inter, sans-serif" font-size="10.2">Protecting One Server Room: badge-key room, bolted racks, backup power, fire abatement, water removal pumps, and staff security awareness.</text>
           </svg>
         </div>
       </figure>
@@ -780,7 +795,51 @@
           <li><strong>Message timeliness:</strong> Rejects stale or replayed messages exceeding time thresholds using three engine parameters: <code>snmpEngineID</code>, <code>snmpEngineBoots</code>, and <code>snmpEngineTime</code>.</li>
           <li><strong>Per-group MIB views and access modes:</strong> Gives each user group a custom view of the <strong>Management Information Base (MIB)</strong> with <strong>Read-Only (RO)</strong> or <strong>Read-Write (RW)</strong> access. For example: a city operations desk gives monitoring trainees an <code>RO</code> MIB view of link counters while giving senior engineers an <code>RW</code> view to adjust switch settings.</li>
         </ul>
+      </div>
 
+      <figure class="block-b-figure">
+        <div class="block-b-head">
+          <h3 class="block-b-title">SNMPv3 Security Capabilities for Network Management</h3>
+        </div>
+        <div class="block-b-canvas">
+          <div class="anatomy-scroll">
+            <div class="anatomy-grid">
+              <div class="anatomy-col" data-accent="amber">
+                <div class="anatomy-token">1. Data Integrity</div>
+                <div class="anatomy-stem"></div>
+                <div class="anatomy-card">
+                  <strong>Message Verification</strong>
+                  <span>Verifies management messages arrive unaltered so attackers cannot tamper with commands or status replies in transit.</span>
+                </div>
+              </div>
+              <div class="anatomy-col" data-accent="cobalt">
+                <div class="anatomy-token">2. Message Timeliness</div>
+                <div class="anatomy-stem"></div>
+                <div class="anatomy-card">
+                  <strong>Three Engine Parameters</strong>
+                  <span>Rejects stale or replayed messages exceeding time thresholds using <code>snmpEngineID</code>, <code>snmpEngineBoots</code>, and <code>snmpEngineTime</code>.</span>
+                </div>
+              </div>
+              <div class="anatomy-col" data-accent="sage">
+                <div class="anatomy-token">3. MIB Access Control</div>
+                <div class="anatomy-stem"></div>
+                <div class="anatomy-card">
+                  <strong>Per-Group MIB Views</strong>
+                  <span>Assigns each user group a tailored MIB view with <code>RO</code> (Read-Only) and <code>RW</code> (Read-Write) access modes.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="ws-legend">
+            <div class="ws-legend-card">
+              <strong>Version and Scope Note</strong>
+              <span>SNMPv1 and SNMPv2 lack built-in security. SNMPv3 protects network management traffic only (not regular user applications).</span>
+            </div>
+          </div>
+        </div>
+      </figure>
+
+      <div class="block-a-prose">
         <h3>Packet Filtering and Standard Access Control Lists (ACLs)</h3>
         <p><strong>Packet filtering</strong> permits or denies packets at strategic gateways by inspecting IP addresses or ports. In the lecture topology, a Packet Filtering Gateway between source subnets <code>10.1.1.0</code> and <code>12.1.1.0</code> and destination subnet <code>11.1.1.0</code> evaluates five ordered rules:</p>
         <ol>
@@ -1166,6 +1225,71 @@
           <li><strong>Firewalls:</strong> Combine one or more security mechanisms at strategic boundaries (such as an external firewall between external and internal networks), trading boundary control for <strong>up to 30%</strong> network performance degradation.</li>
         </ul>
       </div>
+
+      <figure class="block-b-figure">
+        <div class="block-b-head">
+          <h3 class="block-b-title">Network Perimeter Security: External Firewall and Static NAT Gateway</h3>
+        </div>
+        <div class="block-b-canvas">
+          <svg viewBox="0 0 920 270" role="img" aria-label="Network perimeter diagram showing External Networks (Internet) connected through an External Firewall (up to 30% degradation) and Static NAT Gateway (1-to-1 Public to Private IP mapping) to the Internal Network and Public Web Server (Private Inside IP)">
+            <rect x="0" y="0" width="920" height="270" fill="#141517" />
+
+            <!-- Outer Zone Containers Drawn FIRST -->
+            <rect x="20" y="68" width="186" height="128" rx="12" fill="#1a1c1f" stroke="#74b0a8" stroke-width="1.8" />
+            <rect x="252" y="16" width="380" height="220" rx="12" fill="#1a1c1f" stroke="#dca54c" stroke-width="2" stroke-dasharray="6 4" />
+            <rect x="678" y="34" width="222" height="196" rx="12" fill="#1a1c1f" stroke="#86b392" stroke-width="1.8" />
+
+            <!-- ALL Connector Lines & Arrowheads Drawn BEFORE Inner Boxes and Text -->
+            <polyline points="206,132 232,132 232,88 266,88" fill="none" stroke="#74b0a8" stroke-width="2" />
+            <polygon points="272,88 263,83 263,93" fill="#74b0a8" />
+
+            <line x1="442" y1="126" x2="442" y2="137" stroke="#dca54c" stroke-width="2" />
+            <polygon points="442,142 437,134 447,134" fill="#dca54c" />
+
+            <line x1="612" y1="180" x2="690" y2="180" stroke="#86a4c4" stroke-width="2" />
+            <polygon points="696,180 687,175 687,185" fill="#86a4c4" />
+
+            <polyline points="654,180 654,101 690,101" fill="none" stroke="#86b392" stroke-width="2" />
+            <polygon points="696,101 687,96 687,106" fill="#86b392" />
+
+            <!-- Inner Boxes Drawn BEFORE Text -->
+            <rect x="272" y="50" width="340" height="76" rx="8" fill="#202124" stroke="#e5836e" stroke-width="1.8" />
+            <rect x="272" y="142" width="340" height="76" rx="8" fill="#202124" stroke="#dca54c" stroke-width="1.8" />
+            <rect x="696" y="72" width="186" height="58" rx="8" fill="#202124" stroke="#86b392" stroke-width="1.6" />
+            <rect x="696" y="146" width="186" height="68" rx="8" fill="#202124" stroke="#86a4c4" stroke-width="1.8" />
+
+            <!-- Left Zone Text: External Networks (Internet) -->
+            <text x="113" y="110" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="12.5" font-weight="700">External Networks</text>
+            <text x="113" y="129" text-anchor="middle" fill="#74b0a8" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">(Internet)</text>
+            <text x="113" y="154" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">External Users &amp; Hosts</text>
+            <text x="113" y="170" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">Reach Public Global IP</text>
+
+            <!-- Center Perimeter Header & Inner Card Text -->
+            <text x="442" y="37" text-anchor="middle" fill="#dca54c" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">Network Perimeter (External Interface)</text>
+
+            <text x="442" y="73" text-anchor="middle" fill="#e5836e" font-family="Inter, sans-serif" font-size="12" font-weight="700">External Firewall</text>
+            <text x="442" y="92" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="10.5">Combines security mechanisms at the boundary</text>
+            <text x="442" y="110" text-anchor="middle" fill="#e5836e" font-family="Inter, sans-serif" font-size="10.5" font-weight="700">Up to 30% network performance degradation</text>
+
+            <text x="442" y="165" text-anchor="middle" fill="#dca54c" font-family="Inter, sans-serif" font-size="12" font-weight="700">Static NAT Gateway</text>
+            <text x="442" y="184" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="10.5">Constant 1-to-1 Public &lt;-&gt; Private IP mapping</text>
+            <text x="442" y="202" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">Translates public and private IPs to hide internal addressing</text>
+
+            <!-- Right Zone Header & Inner Card Text -->
+            <text x="789" y="57" text-anchor="middle" fill="#86b392" font-family="Inter, sans-serif" font-size="12.5" font-weight="700">Internal Network</text>
+
+            <text x="789" y="96" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11" font-weight="700">Internal Hosts &amp; Subnets</text>
+            <text x="789" y="114" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10">Hidden Private IP Space</text>
+
+            <text x="789" y="169" text-anchor="middle" fill="#86a4c4" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">Public Web Server</text>
+            <text x="789" y="186" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="10.2">(Private Inside IP)</text>
+            <text x="789" y="202" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="9.8">Fixed Public Global IP</text>
+
+            <!-- Bottom Caption Well Below Outer Borders -->
+            <text x="460" y="258" text-anchor="middle" fill="#8e8a82" font-family="Inter, sans-serif" font-size="10.2">Perimeter boundary: External Firewall enforces boundary rules (up to 30% impact) while NAT / Static NAT maps public and private IPs.</text>
+          </svg>
+        </div>
+      </figure>
 
       <div class="block-a-prose">
         <h3>Applying Security Across Access, Distribution, and Core (Embedded Zones)</h3>

@@ -40,7 +40,7 @@
         "Management Domain"
       ],
       "built": true,
-      "studyMinutes": 51,
+      "studyMinutes": 54,
       "alreadyTaughtSummary": "Taught NM definition & 5 analysis areas, 5-layer NM hierarchy (Business to Network-Element), 2 core functions (Information Transport & Element Management), and 3 device scopes (End-to-End, Per-Link/Per-Network, Per-Element). Covered SNMP (Managers, Agents, MIBs, get/get-next/set/trap, 8 if* interface counters, SNMPv3 authentication) vs. CMIP/CMOT; Monitoring (polling vs. traps, 4-element pipeline, 100 ms Ping ICMP alarm, Trend Analysis, 4-stage Troubleshooting), Instrumentation (ping/traceroute/tcpdump/telnet/FTP/console, dependability via separation & replication), and Configuration mechanisms. Covered Exercise 1 Monitoring Overhead (100-device slide trace: 3,200 params, 1.74 Mb/session, 348 kb/s, 30.08/30.2 Gb/day traffic vs. 442 MB/day raw storage; fresh 50-device & 200-device checks) and LAN/WAN Scaling (2%-5% target, 10% limit, Rec 1 & Rec 2). Covered FCAPS, In-band vs. Out-of-band (POTS), Centralized/Distributed/Hierarchical models, Checks & Balances, MIB selection, Management Domain, and high-level Addressing/Routing & Performance trade-offs. Examples used: hospital/campus layers, 100/50/200-device subnets, 100 ms Ping spikes, branch-office LAN/WAN monitors."
     },
     {
@@ -77,7 +77,7 @@
         "COPS and LDAP"
       ],
       "built": true,
-      "studyMinutes": 41,
+      "studyMinutes": 43,
       "alreadyTaughtSummary": "Taught Performance definition (capacity, delay, RMA), goal refinement (requirements specs, flow specs, flow maps), and 4 mechanisms (QoS, Prioritization/Scheduling/Queuing, SLAs, Policies). Covered IntServ (RSVP, GS vs. Controlled Load, per-flow state limit) vs. DiffServ (IPv4 ToS byte, Best Effort, AF, EF) and hybrid Access/Distribution/Core translation. Covered Prioritization, Scheduling (WFQ, CBQ), and 5 Queuing mechanisms (FIFO, CBQ, Flow-based WFQ without ACLs vs. CBWFQ with ACLs/bandwidth-as-weight/queue limits, RED, WRED). Covered Exercise 2 WFQ proportional bandwidth allocation (100 Mb/s 4:3:1 all-active & video-idle traces, 60 Mb/s 3:2:1 quick ref, 120/80/90/40 Mb/s checks) with interactive WFQ simulator. Covered SLAs (Capacity, Delay, RMA metrics; Basic/Silver/Gold/Platinum tiers) and Policies (policy database, COPS, LDAP). Examples used: corporate call center, regional airline, retail checkout, logistics dispatch, university media studio, broadcast studio, electronic trading desk."
     },
     {
@@ -114,7 +114,7 @@
         "Internal vs. External Relationships"
       ],
       "built": true,
-      "studyMinutes": 47,
+      "studyMinutes": 50,
       "alreadyTaughtSummary": "Taught Network Security definition, CIA Triad (two-part Integrity, Confidentiality, Availability), Security & Privacy Plan design questions and periodic review, Threat Analysis (7 Asset categories, 7 Threat categories, Virus vs. Worm distinction, Slide 11 Effect/Likelihood A-D Worksheet). Covered Security Policies & Procedures (privacy, authentication, violations; user access, admin certification, system config), 5 mechanism evaluation criteria, Physical Security (access-controlled rooms, redundant power, off-site archival, alarms, fire/water/structural defenses), Security Awareness, and Lab 09 port shutdown/SSH hardening. Covered Protocol & Application Security: IPSec (ESP Transport vs. Tunnel Mode), SNMPv3 (integrity, timeliness via snmpEngineID/Boots/Time, RO/RW MIB views), Packet Filtering (Slide 27 rules + interactive simulator) and Lab 09 Standard ACLs. Covered Encryption/Decryption (block ciphers, Clear Text/Ciphertext, DES symmetric vs. RSA asymmetric, SSL/TLS session-layer placement & slide TSL note, 15%-85%+ degradation), Network Perimeter Security (NAT & Lab 09 Static NAT, Firewalls up to 30% degradation), Access/Distribution/Core progression & Embedded Onion Security Zones (Levels 1-3), and Internal (NAT vs. Encryption) vs. External (Security vs. Performance) relationships."
     }
   ]

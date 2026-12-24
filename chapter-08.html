@@ -124,7 +124,7 @@
     <header class="chapter-header">
       <div class="chapter-eyebrow">
         <span class="tag tag-cobalt">Chapter 8</span>
-        <span class="tag">~41 min study</span>
+        <span class="tag">~43 min study</span>
       </div>
       <h1>Performance Architecture</h1>
       <p class="chapter-overview">Explore how networks achieve capacity, delay, and reliability targets using Integrated Services and Differentiated Services Quality of Service architectures, prioritization, scheduling, and queuing mechanisms (including full Exam Exercise 2 Weighted Fair Queuing bandwidth allocation math), Enterprise Service-Level Agreements, and network policies.</p>
@@ -294,62 +294,72 @@
 
       <figure class="block-b-figure">
         <div class="block-b-head">
-          <h3 class="block-b-title">Hybrid QoS Model Across Access, Distribution, and Core Layers</h3>
+          <h3 class="block-b-title">Hybrid QoS Trace: One Branch-to-HQ Video Call (Access, Distribution, and Core)</h3>
         </div>
         <div class="block-b-canvas">
-          <svg viewBox="0 0 880 340" role="img" aria-label="Hybrid QoS diagram showing IntServ for end-to-end individual flows at the Access and Distribution layers, translation at the Distribution boundary, and DiffServ aggregated across the Core layer">
-            <rect width="880" height="340" rx="8" fill="#141517" />
+          <svg viewBox="0 0 880 374" role="img" aria-label="Hybrid QoS diagram tracing one Branch-to-HQ video call from Branch Access Caller with IntServ RSVP Reservation through the Distribution Layer IntServ to DiffServ Translation Boundary, across the Core Layer DiffServ EF Class bulk aggregation, and back to HQ Access Receiver with IntServ RSVP Reservation">
+            <rect width="880" height="374" rx="8" fill="#141517" />
 
-            <!-- Top End-to-End IntServ Arrow -->
-            <line x1="90" y1="32" x2="790" y2="32" stroke="#dca54c" stroke-width="2.5" />
-            <polygon points="90,32 104,26 104,38" fill="#dca54c" />
-            <polygon points="790,32 776,26 776,38" fill="#dca54c" />
-            <rect x="255" y="14" width="370" height="34" rx="17" fill="#202124" stroke="#dca54c" stroke-width="1.5" />
-            <text x="440" y="36" text-anchor="middle" fill="#dca54c" font-family="Inter, sans-serif" font-size="12.5" font-weight="700">IntServ for End-to-End Individual Flows</text>
+            <!-- Zone Backgrounds (drawn first) -->
+            <rect x="210" y="60" width="460" height="96" rx="10" fill="rgba(134, 179, 146, 0.08)" stroke="#86b392" stroke-width="1.5" stroke-dasharray="6 4" />
+            <rect x="40" y="258" width="800" height="106" rx="10" fill="rgba(220, 165, 76, 0.06)" stroke="#dca54c" stroke-width="1.5" stroke-dasharray="6 4" />
 
-            <!-- DiffServ Core Zone -->
-            <rect x="260" y="64" width="360" height="82" rx="10" fill="rgba(134, 179, 146, 0.08)" stroke="#86b392" stroke-width="1.5" stroke-dasharray="6 4" />
-            <text x="440" y="83" text-anchor="middle" fill="#86b392" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">DiffServ: Aggregated Classes Across Core</text>
+            <!-- All Connector Lines and Boundary Lines (drawn BEFORE opaque rects and badges) -->
+            <line x1="70" y1="30" x2="810" y2="30" stroke="#dca54c" stroke-width="2.5" />
+            <polygon points="810,30 796,24 796,36" fill="#dca54c" />
+
+            <!-- Translation Boundary Dashed Line -->
+            <line x1="40" y1="208" x2="840" y2="208" stroke="#86a4c4" stroke-width="1.5" stroke-dasharray="5 5" />
+
+            <!-- Path 1: Branch Access (Caller) -> Branch Distribution -->
+            <line x1="170" y1="274" x2="170" y2="236" stroke="#dca54c" stroke-width="2.5" />
+            <polygon points="170,232 164,244 176,244" fill="#dca54c" />
+
+            <!-- Path 2: Branch Distribution -> Core Layer -->
+            <line x1="170" y1="184" x2="332" y2="146" stroke="#86b392" stroke-width="2.5" />
+            <polygon points="336,145 322,142 325,154" fill="#86b392" />
+
+            <!-- Path 3: Core Layer -> HQ Distribution -->
+            <line x1="544" y1="145" x2="706" y2="183" stroke="#86b392" stroke-width="2.5" />
+            <polygon points="710,184 700,175 697,187" fill="#86b392" />
+
+            <!-- Path 4: HQ Distribution -> HQ Access (Receiver) -->
+            <line x1="710" y1="232" x2="710" y2="270" stroke="#dca54c" stroke-width="2.5" />
+            <polygon points="710,274 704,262 716,262" fill="#dca54c" />
+
+            <!-- Top End-to-End Call Banner (opaque rect over line) -->
+            <rect x="215" y="13" width="450" height="34" rx="17" fill="#202124" stroke="#dca54c" stroke-width="1.5" />
+            <text x="440" y="35" text-anchor="middle" fill="#dca54c" font-family="Inter, sans-serif" font-size="12.5" font-weight="700">One Branch-to-HQ Video Call: End-to-End Flow</text>
+
+            <!-- Zone Labels -->
+            <text x="440" y="79" text-anchor="middle" fill="#86b392" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">DiffServ: Aggregated Classes Across Core</text>
+            <text x="440" y="349" text-anchor="middle" fill="#dca54c" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">IntServ: Per-Flow Reservations at Access Edges</text>
 
             <!-- Core Node -->
-            <rect x="360" y="94" width="160" height="42" rx="8" fill="#202124" stroke="#86b392" stroke-width="2" />
-            <text x="440" y="120" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="13.5" font-weight="700">Core Layer</text>
+            <rect x="280" y="90" width="320" height="54" rx="8" fill="#202124" stroke="#86b392" stroke-width="2" />
+            <text x="440" y="113" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="13.5" font-weight="700">Core Layer</text>
+            <text x="440" y="133" text-anchor="middle" fill="#86b392" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">DiffServ EF Class (Bulk Aggregation)</text>
 
-            <!-- Links: Core to Distribution -->
-            <line x1="400" y1="136" x2="270" y2="196" stroke="#86b392" stroke-width="2.5" />
-            <line x1="480" y1="136" x2="610" y2="196" stroke="#86b392" stroke-width="2.5" />
+            <!-- Distribution Layer Nodes + Center Translation Badge (opaque rects over boundary line) -->
+            <rect x="64" y="184" width="212" height="48" rx="8" fill="#202124" stroke="#86a4c4" stroke-width="2" />
+            <text x="170" y="204" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="12.5" font-weight="700">Branch Distribution</text>
+            <text x="170" y="222" text-anchor="middle" fill="#86a4c4" font-family="Inter, sans-serif" font-size="11">IntServ -&gt; DiffServ EF</text>
 
-            <!-- Translation Boundary Line -->
-            <line x1="60" y1="168" x2="820" y2="168" stroke="#86a4c4" stroke-width="1.5" stroke-dasharray="5 5" />
-            <rect x="275" y="154" width="330" height="28" rx="6" fill="#202124" stroke="#86a4c4" stroke-width="1.5" />
-            <text x="440" y="172" text-anchor="middle" fill="#86a4c4" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">Translation Boundary: IntServ &lt;-&gt; DiffServ</text>
+            <rect x="296" y="192" width="288" height="32" rx="16" fill="#202124" stroke="#86a4c4" stroke-width="1.5" />
+            <text x="440" y="212" text-anchor="middle" fill="#86a4c4" font-family="Inter, sans-serif" font-size="11" font-weight="700">Translation Boundary: IntServ &lt;-&gt; DiffServ</text>
 
-            <!-- IntServ Access/Distribution Zone -->
-            <rect x="60" y="188" width="760" height="136" rx="10" fill="rgba(220, 165, 76, 0.06)" stroke="#dca54c" stroke-width="1.5" stroke-dasharray="6 4" />
-            <text x="440" y="314" text-anchor="middle" fill="#dca54c" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">IntServ: Per-Flow Reservations at Access &amp; Distribution</text>
+            <rect x="604" y="184" width="212" height="48" rx="8" fill="#202124" stroke="#86a4c4" stroke-width="2" />
+            <text x="710" y="204" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="12.5" font-weight="700">HQ Distribution</text>
+            <text x="710" y="222" text-anchor="middle" fill="#86a4c4" font-family="Inter, sans-serif" font-size="11">DiffServ EF -&gt; IntServ</text>
 
-            <!-- Distribution Nodes -->
-            <rect x="190" y="196" width="160" height="40" rx="8" fill="#202124" stroke="#86a4c4" stroke-width="2" />
-            <text x="270" y="221" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="13" font-weight="700">Distribution 1</text>
+            <!-- Access Layer Nodes -->
+            <rect x="54" y="274" width="232" height="54" rx="8" fill="#202124" stroke="#dca54c" stroke-width="2" />
+            <text x="170" y="297" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="13" font-weight="700">Branch Access (Caller)</text>
+            <text x="170" y="317" text-anchor="middle" fill="#dca54c" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">IntServ RSVP Reservation</text>
 
-            <rect x="530" y="196" width="160" height="40" rx="8" fill="#202124" stroke="#86a4c4" stroke-width="2" />
-            <text x="610" y="221" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="13" font-weight="700">Distribution 2</text>
-
-            <!-- Links: Distribution to Access -->
-            <line x1="230" y1="236" x2="170" y2="258" stroke="#dca54c" stroke-width="2.2" />
-            <line x1="310" y1="236" x2="415" y2="258" stroke="#dca54c" stroke-width="2.2" />
-            <line x1="570" y1="236" x2="465" y2="258" stroke="#dca54c" stroke-width="2.2" />
-            <line x1="650" y1="236" x2="710" y2="258" stroke="#dca54c" stroke-width="2.2" />
-
-            <!-- Access Nodes -->
-            <rect x="95" y="258" width="150" height="38" rx="8" fill="#202124" stroke="#dca54c" stroke-width="2" />
-            <text x="170" y="282" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="12.5" font-weight="700">Access Layer A</text>
-
-            <rect x="365" y="258" width="150" height="38" rx="8" fill="#202124" stroke="#dca54c" stroke-width="2" />
-            <text x="440" y="282" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="12.5" font-weight="700">Access Layer B</text>
-
-            <rect x="635" y="258" width="150" height="38" rx="8" fill="#202124" stroke="#dca54c" stroke-width="2" />
-            <text x="710" y="282" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="12.5" font-weight="700">Access Layer C</text>
+            <rect x="594" y="274" width="232" height="54" rx="8" fill="#202124" stroke="#dca54c" stroke-width="2" />
+            <text x="710" y="297" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="13" font-weight="700">HQ Access (Receiver)</text>
+            <text x="710" y="317" text-anchor="middle" fill="#dca54c" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">IntServ RSVP Reservation</text>
           </svg>
         </div>
       </figure>
@@ -534,6 +544,52 @@
           </ul>
         </div>
       </div>
+
+      <figure class="block-b-figure">
+        <div class="block-b-head">
+          <h3 class="block-b-title">Two Queuing Jobs on One Congested Office Router: All Five Mechanisms</h3>
+        </div>
+        <div class="block-b-canvas">
+          <div class="diff-grid">
+            <div class="diff-pane is-after">
+              <h4>Ordering &amp; Sharing Link Capacity</h4>
+              <p style="margin:0 0 0.5rem;font-size:0.88rem;color:var(--text-muted);">Controls <strong>who transmits next</strong> out of the congested office router's output queues.</p>
+              <table class="mini-table">
+                <tbody>
+                  <tr>
+                    <th>FIFO</th>
+                    <td>1 shared queue; packets leave in strict arrival order with no priority separation.</td>
+                  </tr>
+                  <tr>
+                    <th>CBQ</th>
+                    <td>Strict priority queues; higher-priority queues (such as voice) are served ahead of lower queues.</td>
+                  </tr>
+                  <tr>
+                    <th>WFQ / CBWFQ</th>
+                    <td>Weighted fair shares so no active class starves: flow-based WFQ auto-sorts flows without ACLs, while CBWFQ uses ACLs, bandwidth-as-weight, and queue limits.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="diff-pane is-before">
+              <h4>Preventing Buffer Overflow Early</h4>
+              <p style="margin:0 0 0.5rem;font-size:0.88rem;color:var(--text-muted);">Controls <strong>which packets drop early</strong> before that same office router's buffers hit 100%.</p>
+              <table class="mini-table">
+                <tbody>
+                  <tr>
+                    <th>RED</th>
+                    <td>Randomly drops packets before a queue fills completely so TCP file transfers slow down early.</td>
+                  </tr>
+                  <tr>
+                    <th>WRED</th>
+                    <td>Uses priority-weighted early drop thresholds across queues, shedding low-priority backup TCP packets sooner while protecting high-priority queues first.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </figure>
 
       <div class="sim-box" data-sim="packet-queue">
         <div class="sim-head">
@@ -903,52 +959,72 @@
 
       <figure class="block-b-figure">
         <div class="block-b-head">
-          <h3 class="block-b-title">Policy Distribution Architecture Using COPS and LDAP</h3>
+          <h3 class="block-b-title">Policy Distribution Architecture Using COPS and LDAP (University Media Studio Example)</h3>
         </div>
         <div class="block-b-canvas">
-          <svg viewBox="0 0 880 230" role="img" aria-label="Architecture diagram showing a central Policy Database containing what, when, and who rules communicating over COPS and LDAP with Routers and Switches, which enforce QoS and queuing for Users, Applications, and Storage">
-            <rect width="880" height="230" rx="8" fill="#141517" />
+          <svg viewBox="0 0 880 264" role="img" aria-label="Policy distribution diagram showing the central Policy Database storing what resources, when, and to whom rules for the University Media Studio, exchanged via COPS and LDAP with Routers and Switches, which enforce priority and queuing across Users and Groups, Applications and Compute, and Storage Clusters">
+            <rect width="880" height="264" rx="8" fill="#141517" />
+
+            <!-- All Connector Lines and Arrowheads (drawn BEFORE node rects and text) -->
+            <line x1="252" y1="100" x2="394" y2="100" stroke="#86a4c4" stroke-width="2.5" />
+            <polygon points="398,100 386,94 386,106" fill="#86a4c4" />
+
+            <line x1="256" y1="176" x2="398" y2="176" stroke="#74b0a8" stroke-width="2.5" />
+            <polygon points="252,176 264,170 264,182" fill="#74b0a8" />
+
+            <!-- Enforcement Bus: Routers & Switches -> Users, Apps & Storage -->
+            <line x1="602" y1="132" x2="628" y2="132" stroke="#86b392" stroke-width="2.5" />
+            <line x1="628" y1="60" x2="628" y2="204" stroke="#86b392" stroke-width="2.5" />
+            <line x1="628" y1="60" x2="650" y2="60" stroke="#86b392" stroke-width="2.5" />
+            <polygon points="654,60 642,54 642,66" fill="#86b392" />
+            <line x1="628" y1="132" x2="650" y2="132" stroke="#86b392" stroke-width="2.5" />
+            <polygon points="654,132 642,126 642,138" fill="#86b392" />
+            <line x1="628" y1="204" x2="650" y2="204" stroke="#86b392" stroke-width="2.5" />
+            <polygon points="654,204 642,198 642,210" fill="#86b392" />
 
             <!-- Policy Database -->
-            <rect x="28" y="42" width="210" height="146" rx="10" fill="#202124" stroke="#dca54c" stroke-width="2" />
-            <text x="133" y="72" text-anchor="middle" fill="#dca54c" font-family="Inter, sans-serif" font-size="13.5" font-weight="700">Policy Database</text>
-            <line x1="50" y1="84" x2="216" y2="84" stroke="#3c4043" stroke-width="1" />
-            <text x="133" y="106" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11.5">What: Network, compute, storage</text>
-            <text x="133" y="128" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11.5">When: Time windows &amp; schedules</text>
-            <text x="133" y="150" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11.5">Who: Users, groups, &amp; apps</text>
-            <text x="133" y="174" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10.5">Centralized rule store</text>
+            <rect x="24" y="34" width="228" height="196" rx="10" fill="#202124" stroke="#dca54c" stroke-width="2" />
+            <text x="138" y="62" text-anchor="middle" fill="#dca54c" font-family="Inter, sans-serif" font-size="13.5" font-weight="700">Policy Database</text>
+            <line x1="44" y1="74" x2="232" y2="74" stroke="#3c4043" stroke-width="1" />
+            <text x="138" y="98" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">What resources:</text>
+            <text x="138" y="114" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10.5">Priority queues &amp; storage</text>
+            <text x="138" y="142" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">When:</text>
+            <text x="138" y="158" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10.5">Live lecture hours (daytime)</text>
+            <text x="138" y="186" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">To whom:</text>
+            <text x="138" y="202" text-anchor="middle" fill="#dca54c" font-family="Inter, sans-serif" font-size="10.5" font-weight="600">University Media Studio</text>
 
-            <!-- COPS / LDAP Arrows -->
-            <line x1="238" y1="98" x2="364" y2="98" stroke="#86a4c4" stroke-width="2.5" />
-            <polygon points="368,98 356,92 356,104" fill="#86a4c4" />
-            <line x1="242" y1="132" x2="368" y2="132" stroke="#86a4c4" stroke-width="2.5" />
-            <polygon points="238,132 250,126 250,138" fill="#86a4c4" />
-            <rect x="256" y="72" width="96" height="22" rx="11" fill="#292a2d" stroke="#86a4c4" stroke-width="1.2" />
-            <text x="304" y="87" text-anchor="middle" fill="#86a4c4" font-family="Inter, sans-serif" font-size="11" font-weight="700">COPS / LDAP</text>
-            <text x="304" y="152" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10.5">Policy exchange</text>
+            <!-- COPS & LDAP Badges and Captions -->
+            <rect x="285" y="66" width="80" height="22" rx="11" fill="#292a2d" stroke="#86a4c4" stroke-width="1.2" />
+            <text x="325" y="81" text-anchor="middle" fill="#86a4c4" font-family="Inter, sans-serif" font-size="11" font-weight="700">COPS</text>
+            <text x="325" y="118" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10.5">Push rules &amp; decisions</text>
 
-            <!-- Network Devices -->
-            <rect x="370" y="42" width="224" height="146" rx="10" fill="#202124" stroke="#86b392" stroke-width="2" />
-            <text x="482" y="72" text-anchor="middle" fill="#86b392" font-family="Inter, sans-serif" font-size="13.5" font-weight="700">Network Devices</text>
-            <text x="482" y="92" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="11">Routers &amp; Switches</text>
-            <rect x="394" y="106" width="176" height="28" rx="6" fill="#292a2d" stroke="#3c4043" stroke-width="1" />
-            <text x="482" y="124" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11">Apply QoS Marks &amp; Priority</text>
-            <rect x="394" y="142" width="176" height="28" rx="6" fill="#292a2d" stroke="#3c4043" stroke-width="1" />
-            <text x="482" y="160" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11">Enforce Queuing &amp; WFQ</text>
+            <rect x="285" y="142" width="80" height="22" rx="11" fill="#292a2d" stroke="#74b0a8" stroke-width="1.2" />
+            <text x="325" y="157" text-anchor="middle" fill="#74b0a8" font-family="Inter, sans-serif" font-size="11" font-weight="700">LDAP</text>
+            <text x="325" y="194" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10.5">Query policy records</text>
 
-            <!-- Arrow to Endpoints -->
-            <line x1="594" y1="115" x2="650" y2="115" stroke="#e2e0d8" stroke-width="2.5" />
-            <polygon points="654,115 642,109 642,121" fill="#e2e0d8" />
+            <!-- Routers & Switches -->
+            <rect x="398" y="34" width="204" height="196" rx="10" fill="#202124" stroke="#86b392" stroke-width="2" />
+            <text x="500" y="64" text-anchor="middle" fill="#86b392" font-family="Inter, sans-serif" font-size="13.5" font-weight="700">Routers &amp; Switches</text>
+            <text x="500" y="84" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="11">Policy Enforcement</text>
+            <rect x="418" y="102" width="164" height="46" rx="6" fill="#292a2d" stroke="#3c4043" stroke-width="1" />
+            <text x="500" y="122" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">Apply QoS Priority</text>
+            <text x="500" y="139" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10.5">Top priority for studio</text>
+            <rect x="418" y="162" width="164" height="46" rx="6" fill="#292a2d" stroke="#3c4043" stroke-width="1" />
+            <text x="500" y="182" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">Enforce Queuing</text>
+            <text x="500" y="199" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10.5">Limit backups overnight</text>
 
-            <!-- Users, Apps & Storage -->
-            <rect x="656" y="34" width="196" height="46" rx="8" fill="#202124" stroke="#74b0a8" stroke-width="1.8" />
-            <text x="754" y="62" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="12.5" font-weight="700">Users &amp; Groups</text>
+            <!-- Users, Applications & Storage -->
+            <rect x="654" y="34" width="202" height="52" rx="8" fill="#202124" stroke="#74b0a8" stroke-width="1.8" />
+            <text x="755" y="56" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="12.5" font-weight="700">Users &amp; Groups</text>
+            <text x="755" y="74" text-anchor="middle" fill="#dca54c" font-family="Inter, sans-serif" font-size="10.5" font-weight="600">University Media Studio</text>
 
-            <rect x="656" y="92" width="196" height="46" rx="8" fill="#202124" stroke="#74b0a8" stroke-width="1.8" />
-            <text x="754" y="120" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="12.5" font-weight="700">Applications &amp; Compute</text>
+            <rect x="654" y="106" width="202" height="52" rx="8" fill="#202124" stroke="#74b0a8" stroke-width="1.8" />
+            <text x="755" y="128" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="12.5" font-weight="700">Applications &amp; Compute</text>
+            <text x="755" y="146" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10.5">Live lecture broadcasts</text>
 
-            <rect x="656" y="150" width="196" height="46" rx="8" fill="#202124" stroke="#74b0a8" stroke-width="1.8" />
-            <text x="754" y="178" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="12.5" font-weight="700">Storage Resources</text>
+            <rect x="654" y="178" width="202" height="52" rx="8" fill="#202124" stroke="#74b0a8" stroke-width="1.8" />
+            <text x="755" y="200" text-anchor="middle" fill="#e2e0d8" font-family="Inter, sans-serif" font-size="12.5" font-weight="700">Storage Clusters</text>
+            <text x="755" y="218" text-anchor="middle" fill="#b8b4ac" font-family="Inter, sans-serif" font-size="10.5">Overnight archive backups</text>
           </svg>
         </div>
       </figure>
