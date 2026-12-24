@@ -77,7 +77,7 @@
         "COPS and LDAP"
       ],
       "built": true,
-      "studyMinutes": 38,
+      "studyMinutes": 41,
       "alreadyTaughtSummary": "Taught Performance definition (capacity, delay, RMA), goal refinement (requirements specs, flow specs, flow maps), and 4 mechanisms (QoS, Prioritization/Scheduling/Queuing, SLAs, Policies). Covered IntServ (RSVP, GS vs. Controlled Load, per-flow state limit) vs. DiffServ (IPv4 ToS byte, Best Effort, AF, EF) and hybrid Access/Distribution/Core translation. Covered Prioritization, Scheduling (WFQ, CBQ), and 5 Queuing mechanisms (FIFO, CBQ, Flow-based WFQ without ACLs vs. CBWFQ with ACLs/bandwidth-as-weight/queue limits, RED, WRED). Covered Exercise 2 WFQ proportional bandwidth allocation (100 Mb/s 4:3:1 all-active & video-idle traces, 60 Mb/s 3:2:1 quick ref, 120/80/90/40 Mb/s checks) with interactive WFQ simulator. Covered SLAs (Capacity, Delay, RMA metrics; Basic/Silver/Gold/Platinum tiers) and Policies (policy database, COPS, LDAP). Examples used: corporate call center, regional airline, retail checkout, logistics dispatch, university media studio, broadcast studio, electronic trading desk."
     },
     {

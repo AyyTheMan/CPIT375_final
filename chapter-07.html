@@ -66,25 +66,37 @@
 
       <div class="block-a-prose">
         <h3>What Network Management Does</h3>
-        <p><strong>Network Management (NM)</strong> is the set of functions used to control, plan, allocate, deploy, coordinate, and monitor network resources. Without an NM architecture, administrators cannot tell whether links are healthy, reconfigure routers smoothly, or prove that the network is honoring its service promises.</p>
-        <p>When designing an NM architecture, engineers analyze five core areas:</p>
-        <ol>
-          <li><strong>Selecting the NM protocol:</strong> Choosing which management protocol devices and monitoring stations will speak so every router, switch, and server can share status data reliably.</li>
-          <li><strong>Reconfiguring for changing requirements:</strong> Planning how to update network settings quickly whenever user needs, applications, or traffic patterns change.</li>
-          <li><strong>Centralized system monitoring:</strong> Making it possible to watch the entire network from one central location or management device instead of inspecting hardware one box at a time.</li>
-          <li><strong>Verifying SLA and policy compliance:</strong> Testing actual service behavior to check whether service providers comply with their <strong>Service-Level Agreements (SLAs)</strong> and policies.</li>
-          <li><strong>Proactive monitoring:</strong> Spotting developing performance issues early so engineers fix them before users, applications, or devices feel any impact. For example: detecting a steadily filling router buffer early lets staff adjust traffic paths before connections stall.</li>
-        </ol>
+        <p><strong>Network Management (NM)</strong> is the set of functions used to control, plan, allocate, deploy, coordinate, and monitor network resources. When designing an NM architecture, engineers analyze five core areas:</p>
+        <ul>
+          <li><strong>NM protocol selection:</strong> Choose which management protocol routers, switches, and monitoring stations speak so status data travels reliably.</li>
+          <li><strong>Network reconfiguration:</strong> Plan how to adjust device settings quickly whenever user needs, applications, or traffic patterns change.</li>
+          <li><strong>Single-location monitoring:</strong> Watch the entire system from one central location or management device instead of checking boxes individually.</li>
+          <li><strong>SLA and policy compliance:</strong> Test live service behavior to verify that service providers comply with their <strong>Service-Level Agreements (SLAs)</strong> and policies.</li>
+          <li><strong>Proactive monitoring:</strong> Spot developing performance problems before users, applications, or devices feel any impact. For example: catching a steadily filling router buffer lets staff reroute traffic before connections stall.</li>
+        </ul>
 
         <h3>The Five-Layer NM Hierarchy</h3>
-        <p>Network management responsibilities form a five-layer pyramid ordered from the most abstract business decisions at the top down to the most concrete hardware operations at the bottom. Each layer builds directly on the layer below it:</p>
+        <p>Network management responsibilities form a five-layer pyramid ordered from the most abstract business decisions at the top down to the most concrete hardware control at the bottom:</p>
         <ol>
-          <li><strong>Business Management (top, most abstract):</strong> Sets high-level organizational direction, including IT budgets, resource allocation, long-term planning, and formal business agreements.</li>
-          <li><strong>Service Management:</strong> Focuses on delivering usable services to end users. For service providers, this means ensuring customers reliably receive access bandwidth, data storage, and application delivery.</li>
-          <li><strong>Network Management:</strong> Oversees all devices working together across the entire network so overall connectivity and traffic flow stay healthy.</li>
-          <li><strong>Element Management:</strong> Administers a group of similar devices as one coordinated fleet, such as managing all access routers or all subscriber management systems together.</li>
-          <li><strong>Network-Element Management (bottom, most concrete):</strong> Controls a single individual piece of hardware, such as inspecting or configuring one router, one switch, or one hub.</li>
+          <li><strong>Business Management (top, most abstract):</strong> Sets organizational direction through IT budgets, resource allocation, long-term planning, and formal agreements.</li>
+          <li><strong>Service Management:</strong> Delivers usable services to end users. For example: service providers ensure customers receive promised access bandwidth, data storage, and application delivery.</li>
+          <li><strong>Network Management:</strong> Coordinates all devices working together across the entire network so overall connectivity stays healthy.</li>
+          <li><strong>Element Management:</strong> Administers a group of similar devices as one coordinated fleet. Examples include managing all access routers or all subscriber management systems together.</li>
+          <li><strong>Network-Element Management (bottom, most concrete):</strong> Controls one individual hardware box. Examples include inspecting or configuring a single router, switch, or hub.</li>
         </ol>
+        <div class="note-box">
+          <strong>How to tell Element vs. Network-Element apart:</strong> Focus on <em>how many devices</em> you are managing. A family or group of similar devices (such as all access routers) is <strong>Element Management</strong>; one single physical box (one router, switch, or hub) is <strong>Network-Element Management</strong>.
+        </div>
+        <div class="anchor-box">
+          <p class="anchor-title">Putting It All Together: One Campus Network Upgrade</p>
+          <ul>
+            <li>Approving the yearly IT budget and ISP contract &rarr; <strong>Business Management</strong></li>
+            <li>Delivering higher campus bandwidth, student data storage, and portal access &rarr; <strong>Service Management</strong></li>
+            <li>Coordinating routing health and backbone capacity across every building &rarr; <strong>Network Management</strong></li>
+            <li>Updating policies across the entire fleet of 24 campus access routers at once &rarr; <strong>Element Management</strong></li>
+            <li>Adjusting port and buffer settings on one single switch in Building B &rarr; <strong>Network-Element Management</strong></li>
+          </ul>
+        </div>
       </div>
 
       <figure class="block-b-figure">
@@ -132,17 +144,25 @@
 
       <div class="block-a-prose">
         <h3>Two Core Functions and Three Measurable Scopes</h3>
-        <p>At an operational level, every NM system relies on two basic functions to keep network hardware visible and under control:</p>
-        <ol>
-          <li><strong>NM Information Transport:</strong> Moves management data back and forth across the NM infrastructure between managed devices (such as hosts, switches, and IP routers) and an <strong>Element Management System (EMS)</strong>, the management platform overseeing them.</li>
-          <li><strong>Element Management:</strong> Directly manages individual devices across accounting, configuration, performance, and security (with fault management added when we cover the complete <strong>FCAPS (Fault, Configuration, Accounting, Performance, and Security)</strong> framework in Topic 5).</li>
-        </ol>
-        <p>To track how network hardware such as routers, switches, hubs, and <strong>Network Interface Cards (NICs)</strong> behaves in real time, NM measures characteristics across three distinct scopes:</p>
-        <ol>
-          <li><strong>End-to-End Scope:</strong> Measures the complete path from a source host all the way to a destination host, showing what users actually experience. Examples include availability, capacity, jitter, and overall network utilization.</li>
-          <li><strong>Per-Link and Per-Network Scope:</strong> Measures individual links and intermediate network clouds along the path, such as propagation delay and link utilization.</li>
-          <li><strong>Per-Element Scope:</strong> Focuses on a single host, switch, or router to check internal device behavior, such as IP forwarding rates and router buffer utilization.</li>
-        </ol>
+        <p>Every operational NM system performs two basic jobs to keep network hardware visible and controllable:</p>
+        <ul>
+          <li><strong>NM Information Transport:</strong> Moves management data across the NM infrastructure between managed devices (hosts, switches, and IP routers) and an <strong>Element Management System (EMS)</strong>.</li>
+          <li><strong>Element Management:</strong> Controls individual devices across accounting, configuration, performance, and security (with fault management added in the complete <strong>FCAPS (Fault, Configuration, Accounting, Performance, and Security)</strong> framework in Topic 5).</li>
+        </ul>
+        <p>To check how routers, switches, hubs, and <strong>Network Interface Cards (NICs)</strong> behave in real time, NM measures characteristics across three scopes:</p>
+        <ul>
+          <li><strong>End-to-End Scope:</strong> Measures the complete path from source host to destination host to reflect user experience. Examples include availability, capacity, jitter, and overall network utilization.</li>
+          <li><strong>Per-Link and Per-Network Scope:</strong> Measures individual links and intermediate network clouds along the path. Examples include propagation delay and link utilization.</li>
+          <li><strong>Per-Element Scope:</strong> Inspects internal behavior inside a single host, switch, or router. Examples include IP forwarding rates and router buffer utilization.</li>
+        </ul>
+        <div class="anchor-box">
+          <p class="anchor-title">Putting It All Together: One Live Video Call</p>
+          <ul>
+            <li>Checking IP forwarding rate and buffer utilization on the office edge router &rarr; <strong>Per-Element Scope</strong></li>
+            <li>Measuring propagation delay and link utilization across the fiber link and ISP network cloud &rarr; <strong>Per-Link / Per-Network Scope</strong></li>
+            <li>Tracking call availability, capacity, jitter, and overall network utilization from laptop to server &rarr; <strong>End-to-End Scope</strong></li>
+          </ul>
+        </div>
       </div>
 
       <figure class="block-b-figure">
@@ -292,21 +312,32 @@
 
       <div class="block-a-prose">
         <h3>SNMP Architecture, Commands, and MIBs</h3>
-        <p>A <strong>network management protocol</strong> retrieves, modifies, and transports management data across a network. The two major protocols studied in this course are <strong>Simple Network Management Protocol (SNMP)</strong> and <strong>Common Management Information Protocol (CMIP)</strong>, including its TCP/IP version, <strong>CMIP over TCP/IP (CMOT)</strong>.</p>
-        <p><strong>SNMP</strong> is by far the most widely used NM protocol for collecting device metrics and configuring parameters. Because earlier SNMP versions lacked strong security, <strong>SNMPv3</strong> upgraded the protocol by adding stronger authentication.</p>
-        <p>Every SNMP deployment connects three cooperating elements:</p>
-        <ol>
-          <li><strong>Managers:</strong> Central management software platforms that communicate with managed devices, request status data, and collect alerts.</li>
-          <li><strong>Agents:</strong> Software modules running inside devices such as workstations, switches, routers, hubs, printers, and servers that read local hardware status and report back to Managers.</li>
-          <li><strong>Management Information Bases (MIBs):</strong> Structured text files that define all the managed data objects exchanged between Managers and Agents. For example: a Manager reads per-interface MIB counters (such as received bytes or packet errors) from a router Agent to verify link availability.</li>
-        </ol>
-        <p>Managers and Agents exchange information using four straightforward SNMP commands:</p>
-        <ol>
-          <li><strong><code>get</code> (Manager to Agent):</strong> Requests the current value of one specific MIB parameter from a managed device, such as checking how many bytes an interface has received.</li>
-          <li><strong><code>get-next</code> (Manager to Agent):</strong> Steps through a MIB list or table by requesting the very next parameter in sequence, without needing to know every exact entry name in advance.</li>
-          <li><strong><code>set</code> (Manager to Agent):</strong> Modifies a parameter value on a managed device so an administrator can update its configuration remotely.</li>
-          <li><strong><code>trap</code> (Agent to Manager):</strong> Sends an immediate, unsolicited alert from the managed device to the Manager whenever a special event occurs, such as crossing a performance threshold.</li>
-        </ol>
+        <p>A <strong>network management protocol</strong> retrieves, modifies, and transports management data across a network. The two major protocols are <strong>Simple Network Management Protocol (SNMP)</strong> and <strong>Common Management Information Protocol (CMIP)</strong>, including <strong>CMIP over TCP/IP (CMOT)</strong>. <strong>SNMP</strong> is the most widely used NM protocol for collecting and configuring device parameters, and <strong>SNMPv3</strong> upgrades earlier versions with stronger authentication.</p>
+        <h4>Three SNMP Architecture Elements</h4>
+        <ul>
+          <li><strong>Managers (software):</strong> Central management software that talks to managed devices, polls parameters, and collects alerts.</li>
+          <li><strong>Agents (device software):</strong> Software inside devices such as workstations, switches, routers, hubs, printers, and servers that supplies local status to Managers.</li>
+          <li><strong>Management Information Bases (MIBs):</strong> Structured text files defining the managed data objects exchanged between Managers and Agents. Examples include per-interface counters like <code>ifInOctets</code>, <code>ifOutOctets</code>, and <code>ifInErrors</code> used to verify network availability.</li>
+        </ul>
+        <h4>Manager-to-Agent Queries and Edits</h4>
+        <ul>
+          <li><strong><code>get</code>:</strong> Retrieves the current value of one specific MIB parameter from an Agent. For example: querying <code>ifInErrors</code> on port 1 to check for corrupted inbound packets.</li>
+          <li><strong><code>get-next</code>:</strong> Steps through a MIB list or table by requesting the very next parameter in sequence without knowing its exact name beforehand.</li>
+          <li><strong><code>set</code>:</strong> Modifies a parameter value on a managed device to update its configuration remotely.</li>
+        </ul>
+        <h4>Agent-to-Manager Alerts</h4>
+        <ul>
+          <li><strong><code>trap</code>:</strong> Sends an immediate, unsolicited alert from the Agent to the Manager when a special event happens, such as crossing a threshold.</li>
+        </ul>
+        <div class="anchor-box">
+          <p class="anchor-title">Putting It All Together: One Overheating Switch</p>
+          <ul>
+            <li>Switch temperature crosses its safety limit and the Agent alerts the console immediately &rarr; <strong><code>trap</code></strong></li>
+            <li>Manager queries the exact outbound error counter (<code>ifOutErrors</code>) on the affected uplink port &rarr; <strong><code>get</code></strong></li>
+            <li>Manager steps down the switch interface table row by row to inspect neighboring ports &rarr; <strong><code>get-next</code></strong></li>
+            <li>Manager remotely shuts down the failing port to protect the rest of the network &rarr; <strong><code>set</code></strong></li>
+          </ul>
+        </div>
       </div>
 
       <figure class="block-b-figure">
@@ -384,14 +415,15 @@
 
       <div class="block-a-prose">
         <h3>CMIP and CMOT vs. SNMP Trade-Offs</h3>
-        <p><strong>CMIP</strong> (and <strong>CMOT</strong>, which adapts CMIP to run over TCP/IP) does the same basic job as SNMP: collecting metrics and setting device parameters. Although CMIP was originally proposed to replace SNMP, it never achieved wide adoption.</p>
-        <p>Comparing CMIP/CMOT against SNMP comes down to four practical engineering trade-offs:</p>
+        <p><strong>CMIP</strong> (and <strong>CMOT</strong>, which adapts CMIP to run over TCP/IP) collects and sets device parameters just like SNMP. Although CMIP was originally proposed to replace SNMP, its heavier footprint kept real-world adoption low.</p>
         <ul>
-          <li><strong>Security and authorization:</strong> CMIP is safer than base SNMP out of the box because it includes built-in security features such as native <strong>authorization</strong> and <strong>access control</strong>, whereas SNMP added stronger authentication later in <strong>SNMPv3</strong>.</li>
-          <li><strong>System resource cost:</strong> CMIP requires noticeably more CPU and memory on managed devices. For example: a lightweight office printer or simple edge switch easily runs an SNMP Agent, while CMIP can strain low-power hardware.</li>
-          <li><strong>Protocol complexity:</strong> CMIP uses a heavier, more complex structure, whereas SNMP stays simple and easy to deploy with just four core commands.</li>
-          <li><strong>Real-world adoption:</strong> Because SNMP is simpler, lighter on device resources, and now backed by SNMPv3 authentication, SNMP remains the dominant choice while CMIP/CMOT saw very limited adoption.</li>
+          <li><strong>Built-in security:</strong> CMIP is safer than base SNMP because it includes native <strong>authorization</strong> and <strong>access control</strong>, whereas SNMP added stronger authentication later in <strong>SNMPv3</strong>.</li>
+          <li><strong>System resource cost:</strong> CMIP requires noticeably more CPU and memory on managed devices. For example: a lightweight office printer or basic edge switch easily runs an SNMP Agent, while CMIP can strain low-power hardware.</li>
+          <li><strong>Simplicity and adoption:</strong> SNMP stays simple with four commands and dominates real-world deployments, while CMIP/CMOT is more complex and rarely adopted.</li>
         </ul>
+        <div class="note-box">
+          <strong>How to tell them apart:</strong> <strong>CMIP/CMOT</strong> has built-in authorization and access control from the start, but it is resource-heavy and rarely adopted. <strong>SNMP</strong> is simpler, lighter, and widely used across network devices, with <strong>SNMPv3</strong> adding secure authentication.
+        </div>
       </div>
 
       <figure class="block-b-figure">
@@ -476,31 +508,31 @@
 
       <div class="block-a-prose">
         <h3>Monitoring Modes, Pipeline, and Event Notification</h3>
-        <p>Network management accomplishes its daily work through three distinct classes of mechanisms:</p>
-        <ol>
+        <p>Network management accomplishes its daily work through three mechanism classes:</p>
+        <ul>
           <li><strong>Monitoring Mechanisms:</strong> Gather live values for end-to-end, per-link/per-network, and per-element characteristics.</li>
-          <li><strong>Instrumentation Mechanisms:</strong> Provide the hands-on tools and utilities that collect data directly from network hardware.</li>
-          <li><strong>Configuration Mechanisms:</strong> Let administrators modify device settings and push configuration files onto hardware.</li>
-        </ol>
-        <p>Monitoring collects device measurements using two complementary modes:</p>
-        <ol>
-          <li><strong>Polling:</strong> The management station asks devices for status updates on a fixed schedule, such as sending periodic SNMP <code>get</code> requests.</li>
-          <li><strong>Event Notifications:</strong> A managed device immediately sends an alert when something noteworthy occurs, such as firing an SNMP <code>trap</code>.</li>
-        </ol>
-        <p>Every monitoring system moves collected data through a four-element monitoring process:</p>
+          <li><strong>Instrumentation Mechanisms:</strong> Provide the tools and utilities that pull management data directly from hardware.</li>
+          <li><strong>Configuration Mechanisms:</strong> Modify device parameters and transfer configuration files onto hardware.</li>
+        </ul>
+        <h4>Two Monitoring Modes</h4>
+        <ul>
+          <li><strong>Polling:</strong> The management station requests readings on a fixed schedule. For example: sending periodic SNMP <code>get</code> requests.</li>
+          <li><strong>Event Notifications:</strong> A managed device sends an immediate alert when a noteworthy event occurs. For example: firing an unsolicited SNMP <code>trap</code>.</li>
+        </ul>
+        <h4>Four-Element Monitoring Pipeline</h4>
         <ol>
           <li><strong>NM Data Collection:</strong> Gathers raw readings directly from network elements across the system.</li>
-          <li><strong>NM Data Processing:</strong> Cleans, evaluates, and converts raw readings into actionable health metrics and alerts.</li>
-          <li><strong>NM Data Display:</strong> Presents network status visually to operators, abstracting complex subnetworks as simple symbols such as clouds.</li>
+          <li><strong>NM Data Processing:</strong> Evaluates and converts raw readings into actionable health metrics and alerts.</li>
+          <li><strong>NM Data Display:</strong> Shows live status to operators, abstracting complex subnetworks as simple symbols such as clouds.</li>
           <li><strong>NM Data Storage:</strong> Saves monitoring records to semi-permanent or permanent storage for audits and long-term planning.</li>
         </ol>
-        <p>Together, these monitoring tools support four major NM task categories:</p>
-        <ol>
-          <li><strong>Monitoring for Event Notification:</strong> Watches for any noteworthy occurrence (called an <strong>event</strong>), such as a device fault, a threshold crossing, or an informational notice. Depending on priority, the event is logged, displayed on screen, or triggers an alarm. For example: using <code>ping</code>, which sends <strong>Internet Control Message Protocol (ICMP)</strong> Echo Request and Reply messages to measure round-trip delay against a <strong>100 ms threshold</strong>, triggers an alarm every time a delay spike climbs above 100 ms.</li>
-          <li><strong>Monitoring for Trend Analysis and Planning:</strong> Tracks slow, long-term performance shifts over weeks or months to plan future upgrades.</li>
-          <li><strong>Configuration of Network Parameters:</strong> Updates router, switch, and host settings to keep the network operating as designed.</li>
+        <h4>Four NM Task Categories</h4>
+        <ul>
+          <li><strong>Monitoring for Event Notification:</strong> Watches for any noteworthy <strong>event</strong> (device fault, threshold crossing, or informational notice) and logs, displays, or raises an alarm by priority. For example: <code>ping</code> uses <strong>Internet Control Message Protocol (ICMP)</strong> Echo messages to measure round-trip delay against a <strong>100 ms threshold</strong>, triggering an alarm every time delay spikes above 100 ms.</li>
+          <li><strong>Monitoring for Trend Analysis and Planning:</strong> Tracks gradual performance shifts over weeks or months to plan capacity upgrades.</li>
+          <li><strong>Configuration of Network Parameters:</strong> Sets and updates router, switch, and host settings to control network operation.</li>
           <li><strong>Troubleshooting:</strong> Diagnoses and repairs active faults through a structured four-stage cycle.</li>
-        </ol>
+        </ul>
       </div>
 
       <figure class="block-b-figure">
@@ -556,13 +588,16 @@
 
       <div class="block-a-prose">
         <h3>Trend Analysis, Planning, and Troubleshooting</h3>
-        <p>Unlike fast event alarms that catch sudden spikes, <strong>Monitoring for Trend Analysis and Planning</strong> collects metrics continuously over weeks or months using longer polling intervals (minutes or hours rather than seconds). Plotting long-term curves for <strong>Availability</strong>, <strong>Delay</strong>, and <strong>% Utilization</strong> reveals steady traffic growth so planners can upgrade links before congestion arrives.</p>
-        <p>When a fault does strike, engineers use <strong>Troubleshooting</strong>, guided by knowledge of likely failure modes, their observable effects, and proven corrective actions. Troubleshooting follows four ordered stages:</p>
+        <p><strong>Monitoring for Trend Analysis and Planning</strong> collects metrics continuously over weeks or months using longer polling intervals (minutes or hours rather than seconds). Plotting long-term curves for <strong>Availability</strong>, <strong>Delay</strong>, and <strong>% Utilization</strong> reveals steady growth so planners can expand capacity before congestion arrives.</p>
+        <div class="note-box">
+          <strong>How to tell Event Notification vs. Trend Analysis apart:</strong> <strong>Event Notification</strong> uses short intervals and sharp thresholds (such as a 100 ms Ping alarm) to catch sudden faults immediately. <strong>Trend Analysis</strong> uses longer intervals (minutes or hours) plotted across weeks or months to forecast capacity growth.
+        </div>
+        <p>When a fault strikes, <strong>Troubleshooting</strong> applies knowledge of likely failure modes, observable effects, and corrective actions across four ordered stages:</p>
         <ol>
-          <li><strong>Notification:</strong> Learning that a problem exists through an alarm, an SNMP trap, or a user report.</li>
+          <li><strong>Notification:</strong> Learning that a problem exists via an alarm, an SNMP <code>trap</code>, or a user report.</li>
           <li><strong>Isolation:</strong> Narrowing the outage down from the whole network to a specific link, subnet, or device.</li>
           <li><strong>Identification:</strong> Pinpointing the exact root cause inside that isolated device or link.</li>
-          <li><strong>Resolution:</strong> Applying the fix and verifying that normal connectivity is restored. For example: in Lab 07 connectivity diagnostics, an engineer receives a loss-of-reachability notice, isolates the failing hop with <code>ping</code> tests, identifies the broken link or misconfigured device, and restores end-to-end connectivity.</li>
+          <li><strong>Resolution:</strong> Applying the fix and confirming normal service is restored. For example: in Lab 07 diagnostics, an engineer receives a reachability notice, isolates the failing hop with <code>ping</code>, identifies the broken link or misconfigured device, and restores connectivity.</li>
         </ol>
       </div>
 
@@ -636,24 +671,31 @@
 
       <div class="block-a-prose">
         <h3>Instrumentation, Dependability, and Configuration</h3>
-        <p><strong>Instrumentation Mechanisms</strong> are the practical tools and utilities that actually pull management data from the network. They fall into three categories:</p>
-        <ol>
-          <li><strong>Network access via SNMP:</strong> Automated protocol requests that read structured MIB counters from managed devices across the network.</li>
-          <li><strong>Monitoring utilities:</strong> Everyday diagnostic commands such as <code>ping</code> (checking reachability and delay), <code>traceroute</code> (tracing hop-by-hop paths), and <code>tcpdump</code> (capturing and inspecting live packets).</li>
-          <li><strong>Direct access tools:</strong> Hands-on connections directly to a device using <code>telnet</code>, <strong>File Transfer Protocol (FTP)</strong>, or a physical <strong>console port</strong> connection.</li>
-        </ol>
-        <p>A critical design rule is <strong>dependability of instrumentation</strong>: the NM system itself must never be the first thing to fail during an outage. Architects build dependable instrumentation in two ways:</p>
+        <p><strong>Instrumentation Mechanisms</strong> are the tools and utilities that gather management data directly from hardware, organized into three groups:</p>
         <ul>
-          <li><strong>Physical separation:</strong> Spreading collectors, processors, displays, and storage across separate physical locations so one local outage cannot take down the entire management view.</li>
-          <li><strong>Replication:</strong> Running backup copies of management components across the network so losing any single unit causes minimal loss of manageability.</li>
+          <li><strong>Network access via SNMP:</strong> Automated protocol requests that read structured MIB counters across the network.</li>
+          <li><strong>Monitoring utilities:</strong> Diagnostic commands for live testing. Examples include <code>ping</code> (reachability and delay), <code>traceroute</code> (hop-by-hop path tracing), and <code>tcpdump</code> (live packet capture).</li>
+          <li><strong>Direct access tools:</strong> Hands-on connections directly to a device via <code>telnet</code>, <strong>File Transfer Protocol (FTP)</strong>, or a physical <strong>console port</strong>.</li>
         </ul>
-        <p><strong>Configuration Mechanisms</strong> allow administrators to set device parameters and control hardware operation, using either <strong>Direct Access</strong> (a local EMS directly attached to the device) or <strong>Remote Access</strong> (a remote EMS communicating across the network). Examples include four common methods:</p>
-        <ol>
+        <h4>Dependability of Instrumentation</h4>
+        <p>The NM system must never be the first thing to fail during an outage. Architects build dependability by <strong>physically separating</strong> and <strong>replicating</strong> collectors, processors, displays, and storage across the network so losing any single unit causes minimal loss of manageability.</p>
+        <h4>Configuration Mechanisms</h4>
+        <p><strong>Configuration Mechanisms</strong> set device parameters using either <strong>Direct Access</strong> (a local EMS directly attached to the device) or <strong>Remote Access</strong> (a remote EMS over the network). Examples include four standard methods:</p>
+        <ul>
           <li><strong>SNMP <code>set</code> commands:</strong> Remotely writes updated values to specific MIB parameters on managed devices.</li>
-          <li><strong>Telnet and CLI:</strong> Opens a text terminal session so an engineer can type commands directly into the device's <strong>Command Line Interface (CLI)</strong>.</li>
-          <li><strong>HTTP web interface:</strong> Lets staff configure device settings through a graphical web page hosted on the device.</li>
-          <li><strong>FTP configuration file downloads:</strong> Pulls complete, saved configuration files from NM Data Storage onto target network hardware.</li>
-        </ol>
+          <li><strong>Telnet and CLI:</strong> Opens a text session to type commands into the device's <strong>Command Line Interface (CLI)</strong>.</li>
+          <li><strong>HTTP web interface:</strong> Configures device settings through a browser page hosted over <strong>Hypertext Transfer Protocol (HTTP)</strong>.</li>
+          <li><strong>FTP configuration downloads:</strong> Pulls complete saved configuration files from NM Data Storage onto target hardware.</li>
+        </ul>
+        <div class="anchor-box">
+          <p class="anchor-title">Putting It All Together: One Failing Branch Link</p>
+          <ul>
+            <li>ICMP Ping delay crosses 100 ms and triggers an immediate console alarm &rarr; <strong>Monitoring (Event Notification)</strong></li>
+            <li>Engineer runs <code>traceroute</code> and <code>tcpdump</code> to inspect failing hops and live packets &rarr; <strong>Instrumentation</strong></li>
+            <li>Team steps from alarm to the branch router, finds a bad port setting, and verifies the fix &rarr; <strong>Troubleshooting (4-Stage Cycle)</strong></li>
+            <li>Engineer uses Remote Access to pull a verified backup config file via FTP &rarr; <strong>Configuration</strong></li>
+          </ul>
+        </div>
       </div>
 
       <figure class="block-b-figure">
@@ -748,18 +790,18 @@
 
       <div class="block-a-prose">
         <h3>Why Monitoring Overhead Matters (Worked 100-Device Calculation)</h3>
-        <p>Polling more devices and tracking more characteristics consumes more network link capacity, device CPU, memory, and storage. Because monitoring traffic is <strong>not insignificant</strong>, engineers calculate the exact bandwidth and storage load before turning on a polling schedule.</p>
-        <p>For example: consider the standard 100-device network from the course slides. An administrator polls <strong>100 network devices</strong>, each having <strong>4 interfaces</strong> and <strong>8 characteristics</strong> per interface, every <strong>5 seconds</strong>. Each characteristic carries <strong>8 bytes of raw data</strong> plus <strong>60 bytes of protocol overhead</strong>:</p>
+        <p>Polling more devices and characteristics consumes more link capacity, CPU, memory, and storage. Because monitoring traffic is <strong>not insignificant</strong>, engineers calculate exact traffic and storage loads before enabling a polling schedule.</p>
+        <p>For example: consider the course benchmark of <strong>100 network devices</strong>, <strong>4 interfaces</strong> per device, and <strong>8 characteristics</strong> per interface, polled every <strong>5 seconds</strong>, with <strong>8 bytes of raw data</strong> plus <strong>60 bytes of protocol overhead</strong> per characteristic:</p>
         <ol>
           <li><strong>Total characteristics per poll:</strong> <code>100 devices &times; 4 interfaces &times; 8 characteristics = 3,200 characteristics</code>.</li>
-          <li><strong>Traffic per polling session (bytes and bits):</strong> Each characteristic sends <code>8 + 60 = 68 bytes</code> over the wire, giving <code>3,200 &times; 68 = 217,600 bytes = 217.6 KB</code> per session. Converting bytes to bits (<code>&times; 8</code>) yields <code>217.6 KB &times; 8 = 1,740.8 Kb &approx; 1.74 Mb</code> per session.</li>
+          <li><strong>Traffic per polling session (bytes to bits):</strong> Each characteristic sends <code>8 + 60 = 68 bytes</code>, giving <code>3,200 &times; 68 = 217,600 bytes = 217.6 KB</code>. Multiply bytes by 8 to get bits: <code>217.6 KB &times; 8 = 1,740.8 Kb &approx; 1.74 Mb</code> per session.</li>
           <li><strong>Average NM data rate per second:</strong> Divide session bits by the 5-second interval: <code>1.74 Mb / 5 s = 0.348 Mb/s = 348 kb/s</code> (exact: <code>348.16 kb/s</code>).</li>
           <li><strong>Polling intervals per hour:</strong> <code>(60 &times; 60) / 5 s = 720 intervals/hour</code>.</li>
-          <li><strong>Total daily network traffic:</strong> Multiply session bits by intervals per day: <code>1.74 Mb &times; 720 &times; 24 = 30,067.2 Mb &approx; 30.1 Gb/day</code> (exact unrounded: <code>30.08 Gb/day</code>; rounded to <code>30.2 Gb/day</code> in the course slides).</li>
-          <li><strong>Daily storage requirement (raw data ONLY):</strong> Protocol headers are stripped before saving data, so disk storage counts only the 8 raw data bytes: <code>3,200 &times; 8 bytes &times; 720 &times; 24 = 442,368,000 bytes &approx; 442 MB/day</code>.</li>
+          <li><strong>Total daily network traffic:</strong> Multiply session bits across all daily intervals: <code>1.74 Mb &times; 720 &times; 24 = 30,067.2 Mb &approx; 30.1 Gb/day</code> (exact unrounded: <code>30.08 Gb/day</code>; reported as <code>30.2 Gb/day</code> in the course slides).</li>
+          <li><strong>Daily storage requirement (raw data ONLY):</strong> Strip protocol headers and count raw bytes only: <code>3,200 &times; 8 bytes &times; 720 &times; 24 = 442,368,000 bytes &approx; 442 MB/day</code>.</li>
         </ol>
         <div class="note-box">
-          <strong>Note: Key Calculation Boundaries.</strong> First, notice the slide rounding convention: using decimal prefixes (1,000 bytes = 1 KB, 1,000 Kb = 1 Mb), exact unrounded daily traffic is <code>1.7408 &times; 720 &times; 24 = 30.08 Gb/day</code>, while the course slides report <code>30.2 Gb/day</code>. Second, always separate <strong>network traffic</strong> (includes 60-byte protocol overhead and converts bytes to bits with <code>&times; 8</code>) from <strong>daily storage</strong> (uses raw data bytes only, excluding protocol overhead).
+          <strong>How to tell Network Traffic vs. Daily Storage apart:</strong> <strong>Network traffic</strong> includes the 60-byte protocol overhead and multiplies bytes by <code>8</code> into bits (using decimal prefixes: 1,000 bytes = 1 KB, 1,000 Kb = 1 Mb; exact unrounded daily traffic is <code>30.08 Gb/day</code>, printed as <code>30.2 Gb/day</code> in the slides). <strong>Daily storage</strong> strips protocol headers completely and stays in raw bytes only (<code>442 MB/day</code>).
         </div>
       </div>
 
@@ -838,19 +880,17 @@
 
       <div class="block-a-prose">
         <h3>Scaling Network Management Traffic (LAN and WAN Rules)</h3>
-        <p>Once you calculate monitoring traffic, you compare it against the capacity of the <strong>Local Area Network (LAN)</strong> or <strong>Wide Area Network (WAN)</strong> carrying those polls so management traffic never starves user applications.</p>
-        <p>Every subnet's NM traffic rate depends on four adjustable traffic variables:</p>
-        <ol>
+        <p>Engineers compare calculated NM traffic against the capacity of the <strong>Local Area Network (LAN)</strong> or <strong>Wide Area Network (WAN)</strong> so monitoring never starves user applications. Every subnet's NM traffic rate depends on four adjustable variables:</p>
+        <ul>
           <li><strong>Number of devices:</strong> How many routers, switches, servers, or hosts are polled on the subnet.</li>
           <li><strong>Average interfaces per device:</strong> How many active ports or links are monitored on each device.</li>
           <li><strong>Number of parameters collected:</strong> How many MIB characteristics are read from each interface.</li>
-          <li><strong>Polling frequency or interval:</strong> How often the monitor requests fresh values (shorter intervals create heavier traffic).</li>
-        </ol>
-        <p>To keep monitoring overhead healthy as networks scale, the course defines two deployment recommendations:</p>
-        <ol>
-          <li><strong>Recommendation 1 (LAN Scaling):</strong> Start with <strong>1 monitoring device per IP subnet</strong> and estimate its NM rate using the four variables above. Aim for a healthy target band of <strong>2% to 5% of LAN capacity</strong> (for example: <code>200 Kb/s</code> to <code>500 Kb/s</code> on a 10 Mb/s Ethernet LAN, where our 100-device rate of <code>348 kb/s</code> equals <code>3.48%</code>). If NM traffic exceeds about <strong>10% of the LAN line rate</strong>, reduce monitoring traffic by polling less often or collecting fewer parameters. Faster LAN links (such as 100 Mb/s Fast Ethernet or 1000 Mb/s Gigabit Ethernet (GigE)) give you room to increase one or more of the four traffic variables safely.</li>
-          <li><strong>Recommendation 2 (WAN Scaling):</strong> In addition to Recommendation 1's LAN monitors, start with <strong>1 monitoring device per WAN-LAN interface</strong> so WAN links do not bottleneck monitoring across remote sites.</li>
-        </ol>
+          <li><strong>Polling frequency or interval:</strong> How often the monitor polls (shorter intervals generate heavier traffic).</li>
+        </ul>
+        <h4>Recommendation 1: LAN Subnets</h4>
+        <p>Start with <strong>1 monitoring device per IP subnet</strong> and estimate its NM rate using the four variables above. Aim for <strong>2% to 5% of LAN capacity</strong>; for example: on a 10 Mb/s Ethernet LAN, 2% to 5% is <code>200 Kb/s</code> to <code>500 Kb/s</code>, placing our <code>348 kb/s</code> load (<code>3.48%</code>) right inside the target band. If NM traffic exceeds about <strong>10% of the LAN line rate</strong>, reduce polling frequency or parameters. Faster links (100 Mb/s Fast Ethernet or 1000 Mb/s <strong>Gigabit Ethernet (GigE)</strong>) allow increasing one or more traffic variables safely.</p>
+        <h4>Recommendation 2: WAN Borders</h4>
+        <p>Start with <strong>1 monitoring device per WAN-LAN interface</strong>, in addition to Recommendation 1's LAN monitors, so remote-site polling does not bottleneck WAN links.</p>
       </div>
 
       <figure class="block-b-figure">
@@ -964,14 +1004,24 @@ Daily = 0.3264 Mb * 360 * 24
 
       <div class="block-a-prose">
         <h3>The FCAPS Framework</h3>
-        <p>To organize every operational responsibility across the full lifecycle of a network, architects use the five-part <strong>FCAPS</strong> framework:</p>
-        <ol>
-          <li><strong>Fault Management:</strong> Handles events and alarms, isolates and identifies what broke, guides troubleshooting, and restores normal service. For example: when a router link fails, Fault management flags the alarm and helps staff get connectivity back online.</li>
-          <li><strong>Configuration Management:</strong> Sets, tracks, and updates system parameters and device configurations across the network.</li>
-          <li><strong>Accounting Management:</strong> Tracks how much network capacity or resource each subscriber uses so the provider can generate accurate usage records and billing.</li>
-          <li><strong>Performance Management:</strong> Collects and analyzes performance metrics to produce short-term and long-term reports on network health.</li>
-          <li><strong>Security Management:</strong> Enforces security controls across devices in line with the organization's security architecture.</li>
-        </ol>
+        <p>Architects organize every operational responsibility into five <strong>FCAPS</strong> management domains:</p>
+        <ul>
+          <li><strong>Fault Management:</strong> Handles events and alarms, isolates and identifies failures, guides troubleshooting, and restores operation. For example: flagging a downed router link and restoring connectivity.</li>
+          <li><strong>Configuration Management:</strong> Sets, tracks, and updates system parameters and device configurations across the network. For example: deploying saved router config files to new branch switches.</li>
+          <li><strong>Accounting Management:</strong> Tracks subscriber usage and resource consumption to generate accurate billing records. For example: logging monthly customer bandwidth totals for invoicing.</li>
+          <li><strong>Performance Management:</strong> Collects and analyzes operational metrics to produce short-term and long-term health reports. For example: charting weekly link utilization and delay trends.</li>
+          <li><strong>Security Management:</strong> Enforces security controls across devices in line with the security architecture. For example: requiring SNMPv3 authentication and restricting unauthorized device access.</li>
+        </ul>
+        <div class="anchor-box">
+          <p class="anchor-title">Putting It All Together: Managing One Hospital Network</p>
+          <ul>
+            <li>Triggering an alarm when the ER core switch drops and restoring connectivity &rarr; <strong>Fault Management</strong></li>
+            <li>Updating port parameters and pushing saved config files to new clinic routers &rarr; <strong>Configuration Management</strong></li>
+            <li>Tracking monthly clinic bandwidth usage to generate accurate billing records &rarr; <strong>Accounting Management</strong></li>
+            <li>Charting weekly link utilization and delay reports across hospital buildings &rarr; <strong>Performance Management</strong></li>
+            <li>Enforcing SNMPv3 authentication and access controls on every management interface &rarr; <strong>Security Management</strong></li>
+          </ul>
+        </div>
       </div>
 
       <figure class="block-b-figure">
@@ -1028,11 +1078,11 @@ Daily = 0.3264 Mb * 360 * 24
 
       <div class="block-a-prose">
         <h3>In-Band vs. Out-of-Band Management</h3>
-        <p>Beyond FCAPS, architects weigh five key design choices: in-band vs. out-of-band paths, topology placement, traffic scaling (Topic 4), checks and balances, and MIB selection. The first decision chooses which physical paths carry management packets:</p>
-        <ol>
-          <li><strong>In-Band Management (Shared Path):</strong> Sends NM traffic over the exact same links and routers as everyday user and application traffic. <strong>Main benefit:</strong> Simpler and cheaper to deploy because no separate links are needed. <strong>Trade-off:</strong> Any congestion or failure affecting user traffic also disrupts your management access.</li>
-          <li><strong>Out-of-Band Management (Separate Path):</strong> Sends NM traffic over dedicated paths separated from user traffic, such as a dedicated management network or a low-cost <strong>Plain Old Telephone Service (POTS)</strong> phone line. <strong>Main benefits:</strong> Unaffected by user-network failures, and easier to protect with extra security controls on the isolated path. <strong>Trade-off:</strong> Adds cost and complexity, though using lower-performance out-of-band links like POTS phone lines keeps expenses down while keeping remote routers reachable in an emergency.</li>
-        </ol>
+        <p>Beyond FCAPS, architects weigh five design choices: in-band vs. out-of-band paths, topology placement, traffic scaling (Topic 4), checks and balances, and MIB selection. The path choice sets how management packets travel:</p>
+        <ul>
+          <li><strong>In-Band Management (Shared Path):</strong> Sends NM traffic over the same links and routers as user and application traffic. It is simpler and cheaper with no extra links needed, but breaks whenever the user network fails or congests.</li>
+          <li><strong>Out-of-Band Management (Separate Path):</strong> Sends NM traffic over an isolated path such as a dedicated management network or a low-cost <strong>Plain Old Telephone Service (POTS)</strong> phone line. It stays resilient during user-network outages and is easier to secure, though costlier and more complex (mitigated by using lower-performance POTS lines).</li>
+        </ul>
       </div>
 
       <figure class="block-b-figure">
@@ -1065,12 +1115,15 @@ Daily = 0.3264 Mb * 360 * 24
 
       <div class="block-a-prose">
         <h3>Centralized, Distributed, and Hierarchical Management Topologies</h3>
-        <p>Next, architects decide where to place EMS servers across one or more <strong>management domains</strong> (a management domain is a set of networks under common management). Three topology patterns exist:</p>
-        <ol>
-          <li><strong>Centralized Management:</strong> Places one central EMS in a client-server layout where every ping, SNMP poll, SNMP response, and traceroute converges at a single hub. <strong>Pro:</strong> Needing only one EMS keeps setup simple and initial cost low. <strong>Trade-offs:</strong> Creates a single point of failure and risks heavy traffic congestion or failure at the central EMS interface.</li>
-          <li><strong>Distributed Management:</strong> Places multiple separate local EMS units strategically across the network, each overseeing its own management domain. <strong>Pros:</strong> Keeps most polling traffic localized instead of crossing the wider network, and enables redundant monitoring so peer EMS units cover a failed monitor. Examples include regional branches polling their own local switches while backing up neighboring sites. <strong>Trade-off:</strong> Hardware and management costs rise as more EMS units are deployed.</li>
-          <li><strong>Hierarchical Management:</strong> Splits NM functions onto distinct, dedicated devices arranged in layered client-server tiers: local devices collect raw data, regional EMS servers process it, and separate systems run operator displays and archival storage. <strong>Pro:</strong> Keeps heavy display and archival workloads from slowing down local collection in large networks. <strong>Trade-off:</strong> Requires a higher multi-tier structural investment.</li>
-        </ol>
+        <p>Next, architects decide how to place EMS servers across one or more <strong>management domains</strong> (sets of networks under common management):</p>
+        <ul>
+          <li><strong>Centralized Management:</strong> Routes all pings, SNMP polls, responses, and traceroutes through one central client-server EMS. Needing a single EMS keeps setup simple and cheap, but creates a single point of failure and risks hub congestion.</li>
+          <li><strong>Distributed Management:</strong> Places multiple local EMS units strategically across domains so each site monitors its own hardware. Examples include regional branches keeping polling traffic localized while peer EMS units provide redundant backup, though cost grows with the number of EMS devices.</li>
+          <li><strong>Hierarchical Management:</strong> Splits NM functions onto dedicated devices in layered client-server tiers: local collectors gather raw data, regional EMS servers process it, and separate systems run displays and archival storage.</li>
+        </ul>
+        <div class="note-box">
+          <strong>How to tell Distributed vs. Hierarchical apart:</strong> <strong>Distributed</strong> splits management by <em>location or region</em> (multiple complete local EMS units across separate domains). <strong>Hierarchical</strong> splits management by <em>job function</em> (separate devices dedicated to local collection, regional processing, displays, and archival storage).
+        </div>
       </div>
 
       <figure class="block-b-figure">
@@ -1167,19 +1220,21 @@ Daily = 0.3264 Mb * 360 * 24
 
       <div class="block-a-prose">
         <h3>Checks and Balances, MIB Selection, and External Interactions</h3>
-        <p><strong>Checks and Balances</strong> means duplicating measurements through more than one independent collection method to verify and validate vital management data. Because collecting the same metric twice adds effort and traffic, engineers reserve this technique for critical operational measurements. For example: cross-checking interface availability through both SNMP counters and periodic <code>ping</code> tests confirms that a reported outage is genuine.</p>
-        <p><strong>MIB Selection</strong> determines which SNMP MIBs and variables are actually polled on managed devices. Architects choose among four options:</p>
-        <ol>
-          <li><strong>Full MIB:</strong> Uses and polls the entire standard MIB on managed hardware.</li>
-          <li><strong>Subset of each MIB:</strong> Polls only a selected portion of each standard MIB to cut unnecessary traffic.</li>
-          <li><strong>Enterprise-specific MIBs:</strong> Adds vendor-defined MIBs to monitor specialized parameters built into a specific manufacturer's elements.</li>
-          <li><strong>Custom subset of MIB parameters:</strong> Defines a tailored set of MIB variables customized specifically for your network's needs.</li>
-        </ol>
-        <p>Finally, a complete NM architecture accounts for two important external interactions across every <strong>management domain</strong> (a set of networks under common management):</p>
-        <ol>
-          <li><strong>Interactions with Addressing and Routing:</strong> In-band NM traffic is routed identically to normal user traffic and needs no special routing architecture, whereas out-of-band NM traffic requires its own explicit routing plan across each management domain.</li>
-          <li><strong>Interactions with Performance:</strong> NM collects performance data to verify that performance mechanisms are working properly. However, this creates a direct trade-off: NM traffic consumes network resources (such as link capacity), which can reduce the network's ability to meet its own performance targets if polling is too aggressive.</li>
-        </ol>
+        <p><strong>Checks and Balances</strong> duplicates measurements through more than one collection method to verify and validate critical NM data. Because running multiple methods adds extra effort, engineers reserve it for vital operational metrics. For example: checking link availability with both SNMP counters and periodic <code>ping</code> tests confirms an outage is genuine.</p>
+        <h4>MIB Selection Options</h4>
+        <p><strong>MIB Selection</strong> determines which SNMP MIBs and variables are polled on managed hardware across four options:</p>
+        <ul>
+          <li><strong>Full MIB:</strong> Uses the entire standard MIB on managed devices.</li>
+          <li><strong>Subset of each MIB:</strong> Polls only a selected portion of each standard MIB to cut traffic.</li>
+          <li><strong>Enterprise-specific MIBs:</strong> Adds vendor-defined MIBs to monitor specialized parameters built into a manufacturer's elements.</li>
+          <li><strong>Custom subset of MIB parameters:</strong> Defines a tailored mix of MIB variables customized for your network.</li>
+        </ul>
+        <h4>Interactions with External Architectures</h4>
+        <p>Finally, NM interacts directly with two external architectures across every <strong>management domain</strong> (a set of networks under common management):</p>
+        <ul>
+          <li><strong>Addressing and Routing:</strong> In-band NM traffic routes identically to user traffic with no extra routing plan needed, whereas out-of-band NM traffic requires explicit management routing across each management domain.</li>
+          <li><strong>Performance:</strong> NM collects metrics to verify that performance mechanisms work properly, while creating a direct trade-off because NM traffic consumes link capacity and can reduce the network's ability to meet performance targets.</li>
+        </ul>
       </div>
 
       <div class="block-c">
