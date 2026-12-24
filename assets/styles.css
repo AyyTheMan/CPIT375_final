@@ -376,9 +376,12 @@ a:hover { text-decoration: underline; }
 /* Interleaved Block A Prose & Code */
 .block-a-prose { max-width: none; }
 .block-a-prose p { margin: 0 0 1rem; }
-.block-a-prose h3 { margin: 1.5rem 0 0.55rem; font-size: 1.15rem; color: var(--text); }
-.block-a-prose ul, .block-a-prose ol { margin: 0 0 1.1rem; padding-left: 1.45rem; }
-.block-a-prose li { margin-bottom: 0.5rem; }
+.block-a-prose h3 { margin: 1.65rem 0 0.65rem; font-size: 1.18rem; color: #f3f1eb; }
+.block-a-prose ul, .block-a-prose ol { margin: 0.45rem 0 1.25rem; padding-left: 1.55rem; }
+.block-a-prose ol > li::marker { color: var(--amber); font-weight: 700; }
+.block-a-prose ul > li::marker { color: var(--cobalt); }
+.block-a-prose li { margin-bottom: 0.72rem; padding-left: 0.25rem; line-height: 1.72; }
+.block-a-prose li > strong:first-child { color: #f3f1eb; }
 
 .note-box {
   margin: 1rem 0 1.25rem;

@@ -173,7 +173,7 @@
     <header class="chapter-header">
       <div class="chapter-eyebrow">
         <span class="tag tag-cobalt">Chapter 9</span>
-        <span class="tag">~44 min study</span>
+        <span class="tag">~47 min study</span>
       </div>
       <h1>Security Architecture</h1>
       <p class="chapter-overview">Protect networks and their services from unauthorized access, modification, destruction, or disclosure. This chapter covers Integrity, Confidentiality, and Availability, threat analysis worksheets, security policies, physical safeguards and awareness, protocol and packet-filtering controls, encryption and session security, perimeter firewalls, embedded security zones, and architectural trade-offs.</p>
@@ -196,9 +196,13 @@
 
       <div class="block-a-prose">
         <h3>Network Security and the CIA Triad</h3>
-        <p><strong>Network security</strong> is the practice of protecting networks and their services from unauthorized access, modification, destruction, or disclosure. Without a deliberate security architecture, even a fast, well-managed network from Chapters 7 and 8 cannot be trusted with sensitive records or essential daily operations.</p>
-        <p>Security planning rests on three classic considerations known together as <strong>Confidentiality, Integrity, and Availability (CIA)</strong>. First, <strong>Integrity</strong> has two equally essential parts: preventing modifications by unauthorized people or processes, and preventing unauthorized modifications by authorized people or processes. For example: stopping an outsider from tampering with a university registrar's grade database, and also stopping an authorized clerk from changing a finalized transcript without formal approval.</p>
-        <p>Second, <strong>Confidentiality</strong> prevents the unauthorized disclosure of message contents so only intended recipients can read sensitive traffic. Third, <strong>Availability</strong> ensures reliable, timely access to data, computers, and network resources by authorized personnel so systems remain up and running when needed. Examples include keeping payroll transfers unreadable to eavesdroppers (Confidentiality) and keeping a pharmacy clinic's prescription server responsive during daytime rush hours (Availability).</p>
+        <p><strong>Network security</strong> is the practice of protecting networks and their services from unauthorized access, modification, destruction, or disclosure. Without a deliberate security architecture, even a fast, well-managed network from Chapters 7 and 8 cannot be trusted with sensitive records or everyday work.</p>
+        <p>Security planning builds on three classic considerations known together as <strong>Confidentiality, Integrity, and Availability (CIA)</strong>:</p>
+        <ol>
+          <li><strong>Integrity:</strong> Protects data and systems from improper changes in two equally essential ways: blocking modifications by unauthorized people or processes, and blocking unauthorized modifications by authorized people or processes. For example: stopping an outsider from tampering with a university registrar's grade database, and also stopping an authorized clerk from changing a finalized transcript without formal approval.</li>
+          <li><strong>Confidentiality:</strong> Prevents the unauthorized disclosure of message contents so only intended people can read private information. For example: keeping payroll transfers unreadable to anyone eavesdropping on a shared network link.</li>
+          <li><strong>Availability:</strong> Ensures reliable, timely access to data, computers, and network resources by authorized personnel so systems stay up and running whenever needed. Examples include keeping a pharmacy clinic's prescription server responsive throughout daytime rush hours.</li>
+        </ol>
       </div>
 
       <figure class="block-b-figure">
@@ -239,10 +243,38 @@
 
       <div class="block-a-prose">
         <h3>Developing a Security Plan and Conducting Threat Analysis</h3>
-        <p>When building a security and privacy plan, designers must avoid adding security tools simply because they seem novel or technically interesting. Instead, every proposed control must answer two core design questions: (1) What are we trying to solve, add, or differentiate? (2) Are these mechanisms sufficient for this network? Because threats evolve, the plan must be reviewed and updated periodically (yearly or more often depending on risk), and differing group requirements naturally lead to multiple security levels organized into security perimeters or zones.</p>
-        <p>A <strong>threat analysis</strong> systematically identifies which network components need protection, which threats target them, and how likely each threat is. System components to protect fall into seven <strong>asset categories</strong>: user hardware (workstations and personal computers), servers, specialized devices, network devices (hubs, switches, and routers), software (<strong>Operating Systems (OS)</strong>, utilities, and client programs), services (applications and <strong>Internet Protocol (IP)</strong> services), and data (local, remote, stored, archived, databases, and data in transit).</p>
-        <p>Risks facing those assets fall into seven <strong>threat categories</strong>: unauthorized access, unauthorized disclosure, <strong>Denial of Service (DoS)</strong> (disrupting legitimate access to systems or services), theft, corruption, physical damage, and viruses and worms. Both viruses and worms self-replicate, but worms do not alter files the way viruses do. Instead, worms live in memory and typically go unnoticed until their rapid replication visibly depletes system resources. For example: a virus alters saved spreadsheet files on disk, while a worm multiplies inside server memory until the machine slows to a crawl.</p>
-        <p>During requirements analysis, designers distribute a <strong>Threat Analysis Worksheet</strong> (a grid of threats in rows against assets in columns) to users, administrators, and management. Each cell records an <code>Effect / Likelihood</code> pair using two A-to-D scales: Effect runs from <code>A</code> (Destructive) to <code>D</code> (No Impact), and Likelihood runs from <code>A</code> (Certain) to <code>D</code> (Impossible). For example: the lecture worksheet rates Unauthorized Access on User Hardware as <code>B/A</code> (Disabling and Certain), Unauthorized Access on Software or Data as <code>A/B</code> (Destructive and Likely), DoS on Data as <code>D/D</code>, and Physical Damage on User Hardware as <code>A/D</code> (Destructive yet Impossible in that organization's view).</p>
+        <p>When building a security and privacy plan, designers must avoid adding tools simply because they seem novel or interesting. Every proposed control should answer two core design questions:</p>
+        <ol>
+          <li><strong>What are we trying to solve, add, or differentiate?</strong> Each security control must address a real, clearly defined risk or need rather than guesswork.</li>
+          <li><strong>Are these mechanisms sufficient for this network?</strong> The chosen controls must actually provide enough protection for the organization's real systems and traffic.</li>
+        </ol>
+        <p>Because threats evolve over time, teams review and update the plan periodically (yearly or more often depending on risk). Different user groups also have different security requirements, which naturally leads to multiple security levels organized into security perimeters or zones.</p>
+        <p>A <strong>threat analysis</strong> systematically identifies which resources need protection, what threats target them, and how likely each threat is. The system components to protect fall into seven <strong>asset categories</strong>:</p>
+        <ol>
+          <li><strong>User hardware:</strong> Everyday machines staff use directly, such as workstations and personal computers.</li>
+          <li><strong>Servers:</strong> Shared machines that store files, host databases, or run central business services.</li>
+          <li><strong>Specialized devices:</strong> Dedicated hardware built for specific operational tasks beyond standard desktops or servers.</li>
+          <li><strong>Network devices:</strong> Infrastructure gear that connects links and moves packets, including hubs, switches, and routers.</li>
+          <li><strong>Software:</strong> Programs running across systems, including <strong>Operating Systems (OS)</strong>, utilities, and client programs.</li>
+          <li><strong>Services:</strong> Capabilities delivered over the network, such as applications and <strong>Internet Protocol (IP)</strong> services.</li>
+          <li><strong>Data:</strong> Organizational records in every state, whether local or remote, stored or archived, inside databases, or traveling across the network as data in transit.</li>
+        </ol>
+        <p>Those assets face seven main <strong>threat categories</strong> that designers examine during risk planning:</p>
+        <ol>
+          <li><strong>Unauthorized access:</strong> Someone enters a system, account, or network resource without permission.</li>
+          <li><strong>Unauthorized disclosure:</strong> Sensitive messages, files, or records are exposed to people who are not allowed to see them.</li>
+          <li><strong>Denial of Service (DoS):</strong> Legitimate users are prevented from reaching systems, data, or network services when needed.</li>
+          <li><strong>Theft:</strong> Physical equipment, storage media, or valuable information is stolen.</li>
+          <li><strong>Corruption:</strong> Stored files, records, or messages are altered or damaged so they can no longer be trusted.</li>
+          <li><strong>Viruses and worms:</strong> Self-replicating programs that spread across systems. Both replicate on their own, but worms do not alter files the way viruses do: a <strong>worm</strong> lives in memory and usually goes unnoticed until its rapid replication visibly depletes system resources. For example: a virus alters saved spreadsheet files on disk, while a worm multiplies inside server memory until the machine slows to a crawl.</li>
+          <li><strong>Physical damage:</strong> Hardware or cabling is physically harmed by accidents, tampering, fire, water, or structural failure.</li>
+        </ol>
+        <p>During requirements analysis, designers distribute a <strong>Threat Analysis Worksheet</strong> (a grid of threats in rows against assets in columns) to users, administrators, and management. Each cell records an <code>Effect / Likelihood</code> pair using two <code>A</code>-to-<code>D</code> scales:</p>
+        <ul>
+          <li><strong>Effect scale (first letter):</strong> <code>A</code> = Destructive, <code>B</code> = Disabling, <code>C</code> = Disruptive, and <code>D</code> = No Impact.</li>
+          <li><strong>Likelihood scale (second letter):</strong> <code>A</code> = Certain, <code>B</code> = Likely, <code>C</code> = Unlikely, and <code>D</code> = Impossible.</li>
+        </ul>
+        <p>For example: the lecture worksheet rates Unauthorized Access on User Hardware as <code>B/A</code> (Disabling and Certain), Unauthorized Access on Software or Data as <code>A/B</code> (Destructive and Likely), DoS on Data as <code>D/D</code>, and Physical Damage on User Hardware as <code>A/D</code> (Destructive yet Impossible in that organization's view).</p>
       </div>
 
       <figure class="block-b-figure">
@@ -393,9 +425,27 @@
 
       <div class="block-a-prose">
         <h3>Security Policies, Procedures, and Evaluation Criteria</h3>
-        <p><strong>Security policies and procedures</strong> are formal statements of rules governing how people access and use systems, networks, and data. Their purpose is to minimize exposure to threats and document low-risk usage practices. Every complete policy requires three core inclusions: <strong>privacy statements</strong> (covering monitoring, logging, and access), <strong>authentication statements</strong> (covering password rules and remote access), and <strong>violation procedures</strong> (specifying actions and contacts when rules are broken).</p>
-        <p>Policies commonly cover three practical areas. <strong>User Access</strong> governs identity authentication, passwords, compliance training, accountability, and clear notices that corporate gear is not private. <strong>Administrator Skills and Certification</strong> establishes standards for both administrators and superusers. <strong>System Configuration and Management</strong> covers maintenance, virus and Trojan protection, restricting which devices may connect, login and startup notice banners, backup scope, off-site storage scope, and incident response when an attack occurs. For example: a publishing house displays a startup banner reminding editors that company laptops are monitored and personal flash drives are prohibited.</p>
-        <p>Before deploying any defense, architects weigh five evaluation criteria: (1) degree of protection provided, (2) impact on users' ability to do work, (3) expertise needed for installation and configuration, (4) cost of purchasing, implementing, and operating it, and (5) ongoing administration and maintenance effort. Across the entire architecture, network security and privacy mechanisms group into four main categories.</p>
+        <p><strong>Security policies and procedures</strong> are formal written rules governing how people access and use systems, networks, and data. They minimize exposure to threats and document low-risk everyday usage. Every complete policy requires three core inclusions:</p>
+        <ol>
+          <li><strong>Privacy statements:</strong> Clearly state what the organization monitors, logs, and can access on its networks and devices.</li>
+          <li><strong>Authentication statements:</strong> Define how users prove their identity, including password rules and remote access controls.</li>
+          <li><strong>Violation procedures:</strong> Specify the actions taken and the contacts to notify whenever someone breaks security rules.</li>
+        </ol>
+        <p>In everyday operations, written policies typically cover three practical areas:</p>
+        <ol>
+          <li><strong>User Access:</strong> Sets rules for identity authentication, passwords, compliance training, user accountability, and notices that corporate equipment is not private.</li>
+          <li><strong>Administrator Skills and Certification:</strong> Establishes training and certification standards covering both regular administrators and superusers who hold elevated system privileges.</li>
+          <li><strong>System Configuration and Management:</strong> Governs routine maintenance, virus and Trojan protection, restricting which devices may connect, login and startup notice banners, backup scope, off-site storage scope, and incident response when an attack happens. For example: a publishing house displays a startup banner reminding editors that company laptops are monitored and personal flash drives are prohibited.</li>
+        </ol>
+        <p>Before deploying any defense, architects evaluate candidate mechanisms using five practical criteria:</p>
+        <ol>
+          <li><strong>Degree of protection provided:</strong> How effectively the mechanism blocks or lowers the target risk.</li>
+          <li><strong>Impact on users' ability to do work:</strong> Whether the control slows down staff or creates daily friction.</li>
+          <li><strong>Expertise needed for installation and configuration:</strong> How much specialized skill is required to set it up correctly.</li>
+          <li><strong>Cost:</strong> The total expense of purchasing, implementing, and operating the mechanism.</li>
+          <li><strong>Ongoing administration and maintenance:</strong> How much regular effort staff must spend keeping it updated and healthy.</li>
+        </ol>
+        <p>Across the entire architecture, network security and privacy mechanisms group into the four main categories shown below.</p>
       </div>
 
       <figure class="block-b-figure">
@@ -444,9 +494,24 @@
 
       <div class="block-a-prose">
         <h3>Physical Security, Natural Disasters, and Security Awareness</h3>
-        <p><strong>Physical security</strong> protects network and system hardware (routers, switches, hubs, servers, and specialized devices) as well as media (software compact discs, backup tapes, and peripherals) from physical access, damage, and theft. Key safeguards include card-key <strong>access-controlled rooms</strong> housing servers and shared devices, <strong>redundant or backup power</strong>, <strong>off-site storage and archival</strong> (such as backing up to a remote site over the Internet), and <strong>alarm systems</strong> that detect both fire and illegal entry.</p>
-        <p>Physical planning also defends against three <strong>natural disasters</strong>: <strong>fire</strong> (handled with fire alarms and fire-abatement equipment), <strong>water</strong> (handled with pumping and water-removal systems), and <strong>structural degradation</strong> (handled by bolting device racks securely to floors and walls so racks do not topple during tremors or impacts).</p>
-        <p>Technology alone cannot protect a network if staff bypass controls, so <strong>security awareness</strong> educates and involves users in everyday security and the consequences of policy violations. Organizations build awareness through interactive discussion sessions (where users voice practical problems and suggest alternatives) and security bulletins or newsletters explaining how staff can help. Examples include a municipal library running interactive workshops on safe password habits and distributing a quarterly security newsletter.</p>
+        <p><strong>Physical security</strong> protects hardware (routers, switches, hubs, servers, and specialized devices) as well as media (software compact discs, backup tapes, and peripherals) from hands-on access, damage, and theft. Equipment areas rely on four key physical controls:</p>
+        <ol>
+          <li><strong>Access-controlled rooms:</strong> Lock servers and shared network devices behind card-key doors so only approved staff can enter.</li>
+          <li><strong>Redundant or backup power:</strong> Keep servers and core gear running if main building power fails.</li>
+          <li><strong>Off-site storage and archival:</strong> Store backup copies at a separate location (such as a remote site reached over the Internet) so a local disaster does not wipe out organizational data.</li>
+          <li><strong>Alarm systems:</strong> Detect and alert staff immediately to both fire and illegal physical entry.</li>
+        </ol>
+        <p>Physical planning also protects equipment rooms from three specific <strong>natural disasters</strong>:</p>
+        <ol>
+          <li><strong>Fire:</strong> Defended with fire alarms paired with fire-abatement equipment to put out flames before hardware is lost.</li>
+          <li><strong>Water:</strong> Defended with pumping and water-removal systems that clear leaks or flooding before electronics fail.</li>
+          <li><strong>Structural degradation:</strong> Defended by bolting device racks securely to floors and walls so heavy cabinets cannot topple during tremors or impacts.</li>
+        </ol>
+        <p>Even the strongest locks and tools fail if employees bypass rules, so <strong>security awareness</strong> educates and involves users in everyday security and the real risks of policy violations. Organizations build awareness through two main methods:</p>
+        <ol>
+          <li><strong>Interactive user sessions:</strong> Hold open discussions where employees raise practical problems and suggest realistic security options.</li>
+          <li><strong>Security bulletins and newsletters:</strong> Share regular updates explaining threats and concrete ways staff can help keep systems safe. Examples include a municipal library running interactive workshops on safe password habits and distributing a quarterly security newsletter.</li>
+        </ol>
         <div class="note-box">
           <strong>Note: Basic Device Hardening (Lab 09).</strong> Alongside locked equipment rooms and alarms, administrators harden individual switches and routers directly by shutting down unused physical ports (preventing unauthorized devices from plugging into open jacks) and using <strong>Secure Shell (SSH)</strong> (an encrypted remote-login protocol) for remote device administration instead of unencrypted remote access.
         </div>
@@ -581,9 +646,12 @@
 
       <div class="block-a-prose">
         <h3>Internet Protocol Security (IPSec): Transport Mode vs. Tunnel Mode</h3>
-        <p>Protocol and application security focuses on three widely used mechanisms: <strong>Internet Protocol Security (IPSec)</strong> (which secures anything carried inside an IP datagram at the network layer), <strong>Simple Network Management Protocol version 3 (SNMPv3)</strong> (which secures network management traffic only), and <strong>packet filtering</strong> (which blocks or permits traffic by IP address or port).</p>
-        <p><strong>IPSec</strong> adds network-layer authentication and encryption/decryption between devices using <strong>Encapsulating Security Payload (ESP)</strong> to encrypt packet payloads. In <strong>Transport Mode</strong> (host-to-host), IPSec encrypts only the IP payload with ESP while keeping the original IP header (for example, <code>Dest: d, Src: a</code>) readable in the clear so intermediate routers can forward the packet directly between Host <code>IPa</code> and Host <code>IPd</code>.</p>
-        <p>In <strong>Tunnel Mode</strong> (gateway-to-gateway), IPSec runs between two <strong>Virtual Private Network (VPN)</strong> gateways (<code>IPb</code> and <code>IPc</code>). The sending VPN gateway encrypts the entire original IP packet (both its original header <code>Dest: d, Src: a</code> and its payload) with ESP and wraps it inside a new outer IP packet addressed between the gateways (<code>Dest: c, Src: b</code>). The receiving VPN gateway strips the outer header, decrypts the ESP block, and delivers the original packet to <code>IPd</code>. For example: a pharmacy chain connects two offices over the Internet using VPN gateways in Tunnel Mode so internal server IP addresses remain hidden in transit.</p>
+        <p>Protocol and application security focuses on three common mechanisms: <strong>Internet Protocol Security (IPSec)</strong> (secures anything carried inside an IP datagram at the network layer), <strong>Simple Network Management Protocol version 3 (SNMPv3)</strong> (secures network management traffic only), and <strong>packet filtering</strong> (allows or blocks traffic by IP address or port).</p>
+        <p><strong>IPSec</strong> adds network-layer authentication and encryption/decryption between devices, using <strong>Encapsulating Security Payload (ESP)</strong> to encrypt packet payloads. It runs in two distinct modes depending on whether protection spans hosts directly or gateways across a tunnel:</p>
+        <ol>
+          <li><strong>Transport Mode (host-to-host):</strong> Protects traffic directly between Host <code>IPa</code> and Host <code>IPd</code>. ESP encrypts only the IP payload while keeping the original IP header (<code>Dest: d, Src: a</code>) readable in the clear so every router in between can forward the packet normally. For example: two internal research servers encrypt sensitive files directly between themselves on a corporate backbone.</li>
+          <li><strong>Tunnel Mode (gateway-to-gateway VPN):</strong> Protects traffic between two <strong>Virtual Private Network (VPN)</strong> gateways (<code>IPb</code> and <code>IPc</code>). First, the sending gateway encrypts the entire original IP packet (both its original header <code>Dest: d, Src: a</code> and its payload) with ESP. Next, it wraps that encrypted block inside a new outer IP packet addressed between the gateways (<code>Dest: c, Src: b</code>). Finally, the receiving gateway (<code>IPc</code>) strips the outer header, decrypts ESP, and forwards the original packet to <code>IPd</code>. For example: a pharmacy chain links two offices across the Internet using VPN gateways so internal server IP addresses stay hidden in transit.</li>
+        </ol>
       </div>
 
       <figure class="block-b-figure">
@@ -670,12 +738,23 @@
 
       <div class="block-a-prose">
         <h3>SNMPv3 Security for Network Management</h3>
-        <p>Recall from Chapter 7 that <strong>Simple Network Management Protocol (SNMP)</strong> versions 1 and 2 have no built-in security. <strong>SNMPv3</strong> solves this problem specifically for network management traffic (it does not encrypt regular user applications) by adding three coordinated protections.</p>
-        <p>First, SNMPv3 performs <strong>message verification</strong> to ensure data integrity so management messages cannot be altered silently in transit. Second, it checks <strong>message timeliness</strong> to reject stale or replayed messages that exceed allowed time thresholds, using three engine parameters: <code>snmpEngineID</code>, <code>snmpEngineBoots</code>, and <code>snmpEngineTime</code>. Third, it supports customizable <strong>Management Information Base (MIB)</strong> views paired with <strong>Read-Only (RO)</strong> or <strong>Read-Write (RW)</strong> access modes for different user groups. For example: a city operations desk assigns monitoring trainees an <code>RO</code> MIB view of link counters while giving senior engineers an <code>RW</code> view to change switch settings.</p>
+        <p>Recall from Chapter 7 that <strong>Simple Network Management Protocol (SNMP)</strong> versions 1 and 2 have no built-in security. <strong>SNMPv3</strong> secures network management traffic specifically (without encrypting regular user applications) through three coordinated capabilities:</p>
+        <ol>
+          <li><strong>Message verification (data integrity):</strong> Confirms that management messages arrive intact so attackers cannot silently alter commands or status reports in transit.</li>
+          <li><strong>Message timeliness:</strong> Rejects stale or replayed messages that exceed allowed time thresholds, tracked through three engine parameters: <code>snmpEngineID</code>, <code>snmpEngineBoots</code>, and <code>snmpEngineTime</code>.</li>
+          <li><strong>Per-group MIB views and access modes:</strong> Gives each user group a customized view of the <strong>Management Information Base (MIB)</strong> paired with either <strong>Read-Only (RO)</strong> or <strong>Read-Write (RW)</strong> access. For example: a city operations desk assigns monitoring trainees an <code>RO</code> MIB view of link counters while giving senior engineers an <code>RW</code> view to change switch settings.</li>
+        </ol>
 
         <h3>Packet Filtering and Standard Access Control Lists (ACLs)</h3>
-        <p><strong>Packet filtering</strong> explicitly permits or denies packets at strategic gateways by inspecting IP addresses or transport ports and services. In the lecture topology, a Packet Filtering Gateway separates two source subnets (<code>10.1.1.0</code> and <code>12.1.1.0</code>) from a destination subnet (<code>11.1.1.0</code>) using five rules: (1) Allow Source <code>10.1.0.0</code>, (2) Allow Destination <code>11.1.0.0</code>, (3) Deny Source/Destination <code>0.0.0.0</code>, (4) Allow Port <code>23</code> (Telnet passes), and (5) Deny All Other Ports, which blocks services such as <strong>File Transfer Protocol (FTP)</strong> and <strong>Hypertext Transfer Protocol (HTTP)</strong>.</p>
-        <p>Examples include a Telnet packet from <code>10.1.1.1</code> to <code>11.1.1.1</code> passing cleanly through the gateway, whereas an FTP transfer from the exact same host is blocked by the port rule and any traffic from <code>12.1.1.1</code> is rejected by the source address rule.</p>
+        <p><strong>Packet filtering</strong> explicitly permits or denies packets at strategic gateways by inspecting IP addresses or ports and services. In the lecture topology, a Packet Filtering Gateway separates source subnets <code>10.1.1.0</code> and <code>12.1.1.0</code> from destination subnet <code>11.1.1.0</code> using five explicit rules:</p>
+        <ol>
+          <li><strong>Allow Source <code>10.1.0.0</code>:</strong> Permits traffic coming from hosts on the allowed <code>10.1.1.0</code> subnet (such as <code>10.1.1.1</code>).</li>
+          <li><strong>Allow Destination <code>11.1.0.0</code>:</strong> Permits traffic headed to hosts on the allowed <code>11.1.1.0</code> subnet (such as <code>11.1.1.1</code>).</li>
+          <li><strong>Deny Source/Destination <code>0.0.0.0</code>:</strong> Drops any packet whose source or destination IP does not match the allowed networks above, blocking hosts like <code>12.1.1.1</code>.</li>
+          <li><strong>Allow Port <code>23</code> (Telnet):</strong> Explicitly permits Telnet traffic through the gateway.</li>
+          <li><strong>Deny All Other Ports:</strong> Blocks every other port and service, stopping protocols such as <strong>File Transfer Protocol (FTP)</strong> and <strong>Hypertext Transfer Protocol (HTTP)</strong>.</li>
+        </ol>
+        <p>Examples include a Telnet packet from <code>10.1.1.1</code> to <code>11.1.1.1</code> passing cleanly through the gateway, whereas an FTP transfer from that exact same host is blocked by Rule 5 and any traffic from <code>12.1.1.1</code> is rejected by Rule 3.</p>
         <div class="note-box">
           <strong>Note: Standard Access Control Lists (ACLs) (Lab 09).</strong> A Standard ACL filters packets based on the <strong>source IP address only</strong>. Best practice is to place a Standard ACL <strong>as close to the destination as possible</strong> so it does not unintentionally block that source from reaching other permitted networks, and every ACL concludes with a trailing <code>deny any</code> <strong>Access Control Entry (ACE)</strong> that drops any packet not matched earlier.
         </div>
@@ -843,9 +922,12 @@
 
       <div class="block-a-prose">
         <h3>Encryption Fundamentals: Private-Key (Symmetric) vs. Public-Key (Asymmetric)</h3>
-        <p><strong>Encryption and decryption</strong> protect information while it travels across links by feeding readable <strong>Clear Text</strong> through a cipher algorithm (which encrypts data in blocks) together with a secret <strong>key</strong> to produce unreadable <strong>Ciphertext</strong>. Near or at the destination, a decryption device applies the matching key to restore the original Clear Text so authorized applications can use it.</p>
-        <p>The syllabus highlights two common encryption approaches. <strong>Public-key (asymmetric) encryption</strong> uses two separate keys: one public (published) key and one private key. One key encrypts the message and the other key decrypts it, meaning neither key can perform both roles; the classic example is <strong>Rivest, Shamir, and Adleman (RSA)</strong>. For example: a book distributor encrypts an invoice using a publisher's published public key so only the publisher's private key can decrypt it.</p>
-        <p>By contrast, <strong>private-key (symmetric) encryption</strong> relies on a single shared secret key held by both sender and receiver to encrypt and decrypt data. The classic example taught in the course is <strong>Data Encryption Standard (DES)</strong>. For example: two partner shipping warehouses share one pre-arranged secret key to scramble nightly manifest batches before sending them across a leased line.</p>
+        <p><strong>Encryption and decryption</strong> protect data while it crosses network links by scrambling readable <strong>Clear Text</strong> with a cipher algorithm (encrypting by block) and a secret <strong>key</strong> into unreadable <strong>Ciphertext</strong>. Near or at the destination, a decryption device applies the matching key to turn Ciphertext back into readable Clear Text.</p>
+        <p>The syllabus covers two common types of encryption and decryption:</p>
+        <ol>
+          <li><strong>Public-key (asymmetric) encryption:</strong> Uses two separate keys: one public (published openly) and one private (kept secret). One key encrypts the message and the other key decrypts it, so neither key can perform both jobs. The classic course example is <strong>Rivest, Shamir, and Adleman (RSA)</strong>. For example: a book distributor encrypts an invoice using a publisher's published public key so only the publisher's private key can decrypt it.</li>
+          <li><strong>Private-key (symmetric) encryption:</strong> Uses one shared secret key held by both sender and receiver to encrypt and decrypt data. The classic course example is <strong>Data Encryption Standard (DES)</strong>. For example: two partner shipping warehouses share one pre-arranged secret key to scramble nightly manifest batches across a leased line.</li>
+        </ol>
       </div>
 
       <figure class="block-b-figure">
@@ -921,11 +1003,20 @@
 
       <div class="block-a-prose">
         <h3>SSL/TLS Protocol Placement and Disadvantages of Encryption</h3>
-        <p><strong>Secure Sockets Layer (SSL)</strong> (written in the lecture slide as Secure Sockets Library (SSL)) and its renamed successor <strong>Transport Layer Security (TLS)</strong> are security protocols designed to protect Internet data exchanges. According to the course slides, SSL/TLS uses <strong>RSA</strong> encryption and decryption and sits directly between the application layer (supporting HTTP, FTP, and <strong>Simple Mail Transfer Protocol (SMTP)</strong>) and the transport layer, <strong>Transmission Control Protocol (TCP)</strong>, placing it at the <strong>session layer</strong>.</p>
+        <p><strong>Secure Sockets Layer (SSL)</strong> (written in the lecture slide as Secure Sockets Library (SSL)) and its renamed successor <strong>Transport Layer Security (TLS)</strong> protect everyday Internet data exchanges. Remember two key protocol facts from the slides:</p>
+        <ul>
+          <li><strong>Session-layer placement:</strong> Sits directly between the application layer (protecting HTTP, FTP, and <strong>Simple Mail Transfer Protocol (SMTP)</strong>) and the transport layer, <strong>Transmission Control Protocol (TCP)</strong>, placing it at the <strong>session layer</strong> in the slides' stack model.</li>
+          <li><strong>RSA encryption:</strong> Uses <strong>RSA</strong> encryption and decryption to secure application messages traveling over the Internet.</li>
+        </ul>
         <div class="note-box">
           <strong>Note: Slide Wording vs. Standard Acronym.</strong> Lecture Slide 30 writes "Secure Sockets Library (SSL)" and uses the typo "TSL (Transport Layer Security)." In standard networking terminology, the standard spelling is Secure Sockets Layer (SSL) and Transport Layer Security (TLS), so recognize both forms on exam questions.
         </div>
-        <p>Although encryption strongly protects confidentiality, it brings three major disadvantages. First, encrypting and decrypting traffic degrades network performance (reducing usable capacity and increasing delay) by <strong>15% to 85% or more</strong>. Second, encryption adds ongoing administration and maintenance workload. Third, dedicated encryption and decryption hardware can be expensive. For example: enabling full-link encryption on a busy regional link can cut effective throughput steeply while raising transfer delay and hardware costs.</p>
+        <p>Although encryption strongly protects confidentiality, it brings three major disadvantages that designers must weigh:</p>
+        <ol>
+          <li><strong>15% to 85% or more performance degradation:</strong> Encrypting and decrypting traffic reduces usable network capacity and increases delay by <strong>15% to 85% or more</strong>.</li>
+          <li><strong>Ongoing administration and maintenance:</strong> Keys, policies, and encryption devices require continuous staff management over time.</li>
+          <li><strong>Expensive hardware:</strong> Dedicated encryption and decryption hardware can add significant equipment cost. Examples include turning on full-link encryption on a busy regional link, which cuts effective throughput sharply while raising transfer delay and hardware budgets.</li>
+        </ol>
       </div>
 
       <figure class="block-b-figure">
@@ -1031,15 +1122,26 @@
 
       <div class="block-a-prose">
         <h3>Network Perimeter Security, NAT, and Firewalls</h3>
-        <p><strong>Network perimeter security</strong> protects the external interfaces where an internal organization network meets an external network such as the Internet. The most common perimeter technique is <strong>Network Address Translation (NAT)</strong>, which translates between internal private IP addresses and external public IP addresses so internal addressing details remain hidden outside the boundary.</p>
-        <p>In Lab 09, <strong>Static NAT</strong> establishes a constant one-to-one mapping between a specific private inside local IP address and a dedicated public global IP address. For example: a university maps its public admissions web server from one internal private address to a fixed public IP address so applicants on the Internet can reach it consistently.</p>
-        <p><strong>Firewalls</strong> are combinations of one or more security mechanisms (such as packet filters, NAT, or access controls) placed at strategic network boundaries, such as an external firewall sitting between an external network and an internal network. Firewalls deliver strong boundary control, but they introduce a clear performance trade-off: they can degrade network performance by <strong>up to 30%</strong>.</p>
+        <p><strong>Network perimeter security</strong> protects the external interfaces where an internal organization network meets an external network such as the Internet. Designers rely on two core perimeter controls:</p>
+        <ol>
+          <li><strong>Network Address Translation (NAT) and Static NAT:</strong> NAT is the most common perimeter technique, translating between internal private IP addresses and external public IP addresses so internal addressing stays hidden from outsiders. In Lab 09, <strong>Static NAT</strong> creates a constant one-to-one mapping between a specific private inside local IP address and a dedicated public global IP address. For example: a university maps its public admissions web server from one internal private address to a fixed public IP address so applicants on the Internet can reach it consistently.</li>
+          <li><strong>Firewalls:</strong> Combine one or more security mechanisms (such as packet filters, NAT, or access controls) at strategic boundaries, like an external firewall placed between an external network and an internal network. Firewalls provide strong boundary control, but come with a measurable trade-off: they can degrade network performance by <strong>up to 30%</strong>.</li>
+        </ol>
       </div>
 
       <div class="block-a-prose">
         <h3>Applying Security Across Access, Distribution, and Core (Embedded Zones)</h3>
-        <p>Building on Chapter 8's three-tier Access, Distribution, and Core hierarchy, security strength increases as traffic moves inward toward critical core infrastructure. Architects raise security moving inward in two main ways: (1) <strong>enhancing each mechanism</strong> at deeper layers (for example, deploying a Level 1 Firewall at Access, a stronger Level 2 Firewall at Distribution, and a Level 3 Firewall at Core), or (2) <strong>adding distinct mechanisms</strong> at deeper layers (such as Intrusion Detection and Firewalls at Access, Encryption at Distribution, and Packet Filters at Core).</p>
-        <p>Stacking defenses across tiers forms <strong>embedded security zones</strong> arranged like the layers of an <strong>onion</strong>. The outermost ring is <strong>Security Level 1 (Lowest)</strong> protecting user devices and the Access layer; inside it sits <strong>Security Level 2 (Medium)</strong> protecting the Distribution layer; and at the center sits <strong>Security Level 3 (Highest)</strong> protecting the Core layer. For example: a regional bank places branch teller workstations in Level 1, regional aggregation routers in Level 2, and its central clearing core in Level 3.</p>
+        <p>Building on Chapter 8's three-tier Access, Distribution, and Core hierarchy, security grows stronger as traffic moves inward toward critical core infrastructure. Architects raise security moving inward in two main ways:</p>
+        <ol>
+          <li><strong>Enhancing each mechanism:</strong> Keep the same control type across tiers while making it stricter at each inner layer (for example, deploying a Level 1 Firewall at Access, a stronger Level 2 Firewall at Distribution, and a Level 3 Firewall at Core).</li>
+          <li><strong>Adding distinct mechanisms:</strong> Stack new types of defenses at deeper tiers (such as Intrusion Detection and Firewalls at Access, Encryption at Distribution, and Packet Filters at Core).</li>
+        </ol>
+        <p>Layering controls across those three tiers creates <strong>embedded security zones</strong> arranged like the concentric layers of an <strong>onion</strong>:</p>
+        <ol>
+          <li><strong>Security Level 1 (Lowest, Access and User Devices):</strong> The outermost ring protecting user workstations and the Access layer where everyday connections enter.</li>
+          <li><strong>Security Level 2 (Medium, Distribution):</strong> The middle ring nested inside Level 1, protecting the Distribution layer that aggregates departmental traffic.</li>
+          <li><strong>Security Level 3 (Highest, Core):</strong> The innermost center protecting the Core layer and the organization's most critical backbone resources. Examples include a regional bank placing branch teller workstations in Level 1, regional aggregation routers in Level 2, and its central clearing core in Level 3.</li>
+        </ol>
       </div>
 
       <figure class="block-b-figure">
@@ -1118,8 +1220,11 @@
 
       <div class="block-a-prose">
         <h3>Internal and External Security Relationships</h3>
-        <p>Designing a security architecture requires balancing two sets of interactions. <strong>Internal relationships</strong> are trade-offs and conflicts among security mechanisms themselves. For example: <strong>NAT</strong> must read and rewrite IP address fields when translating packets between private and public domains, whereas <strong>encryption</strong> hides packet fields so other mechanisms cannot inspect or rewrite them.</p>
-        <p><strong>External relationships</strong> are trade-offs between security architecture and other component architectures in the network. The headline example is <strong>Security vs. Performance</strong>: adding mechanisms such as firewalls (up to 30% impact) and encryption (15% to 85% or more impact) directly reduces end-to-end bandwidth and increases end-to-end transfer time. Security also interacts with <strong>Network Management</strong> (Chapter 7: securing polling and traps via SNMPv3 without blocking visibility) and <strong>Addressing and Routing</strong> (coordinating NAT mappings and IPSec tunnel paths).</p>
+        <p>Every security mechanism interacts with other controls and with the rest of the network. Architects must carefully balance two sets of security relationships:</p>
+        <ol>
+          <li><strong>Internal relationships (security vs. security):</strong> Trade-offs and direct conflicts among security mechanisms themselves. For example: <strong>NAT</strong> must read and rewrite IP address fields when translating packets between private and public domains, whereas <strong>encryption</strong> hides packet fields so downstream inspection or translation mechanisms cannot read or modify them.</li>
+          <li><strong>External relationships (security vs. other architectures):</strong> Trade-offs between security architecture and other component architectures in the network. The headline trade-off is <strong>Security vs. Performance</strong> (Chapter 8): adding firewalls (up to 30% impact) and encryption (15% to 85% or more impact) lowers end-to-end bandwidth and increases end-to-end transfer time. Security also interacts with <strong>Network Management</strong> (Chapter 7: securing polling and traps via SNMPv3 without blinding monitors) and <strong>Addressing and Routing</strong> (coordinating NAT mappings and IPSec tunnel paths).</li>
+        </ol>
       </div>
 
       <figure class="block-b-figure">

@@ -124,7 +124,7 @@
     <header class="chapter-header">
       <div class="chapter-eyebrow">
         <span class="tag tag-cobalt">Chapter 8</span>
-        <span class="tag">~35 min study</span>
+        <span class="tag">~38 min study</span>
       </div>
       <h1>Performance Architecture</h1>
       <p class="chapter-overview">Explore how networks achieve capacity, delay, and reliability targets using Integrated Services and Differentiated Services Quality of Service architectures, prioritization, scheduling, and queuing mechanisms (including full Exam Exercise 2 Weighted Fair Queuing bandwidth allocation math), Enterprise Service-Level Agreements, and network policies.</p>
@@ -147,16 +147,52 @@
 
       <div class="block-a-prose">
         <h3>Defining Performance and Setting Goals</h3>
-        <p>In network design, <strong>performance</strong> is the set of levels achieved for three core metric groups: <strong>capacity</strong> (how much data can move per second), <strong>delay</strong> (how long packets take to travel), and <strong>RMA (Reliability, Maintainability, and Availability)</strong> (how dependably and consistently the network stays up and easy to repair). A <strong>performance architecture</strong> describes how the planned network will meet the performance requirements of users, applications, devices, and existing networks.</p>
-        <p>The first step in building a performance architecture is determining clear performance goals. This work begins during requirements analysis and is refined during architecture using three key inputs: <strong>requirements specifications</strong>, <strong>flow specifications</strong>, and <strong>flow maps</strong>.</p>
-        <p>Networks typically pursue one of three broad performance goals: improving overall network performance, improving performance for selected users, applications, or devices, or merging multiple traffic types onto one shared infrastructure. For example: migrating office voice calls onto an existing corporate data network requires strict delay control so conversations stay clear during heavy file transfers.</p>
-        <p>To reach these goals, this chapter develops four complementary performance mechanisms: <strong>Quality of Service (QoS)</strong>, <strong>Prioritization, Scheduling, and Queuing</strong>, <strong>Service-Level Agreements (SLAs)</strong>, and <strong>Policies</strong>.</p>
+        <p>In network design, <strong>performance</strong> measures how fast, responsive, and dependable a network feels to its users. A <strong>performance architecture</strong> is the blueprint showing how a planned network will meet the performance requirements of users, applications, devices, and existing networks across three core metric groups:</p>
+        <ol>
+          <li><strong>Capacity:</strong> How much data the network can move per second, like the number of lanes available on a highway.</li>
+          <li><strong>Delay:</strong> How long packets take to travel from sender to receiver, like the time a car needs to complete a trip.</li>
+          <li><strong>RMA (Reliability, Maintainability, and Availability):</strong> How dependably the network delivers traffic without errors, how easily staff can repair faults, and how consistently the network stays up and reachable.</li>
+        </ol>
+
+        <p>The first step in building a performance architecture is determining clear performance goals. This work starts during requirements analysis and is refined during architecture using three key inputs:</p>
+        <ul>
+          <li><strong>Requirements specifications:</strong> Plain statements of what users, applications, and devices expect from the network.</li>
+          <li><strong>Flow specifications:</strong> Detailed capacity, delay, and RMA targets for specific traffic flows.</li>
+          <li><strong>Flow maps:</strong> Visual paths showing where those traffic flows travel across the network.</li>
+        </ul>
+
+        <p>Guided by those inputs, most networks pursue one of three broad performance goals:</p>
+        <ol>
+          <li><strong>Improving overall network performance:</strong> Raising baseline speed, responsiveness, or uptime for everyone on the network.</li>
+          <li><strong>Improving performance for selected users, applications, or devices:</strong> Giving extra speed or lower delay to critical teams or mission-critical software.</li>
+          <li><strong>Merging multiple traffic types onto one shared infrastructure:</strong> Carrying different services over a single network. For example: migrating office voice calls onto an existing corporate data network requires strict delay control so conversations stay clear even during heavy file transfers.</li>
+        </ol>
+
+        <p>To achieve these performance goals, Chapter 8 builds four complementary performance mechanisms:</p>
+        <ol>
+          <li><strong>Quality of Service (QoS):</strong> Assigning and acting on priority levels for traffic flows.</li>
+          <li><strong>Prioritization, Scheduling, and Queuing:</strong> Sorting waiting packets inside routers and switches and choosing which packets transmit first.</li>
+          <li><strong>Service-Level Agreements (SLAs):</strong> Formal contracts between a provider and a user that lock in measurable performance targets.</li>
+          <li><strong>Policies:</strong> High-level rules stored in a central database that decide which users claim which resources and when.</li>
+        </ol>
 
         <h3>Quality of Service (QoS): IntServ vs. DiffServ</h3>
-        <p><strong>Quality of Service (QoS)</strong> means determining, setting, and acting upon priority levels for network traffic flows. Rather than treating every packet identically when links grow busy, QoS lets routers and switches protect time-sensitive or mission-critical streams. Two standard Internet Protocol (IP) QoS architectures exist: <strong>Integrated Services (IntServ / IS)</strong> and <strong>Differentiated Services (DiffServ / DS)</strong>.</p>
-        <p><strong>Integrated Services (IntServ)</strong> implements QoS without altering the IP protocol itself. It relies on <strong>Resource Reservation Protocol (RSVP)</strong>, a signaling protocol that reserves resources along the full end-to-end path before and during a flow. IntServ provides two service types: <strong>Guaranteed Service (GS)</strong>, which guarantees required capacity and delay, and <strong>Controlled Load</strong>, which delivers behavior equivalent to best-effort service under lightly loaded conditions.</p>
-        <p>Because IntServ allocates resources per individual flow (or small group of flows), every router along the end-to-end path must implement IntServ and track per-flow path state. Maintaining thousands of individual reservations quickly saturates large networks, so IntServ is mainly used in <strong>Local Area Networks (LANs)</strong> or small-to-medium networks.</p>
-        <p><strong>Differentiated Services (DiffServ)</strong> solves that scaling problem by separating traffic into aggregated classes instead of tracking individual flows. Routers mark IPv4 packets inside the <strong>Type of Service (ToS)</strong> byte, and each network device forwards packets per hop based on their class mark. DiffServ defines three traffic classes: <strong>Best Effort</strong> (no special guarantees), <strong>Assured Forwarding (AF)</strong> for traffic with delay requirements such as real-time or interactive traffic, and <strong>Expedited Forwarding (EF)</strong> for traffic with both delay and capacity requirements such as multimedia. Examples include live customer-support chat marked as AF and real-time studio video feeds marked as EF.</p>
+        <p><strong>Quality of Service (QoS)</strong> means determining, setting, and acting upon priority levels for network traffic flows so urgent traffic stays protected when links grow busy. Two standard <strong>Internet Protocol (IP)</strong> QoS architectures exist: <strong>Integrated Services (IntServ / IS)</strong> and <strong>Differentiated Services (DiffServ / DS)</strong>.</p>
+
+        <p><strong>Integrated Services (IntServ)</strong> delivers QoS without altering the IP protocol itself. It uses <strong>Resource Reservation Protocol (RSVP)</strong>, a signaling protocol that reserves bandwidth and buffer resources along the full end-to-end path before and during an individual flow, offering two service types:</p>
+        <ol>
+          <li><strong>Guaranteed Service (GS):</strong> Guarantees the exact capacity and delay a flow needs, like reserving a dedicated lane for a live broadcast.</li>
+          <li><strong>Controlled Load:</strong> Delivers smooth behavior equivalent to best-effort service on a lightly loaded network, without locking in a strict hard delay bound.</li>
+        </ol>
+        <p>Because IntServ reserves resources per individual flow (or small group of flows), every router along the end-to-end path must implement IntServ and track per-flow path state. Holding state for thousands of individual flows quickly saturates large networks, so IntServ is mainly used in <strong>Local Area Networks (LANs)</strong> or small-to-medium networks.</p>
+
+        <p><strong>Differentiated Services (DiffServ)</strong> solves that scaling limit by grouping traffic into broad aggregated classes instead of tracking individual flows. Routers mark IPv4 packets in the <strong>Type of Service (ToS)</strong> byte, and each router forwards packets per hop based on that class label across three traffic classes:</p>
+        <ol>
+          <li><strong>Best Effort:</strong> Standard delivery with no special delay or capacity guarantees, used for everyday traffic like routine email and background downloads.</li>
+          <li><strong>Assured Forwarding (AF):</strong> Built for traffic with delay requirements, such as real-time or interactive applications that feel sluggish if packets wait too long.</li>
+          <li><strong>Expedited Forwarding (EF):</strong> Highest-priority class for traffic with both delay and capacity requirements, such as live multimedia streams.</li>
+        </ol>
+        <p>Examples include live customer-support chat marked as AF so replies stay responsive, and real-time studio video feeds marked as EF so playback stays smooth without stalls.</p>
       </div>
 
       <figure class="block-b-figure">
@@ -231,9 +267,13 @@
 
       <div class="block-a-prose">
         <h3>Combining IntServ and DiffServ in Access, Distribution, and Core</h3>
-        <p>Large organizations do not have to choose exclusively between IntServ and DiffServ. Instead, architects combine both models across the three-tier <strong>Access, Distribution, and Core</strong> hierarchy so each architecture operates where it works best.</p>
-        <p>Because most individual traffic flows originate and terminate at the <strong>Access</strong> layer, the number of simultaneous flows on an access device is modest, making per-flow IntServ reservations practical there. By contrast, bulk transport happens across the <strong>Core</strong> layer, where aggregating thousands of flows into DiffServ classes keeps routers fast and scalable.</p>
-        <p>Translation between per-flow IntServ (Access) and class-aggregated DiffServ (Core) takes place at the boundary between Access and Core, typically on <strong>Distribution</strong> layer devices. For example: a corporate call center runs IntServ reservations from each agent's desk phone up to the floor distribution router, which translates those voice flows into Expedited Forwarding (EF) markings before forwarding them across the shared core backbone.</p>
+        <p>Large organizations do not have to choose exclusively between IntServ and DiffServ. Instead, architects combine both architectures across the three-tier <strong>Access, Distribution, and Core</strong> hierarchy so each model operates where it fits best:</p>
+        <ol>
+          <li><strong>Access Layer (IntServ per-flow):</strong> Most individual flows originate and terminate here, keeping the number of active flows per device modest enough for per-flow IntServ reservations to work cleanly.</li>
+          <li><strong>Core Layer (DiffServ aggregated classes):</strong> Bulk transport from across the entire organization merges here, so core routers aggregate thousands of flows into DiffServ classes to stay fast and scalable.</li>
+          <li><strong>Distribution Layer (Translation boundary):</strong> Devices sitting at the boundary between Access and Core translate per-flow IntServ reservations from the Access layer into class-based DiffServ markings for the Core (and back again on the return path).</li>
+        </ol>
+        <p>For example: a corporate call center runs IntServ reservations from each agent's desk phone up to the floor distribution router, which translates those voice flows into Expedited Forwarding (EF) markings before sending them across the shared core backbone.</p>
       </div>
 
       <figure class="block-b-figure">
@@ -368,9 +408,13 @@
 
       <div class="block-a-prose">
         <h3>Prioritization and Scheduling</h3>
-        <p><strong>Prioritization</strong> is the process of deciding which user, application, device, flow, or connection receives service ahead of others, or gets a higher service level, whenever network resources are limited. Prioritization begins during requirements and flow analysis and is essential whenever a network has multitier performance requirements. For example: a retail checkout network assigns higher priority to payment-terminal authorizations than to background digital-signage updates.</p>
-        <p>Once packets are classified and placed into one or more output queues, <strong>scheduling</strong> determines the exact order in which packets leave those queues. Scheduling uses priority levels to decide which flows are processed first and most often, ensuring high-priority traffic is not stuck behind bulk transfers.</p>
-        <p>Scheduling is applied on routers and switches using network management tools or built-in device QoS features, and algorithms can be proprietary (enterprise-specific) or standards-based. Two common standard scheduling algorithms are <strong>Weighted Fair Queuing (WFQ)</strong> and <strong>Class-Based Queuing (CBQ)</strong>, which both balance fairness across queues while honoring relative priority weights.</p>
+        <p>When a network link becomes congested, routers cannot transmit every arriving packet at the exact same moment. Prioritization and scheduling work together so critical streams move first instead of waiting behind heavy downloads:</p>
+        <ul>
+          <li><strong>Prioritization:</strong> Decides which user, application, device, flow, or connection gets service ahead of others, or receives a higher service level, whenever resources are limited. Prioritization begins during requirements and flow analysis and is required whenever a network has multitier performance requirements.</li>
+          <li><strong>Scheduling:</strong> Once prioritized packets enter one or more output queues, scheduling decides the exact transmission order (which flows get processed first and most often based on their priority levels). Routers and switches apply scheduling through network management tools or built-in device QoS features, using either proprietary (enterprise-specific) or standards-based algorithms.</li>
+          <li><strong>Standards-Based Algorithms (WFQ and CBQ):</strong> Two common standard scheduling algorithms are <strong>Weighted Fair Queuing (WFQ)</strong> and <strong>Class-Based Queuing (CBQ)</strong>. Both balance fairness across queues while honoring relative priority weights so important traffic gets faster service without locking out lower-priority traffic.</li>
+        </ul>
+        <p>For example: a retail checkout network assigns higher priority to payment-terminal authorizations than to background digital-signage updates, so the scheduler sends card approvals first even while large promotional videos are downloading.</p>
       </div>
 
       <figure class="block-b-figure">
@@ -445,11 +489,20 @@
 
       <div class="block-a-prose">
         <h3>Queuing and the Five Core Queuing Mechanisms</h3>
-        <p><strong>Queuing</strong> is the act of storing IP packets inside a network device while they wait for processing and transmission. A router or switch can keep a single shared queue or maintain several queues with different objectives, such as treating every packet equally, favoring priority classes, or dropping packets proactively before buffers overflow.</p>
-        <p><strong>1. First In, First Out (FIFO)</strong> is the simplest queuing mechanism. It maintains one queue and transmits packets in the exact order they arrived at the input queue, without distinguishing urgent traffic from bulk downloads.</p>
-        <p><strong>2. Class-Based Queuing (CBQ)</strong> maintains multiple queues assigned different priority levels. Incoming packets are placed into their class's queue, and higher-priority queues are served before lower-priority queues so priority traffic gets more resources and stronger performance.</p>
-        <p><strong>3. Weighted Fair Queuing (WFQ)</strong> and <strong>Class-Based Weighted Fair Queuing (CBWFQ)</strong> combine fairness with priority weights so no active class starves while higher-weight classes earn larger bandwidth shares. Flow-based WFQ automatically sorts individual traffic streams into separate flows without requiring <strong>Access Control Lists (ACLs)</strong> (ordered matching rules). By contrast, CBWFQ uses ACLs and class rules to group traffic, uses the bandwidth assigned to each class as its weight, and sets a <strong>queue limit</strong> (maximum buffered packets per class before dropping).</p>
-        <p><strong>4. Random Early Detect (RED)</strong> proactively drops selected packets early before the queue completely fills. Early drops signal flows using <strong>Transmission Control Protocol (TCP)</strong> (a reliable transport protocol that reduces its sending rate upon packet loss) to slow down, preventing full buffer overflow. <strong>5. Weighted Random Early Detect (WRED)</strong> extends RED across multiple priority queues using distinct drop priorities, so lower-priority packets are discarded sooner than high-priority ones. Examples include dropping overnight backup TCP packets early during a midday spike while keeping order-entry queues intact.</p>
+        <p><strong>Queuing</strong> is the act of storing IP packets inside a network device while they wait for processing and transmission. A router or switch can keep a single shared queue or maintain several queues with different goals (such as equal treatment, random selection, or favoring selected packets) using five core mechanisms:</p>
+        <ol>
+          <li><strong>First In, First Out (FIFO):</strong> The simplest queuing mechanism. It uses one shared queue and transmits packets in the exact order they arrived at the input queue, so urgent voice packets wait behind large file downloads.</li>
+          <li><strong>Class-Based Queuing (CBQ):</strong> Maintains multiple separate queues assigned different priority levels. Incoming packets go into their class's queue, and higher-priority queues are served before lower-priority queues so priority traffic receives more resources and better performance.</li>
+          <li><strong>Weighted Fair Queuing (WFQ) and Class-Based Weighted Fair Queuing (CBWFQ):</strong> Balances fairness with priority weights so no active class starves while higher-weight classes earn larger bandwidth shares.
+            <ul>
+              <li><strong>Flow-based WFQ:</strong> Automatically sorts individual traffic streams into separate flows without requiring <strong>Access Control Lists (ACLs)</strong> (ordered matching rules).</li>
+              <li><strong>CBWFQ (Lab 08):</strong> Uses ACLs and class rules to group traffic into defined classes, treats the bandwidth assigned to each class as its relative weight, and sets a <strong>queue limit</strong> (the maximum number of packets buffered per class before dropping).</li>
+            </ul>
+          </li>
+          <li><strong>Random Early Detect (RED):</strong> Proactively drops selected packets early, before the queue completely fills. Early drops signal flows using <strong>Transmission Control Protocol (TCP)</strong> (a reliable transport protocol that reduces its sending rate upon packet loss) to slow down, preventing full buffer overflow.</li>
+          <li><strong>Weighted Random Early Detect (WRED):</strong> Works like RED across multiple priority queues using distinct priority drop thresholds, so lower-priority packets are discarded sooner during congestion while high-priority queues stay protected.</li>
+        </ol>
+        <p>Examples include a router using WRED during a midday traffic spike to drop overnight backup TCP packets early while keeping live order-entry queues intact.</p>
       </div>
 
       <div class="sim-box" data-sim="packet-queue">
@@ -515,13 +568,38 @@
 
       <div class="block-a-prose">
         <h3>Proportional Bandwidth Allocation and Idle Redistribution</h3>
-        <p>In <strong>Weighted Fair Queuing (WFQ)</strong>, each traffic class or flow receives a relative weight <code>w_i</code>. Whenever multiple classes are active (meaning they have packets queued and waiting to transmit on a congested link), the router sums only the weights of those active classes and awards each active class its exact proportional slice of the total link bandwidth:</p>
+        <p>In <strong>Weighted Fair Queuing (WFQ)</strong>, every traffic class or flow receives a relative weight <code>w_i</code>. Whenever a link is congested, the router divides total bandwidth strictly in proportion to the weights of active classes (classes that currently have packets waiting in their queues):</p>
         <div class="code-block">
           <div class="code-block-head"><span>WFQ Formula</span><span>Active Classes Only</span></div>
-          <pre><code>Class i Share = (w_i / Sum of Active Weights) * Total Link Bandwidth</code></pre>
+          <pre><code>Class i Share = (w_i / W_active) * Total Link Bandwidth</code></pre>
         </div>
-        <p>For example: consider a congested <strong>100 Mb/s</strong> link shared by three traffic classes: <strong>Voice</strong> (<code>w = 4</code>), <strong>Video Conferencing</strong> (<code>w = 3</code>), and <strong>File Downloads</strong> (<code>w = 1</code>). In <strong>Case A</strong>, all three classes are active, so the sum of active weights is <code>4 + 3 + 1 = 8</code>. Voice receives <code>(4 / 8) * 100 = 50.0 Mb/s</code> (50.0%), Video Conferencing receives <code>(3 / 8) * 100 = 37.5 Mb/s</code> (37.5%), and File Downloads receives <code>(1 / 8) * 100 = 12.5 Mb/s</code> (12.5%), totaling exactly <code>100.0 Mb/s</code>.</p>
-        <p>In <strong>Case B</strong>, suppose Video Conferencing becomes idle and stops sending packets while Voice and File Downloads stay busy. Because WFQ never wastes unused link capacity, the sum of active weights drops to <code>4 + 1 = 5</code>. Voice now receives <code>(4 / 5) * 100 = 80.0 Mb/s</code> (80.0%) and File Downloads receives <code>(1 / 5) * 100 = 20.0 Mb/s</code> (20.0%), cleanly redistributing Video's idle <code>37.5 Mb/s</code> in the exact <code>4 : 1</code> ratio.</p>
+
+        <p>Follow these four steps to solve any WFQ bandwidth allocation problem cleanly:</p>
+        <ol>
+          <li><strong>List active weights:</strong> Write down the weight <code>w_i</code> of every class that currently has queued packets waiting to transmit, and skip any idle class.</li>
+          <li><strong>Sum active weights:</strong> Add only the active weights together to find <code>W_active</code>.</li>
+          <li><strong>Compute each class's share:</strong> Calculate <code>(w_i / W_active) * Total Link Bandwidth</code> for every active class and confirm the shares add up to 100% of the link.</li>
+          <li><strong>Recompute when a class goes idle:</strong> If a class stops sending packets, remove its weight from <code>W_active</code> and repeat Step 3 so its unused bandwidth redistributes proportionally among the remaining active classes.</li>
+        </ol>
+
+        <p>For example: consider a congested <strong>100 Mb/s</strong> link shared by three traffic classes: <strong>Voice</strong> (<code>w = 4</code>), <strong>Video Conferencing</strong> (<code>w = 3</code>), and <strong>File Downloads</strong> (<code>w = 1</code>).</p>
+
+        <p><strong>Case A: All Three Classes Active (100 Mb/s Link)</strong></p>
+        <ul>
+          <li><strong>Active weight sum:</strong> <code>W_active = 4 + 3 + 1 = 8</code></li>
+          <li><strong>Voice (<code>w = 4</code>):</strong> <code>(4 / 8) * 100 = 50.0 Mb/s</code> (<code>50.0%</code> of link)</li>
+          <li><strong>Video Conferencing (<code>w = 3</code>):</strong> <code>(3 / 8) * 100 = 37.5 Mb/s</code> (<code>37.5%</code> of link)</li>
+          <li><strong>File Downloads (<code>w = 1</code>):</strong> <code>(1 / 8) * 100 = 12.5 Mb/s</code> (<code>12.5%</code> of link)</li>
+          <li><strong>Total allocated:</strong> <code>50.0 + 37.5 + 12.5 = 100.0 Mb/s</code> (100% of link capacity)</li>
+        </ul>
+
+        <p><strong>Case B: Video Conferencing Goes Idle (Redistribution)</strong></p>
+        <ul>
+          <li><strong>New active weight sum:</strong> Video stops sending (<code>0.0 Mb/s</code>), leaving Voice and File Downloads active, so <code>W_active = 4 + 1 = 5</code></li>
+          <li><strong>Voice (<code>w = 4</code>):</strong> <code>(4 / 5) * 100 = 80.0 Mb/s</code> (<code>80.0%</code> of link, gaining <code>30.0 Mb/s</code>)</li>
+          <li><strong>File Downloads (<code>w = 1</code>):</strong> <code>(1 / 5) * 100 = 20.0 Mb/s</code> (<code>20.0%</code> of link, gaining <code>7.5 Mb/s</code>)</li>
+          <li><strong>Proportional redistribution check:</strong> Video's idle <code>37.5 Mb/s</code> splits in the exact <code>4 : 1</code> ratio (<code>30.0 Mb/s</code> to Voice, <code>7.5 Mb/s</code> to File Downloads), keeping total link usage at <code>100.0 Mb/s</code>.</li>
+        </ul>
 
         <div class="mini-table-wrap">
           <table class="mini-table">
@@ -705,9 +783,14 @@
 
       <div class="block-a-prose">
         <h3>Service-Level Agreements (SLAs) and Performance Elements</h3>
-        <p>A <strong>Service-Level Agreement (SLA)</strong> is a formal contract between a service provider and a user. It defines the provider's performance responsibilities and establishes accountability if the promised service levels are not met. To fulfill an SLA, the provider must continuously monitor and manage network performance (using the monitoring mechanisms from Chapter 7) to confirm users receive expected service quality.</p>
-        <p>SLAs specify measurable guarantees across three performance elements: <strong>Capacity metrics</strong> (such as minimum and peak data rates), <strong>Delay metrics</strong> (such as jitter, downstream delay, and upstream delay), and <strong>RMA metrics</strong> (reliability, maintainability, and availability targets like uptime percentages).</p>
-        <p>Enterprise service providers commonly package these guarantees into tiered plans ranging from Basic to Platinum. For example: a regional logistics company subscribes to a Gold SLA to lock in a 10 Mb/s bidirectional baseline (with bursts to 100 Mb/s) and a 100 ms maximum round-trip delay between its dispatch hub and regional warehouses.</p>
+        <p>A <strong>Service-Level Agreement (SLA)</strong> is a formal contract between a service provider and a user that specifies provider responsibilities and accountability if targets are missed. To fulfill an SLA, the provider must continuously monitor and manage network performance (using the monitoring mechanisms from Chapter 7) to confirm users receive promised service levels.</p>
+        <p>SLAs spell out measurable guarantees across three core performance elements:</p>
+        <ol>
+          <li><strong>Capacity metrics:</strong> Guarantees on how much data can move, such as minimum baseline speeds and peak burst data rates.</li>
+          <li><strong>Delay metrics:</strong> Guarantees on packet timing, including downstream delay, upstream delay, and jitter (variation in packet arrival times).</li>
+          <li><strong>RMA metrics:</strong> Guarantees on reliability, maintainability, and availability, such as a strict uptime percentage like 99.999%.</li>
+        </ol>
+        <p>Enterprise providers typically bundle these guarantees into tiered plans ranging from Basic to Platinum. For example: a regional logistics company subscribes to a Gold SLA to lock in a 10 Mb/s bidirectional baseline (with bursts to 100 Mb/s) and a 100 ms maximum round-trip delay between its dispatch hub and regional warehouses.</p>
       </div>
 
       <figure class="block-b-figure">
@@ -758,9 +841,18 @@
 
       <div class="block-a-prose">
         <h3>Network Policies, Policy Databases, COPS, and LDAP</h3>
-        <p><strong>Policies</strong> are formal or informal high-level statements and rules that define how network resources (and therefore performance) are allocated among users. Working in a manner similar to security or routing policies, performance policies specify <strong>what</strong> network, computing, or storage resources are available, <strong>when</strong> they are available, and <strong>to whom</strong> they are granted.</p>
-        <p>Rather than configuring every router manually by hand, administrators store and manage these rules inside a centralized <strong>network policy database</strong>. Network devices retrieve or receive policy instructions from the database so QoS markings, queues, and bandwidth allocations stay consistent across the organization.</p>
-        <p>Two protocols pass policy information between policy databases and network devices: <strong>Common Open Policy Services (COPS)</strong> and <strong>Lightweight Directory Access Protocol (LDAP)</strong>. Examples include a university media studio policy that reserves high-priority capacity for live broadcast rooms during scheduled lectures and restricts large archive transfers to overnight hours.</p>
+        <p><strong>Policies</strong> are formal or informal high-level statements and rules governing how network resources (and therefore performance) are allocated among users. Stored and managed in a central <strong>network policy database</strong> instead of being typed manually onto every router, performance policies work much like security or routing policies by defining three essentials:</p>
+        <ul>
+          <li><strong>What resources are available:</strong> Specific network bandwidth, computing power, or storage resources.</li>
+          <li><strong>When they are available:</strong> Scheduled time windows, business hours, or off-peak periods.</li>
+          <li><strong>To whom they are granted:</strong> Specific users, groups, devices, or applications permitted to claim those resources.</li>
+        </ul>
+        <p>To keep QoS markings, queues, and bandwidth allocations consistent across the entire network, two protocols pass policy information between the policy database and network devices:</p>
+        <ol>
+          <li><strong>Common Open Policy Services (COPS):</strong> A policy exchange protocol that carries policy rules and real-time enforcement decisions between a central policy database and routers or switches.</li>
+          <li><strong>Lightweight Directory Access Protocol (LDAP):</strong> A directory protocol that lets network devices look up and retrieve stored user, group, and resource policy rules from a central policy database.</li>
+        </ol>
+        <p>Examples include a university media studio policy that reserves high-priority capacity for live broadcast rooms during scheduled lectures and restricts large archive transfers to overnight hours.</p>
       </div>
 
       <figure class="block-b-figure">
